@@ -47,8 +47,6 @@ I build AI-native products end to end, from the data pipeline to the last pixel,
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://levee-pi.vercel.app/"><img src="assets/levee.jpg" alt="LEVee home page" width="100%" /></a>
-
 ### 01 · 🌀 LEVee
 **Pay disaster responders *before* the storm lands**
 
@@ -67,8 +65,6 @@ Donors pledge once through PayPal. When a hurricane is forecast to hit, LEVee pa
 
 </td>
 <td width="50%" valign="top">
-
-<a href="https://github.com/Hariharaaa/DUSK"><img src="assets/dusk.jpg" alt="Dusk landing page" width="100%" /></a>
 
 ### 02 · 🌙 Dusk
 **Readiness screening for safety-critical jobs**
@@ -91,8 +87,6 @@ A two-minute check for pilots, operators and surgeons before a shift. Because th
 <tr>
 <td width="50%" valign="top">
 
-<img src="assets/pulmira.jpg" alt="Pulmira AI landing page" width="100%" />
-
 ### 03 · 🫁 Pulmira AI
 **A respiratory digital twin**
 
@@ -111,8 +105,6 @@ Brings vitals, sleep, activity and air-quality exposure into one patient twin, t
 
 </td>
 <td width="50%" valign="top">
-
-<a href="https://github.com/Hariharaaa/Vantage"><img src="assets/vantage.jpg" alt="Vantage dashboard" width="100%" /></a>
 
 ### 04 · 📊 Vantage
 **Portfolio intelligence for Indian retail investors**
@@ -135,8 +127,6 @@ Consolidates stocks, mutual funds, EPF, bonds, gold and REITs, then looks inside
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://valterai.vercel.app/"><img src="assets/valterai.jpg" alt="Valter.ai landing page" width="100%" /></a>
-
 ### 05 · 📈 Valter.ai
 **Wall Street research, zero complexity**
 
@@ -155,8 +145,6 @@ Turns earnings, SEC filings and market data into plain-English insight in second
 
 </td>
 <td width="50%" valign="top">
-
-<a href="https://disasterreliefrail.vercel.app/"><img src="assets/drr.jpg" alt="DisasterReliefRail portal" width="100%" /></a>
 
 ### 06 · 🚆 DisasterReliefRail
 **Transparent aid on Stellar Soroban**
@@ -178,8 +166,6 @@ Relief organisations pool donations in a smart contract and pay verified recipie
 </tr>
 <tr>
 <td width="50%" valign="top">
-
-<a href="https://dropwise-three.vercel.app/"><img src="assets/dropwise.jpg" alt="Dropwise landing page" width="100%" /></a>
 
 ### 07 · 💧 Dropwise
 **AI's water footprint, measured and controlled**
