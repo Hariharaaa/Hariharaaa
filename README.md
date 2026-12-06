@@ -21,34 +21,14 @@
 
 ## 👋 About Me
 
-<table>
-<tr>
-<td width="58%" valign="top">
+I'm a **3rd-year CSE undergrad from Chennai, India** and the founder of **[WebReel Studio](https://webreelstudio.vercel.app/)**.
+I build AI-native products end to end, from the data pipeline to the last pixel, mostly in fintech, climate and public-good tech.
 
-```yaml
-name:      Harihara Srinivas T
-based_in:  Chennai, India
-role:      3rd-year CSE undergrad · Founder @ WebReel Studio
-building:  AI-native apps · fintech · climate & public-good tech
-exploring: Model Context Protocol · agentic tool use · multi-model pipelines
-stack:     Next.js · Flutter · Flask · Supabase · Anthropic SDK · Gemini
-ask_me:    full-stack architecture · agentic AI · ML explainability
-```
-
-</td>
-<td width="42%" valign="top">
-
-**⚡ Quick facts**
-
-- 🏗️ Ship products, not toy demos
-- 🤖 Building with LLM agents daily
-- 🌏 Hackathon builder: PayPal, Stellar, Midnight
-- ☁️ AWS CCP · Cisco CCNA certified
-- 🇯🇵 JLPT N5, learning Japanese
-
-</td>
-</tr>
-</table>
+- 🔭 **Building:** AI agents that move money, read forecasts and check their own sources
+- 🧠 **Exploring:** Model Context Protocol, agentic tool use and multi-model pipelines
+- 🚀 **Shipping with:** Next.js · Flutter · Flask · Supabase · Anthropic SDK · Gemini
+- 🏆 **Hackathons:** PayPal, Stellar and Midnight builder challenges
+- 💬 **Ask me about:** full-stack architecture, agentic AI, ML explainability
 
 ---
 
