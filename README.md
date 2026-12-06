@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:2d1b69,100:6e40c9&height=230&section=header&text=Harihara%20Srinivas%20T&fontSize=46&fontColor=ffffff&fontAlignY=36&desc=Full%20Stack%20Developer%20%E2%80%A2%20AI%20%26%20Backend%20Engineering&descSize=18&descAlignY=58&descColor=c9d1d9&animation=fadeIn" width="100%" alt="Harihara Srinivas T" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:2d1b69,100:6e40c9&height=230&section=header&text=Harihara%20Srinivas%20T&fontSize=46&fontColor=ffffff&fontAlignY=36&desc=Full%20Stack%20Developer%20%E2%80%A2%20AI%20and%20Backend%20Engineering&descSize=18&descAlignY=58&descColor=c9d1d9&animation=fadeIn" width="100%" alt="Harihara Srinivas T" />
 
 <a href="https://github.com/Hariharaaa">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3200&pause=900&color=A371F7&center=true&vCenter=true&width=640&lines=Building+AI-native+products+end+to+end;Agentic+workflows+%C2%B7+LLM+orchestration+%C2%B7+MCP;Next.js+%C2%B7+Flutter+%C2%B7+Flask+%C2%B7+Supabase;Founder+%40+WebReel+Studio+%26+Valter.ai" alt="Typing intro" />
