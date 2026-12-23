@@ -1,295 +1,167 @@
-<!-- HARIHARA SRINIVAS T · GitHub Profile README · Last updated: December 2026 -->
+<!-- Artwork is generated: edit scripts/build_assets.py, then run python3 scripts/build_assets.py -->
 
-<div align="center">
+<!-- Desktop sources come first: GitHub drops the width condition when a visitor forces a theme. -->
+<picture>
+  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-mobile-light.svg">
+  <img src="assets/hero-dark.svg" width="100%" alt="Harihara Srinivas T. Full Stack Engineer, AI Systems, Founder.">
+</picture>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:2d1b69,100:6e40c9&height=230&section=header&text=Harihara%20Srinivas%20T&fontSize=46&fontColor=ffffff&fontAlignY=36&desc=Full%20Stack%20Developer%20%E2%80%A2%20AI%20and%20Backend%20Engineering&descSize=18&descAlignY=58&descColor=c9d1d9&animation=fadeIn" width="100%" alt="Harihara Srinivas T" />
+I build AI products for decisions that are expensive to get wrong: when to fund a disaster response before it hits, whether a pilot is fit to fly, what a portfolio really holds. **AI reads and explains. Code you can check makes the call.**
 
-<a href="https://github.com/Hariharaaa">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3200&pause=900&color=A371F7&center=true&vCenter=true&width=640&lines=Building+AI-native+products+end+to+end;AI+agents+that+judge%2C+code+that+decides;Fintech+%C2%B7+climate+%C2%B7+public-good+tech;Founder+%40+WebReel+Studio+and+Valter.ai" alt="Typing intro" />
-</a>
+I'm a third-year computer science student in Chennai, India, and the founder of WebReel Studio and Valter.ai. I work across agentic AI, fintech, climate, developer infrastructure and privacy, and I like the pace of a hackathon: idea to working product in days.
 
-<br/><br/>
+**[Portfolio](https://pre-portfolio-plum.vercel.app/)**&nbsp;· **[WebReel Studio](https://webreelstudio.vercel.app/)**&nbsp;· **[LinkedIn](https://linkedin.com/in/harihara-srinivas-05798b333)**&nbsp;· **[Email](mailto:harihara0328@gmail.com)**
 
-<a href="https://webreelstudio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-webreelstudio-6e40c9?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-<a href="mailto:harihara0328@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hi-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-<a href="https://linkedin.com/in/harihara-srinivas-05798b333"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<img src="https://komarev.com/ghpvc/?username=Hariharaaa&color=6e40c9&style=for-the-badge&label=Profile+views" alt="Profile views" />
+## Selected work
 
-</div>
+<a href="https://levee-pi.vercel.app/"><img src="assets/projects/levee.svg" width="100%" alt="LEVee: disaster aid that lands before the storm does. A hurricane's forecast track, with payments reaching responders on the coast 72 hours ahead."></a>
 
-<br/>
+### LEVee pays responders up to 72 hours before landfall
 
-## 👋 About Me
+Donors pledge once. When a hurricane is forecast, vetted local groups get the money while there is still time to use it. Five Claude agents read forecasts, propose splits and check receipts, but none of them can move money. Only a published set of rules can.
 
-I'm a **3rd-year CSE undergrad from Chennai, India** and the founder of **[WebReel Studio](https://webreelstudio.vercel.app/)**.
-I build AI-native products end to end, from the data pipeline to the last pixel, mostly in fintech, climate and public-good tech.
+A full replay of Hurricane Helene costs about $0.035 in model usage. Payments run on PayPal's sandbox.
 
-- 🔭 **Building:** AI agents that move money, read forecasts and check their own sources
-- 🧠 **Exploring:** Model Context Protocol, agentic tool use and multi-model pipelines
-- 🚀 **Shipping with:** Next.js · React · Flutter · FastAPI · Flask · Supabase · Anthropic SDK · Gemini
-- 🏆 **Hackathons:** PayPal, Stellar, Midnight builder challenges and DATANYX'26
-- 💬 **Ask me about:** full-stack architecture, agentic AI, ML explainability
+Next.js · TypeScript · Claude · PayPal<br>
+**[Live demo](https://levee-pi.vercel.app/)** · **[Video](https://youtu.be/SCKDH2wnVVg)** · **[Code](https://github.com/Hariharaaa/LEVee)**
 
-## 🧭 How I Build
+<br>
 
-| | Principle | Where you'll see it |
-|:-:|:--|:--|
-| 🧮 | **AI judges, code decides.** Models read, rank and explain; every number that matters is computed and checked by code. | LEVee · Vantage |
-| 📎 | **Every number has a source.** Figures carry a citation, a version hash or a `why`, and nothing is invented. | Dropwise · Vantage |
-| 🔐 | **Private by design.** Sensitive data is minimised, and proofs are anchored without exposing the data behind them. | Dusk · FullMoon |
-| 🧪 | **Ship, measure, iterate.** Real users, real feedback, and versions that visibly improve from one level to the next. | DisasterReliefRail |
+<a href="https://dropwise-three.vercel.app/"><img src="assets/projects/dropwise.svg" width="100%" alt="Dropwise: AI requests, measured in water. Of 200 requests, 45 are answered from cache, 72 go to a small model and 83 to a large one."></a>
 
----
+### Dropwise cut model calls by 22.5% in a 200-request test
 
-## 🏗️ Featured Projects
+A gateway sidecar that estimates the water behind every AI request, then reduces it with caching, routing and budgets. The same test used 24.1% fewer tokens. It replayed recorded answers, and a quarter of its prompts were repeats.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+Every water figure cites its source. A new one is accepted only if the quote appears in that source word for word.
 
-### 01 · 🌀 LEVee
-**Pay disaster responders *before* the storm lands**
+TypeScript · Python · Next.js · Docker · Bifrost<br>
+**[Live demo](https://dropwise-three.vercel.app/)** · **[Video](https://youtu.be/qcdsdRbtRNA)** · **[Code](https://github.com/Hariharaaa/Dropwise)**
 
-Donors pledge once through PayPal. When a hurricane is forecast to hit, LEVee pays vetted local responders up to **72 hours before landfall**. Fixed, published rules decide when money moves.
+<br>
 
-- 🤖 Five Claude agents (Sentinel, Allocator, Verifier, Concierge, Narrator), none of which can move money
-- 💳 Built on 8 PayPal capabilities: Vault, Orders, Payouts, Invoicing, Subscriptions, Refunds, Webhooks and Agent Toolkit
-- 💸 A full Hurricane Helene run costs about **$0.035** of Claude
+<a href="https://github.com/Hariharaaa/DUSK"><img src="assets/projects/dusk.svg" width="100%" alt="Dusk: fit for duty, proven without the health data. A biometric waveform enters a moon and leaves as a single proof."></a>
 
-![Next.js](https://img.shields.io/badge/Next.js_15-000?style=flat-square&logo=next.js&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![PayPal](https://img.shields.io/badge/PayPal-003087?style=flat-square&logo=paypal&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude_Haiku-D97757?style=flat-square&logo=anthropic&logoColor=white)
+### Dusk proves you're fit for duty and keeps the scores private
 
-[**Repo**](https://github.com/Hariharaaa/LEVee) · [**Live demo →**](https://levee-pi.vercel.app/) · [**Video**](https://youtu.be/SCKDH2wnVVg)
+Pre-shift screening for pilots, surgeons and operators, using reaction time, hand tremor and speech. A supervisor scans a QR code and learns that the worker passed, never the results behind it.
 
-</td>
-<td width="50%" valign="top">
+The check is a zero-knowledge proof on Midnight TestNet, so the health data stays off the chain.
 
-### 02 · 🌙 Dusk
-**Readiness screening for safety-critical jobs**
+React · FastAPI · MediaPipe · Midnight · Claude<br>
+**[Code](https://github.com/Hariharaaa/DUSK)**
 
-A two-minute check for pilots, operators and surgeons before a shift. Because the signals are as intimate as a health record, results are verified on Midnight with zero-knowledge proofs.
+<br>
 
-- ✋ Tremor and motor readiness from hand tracking with MediaPipe
-- 🗣️ Speech analysis for pitch variance and pauses with librosa
-- 🔐 Results anchored on Midnight TestNet; Claude writes the briefing
+<a href="https://github.com/Hariharaaa/Vantage"><img src="assets/projects/vantage.svg" width="100%" alt="Vantage: see what your funds really own. Three investments looked through to their holdings, all reaching the same stock."></a>
 
-![React](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=000)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7?style=flat-square&logo=google&logoColor=white)
-![Midnight](https://img.shields.io/badge/Midnight_ZK-1E1E3F?style=flat-square)
+### Vantage won the SEBI Jury Award at Global Fintech Fest 2026
 
-[**Repo**](https://github.com/Hariharaaa/DUSK)
+Portfolio intelligence for Indian retail investors. It looks through every fund to the companies underneath and shows where you hold the same stock more than once.
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+Every score is a documented rule you can check. Gemini explains the numbers and is never allowed to calculate them.
 
-### 03 · 🫁 Pulmira AI
-**A respiratory digital twin**
+Next.js · TypeScript · Gemini · Puppeteer<br>
+**[Code](https://github.com/Hariharaaa/Vantage)**
 
-Brings vitals, sleep, activity and air-quality exposure into one patient twin, then flags rising risk early and shows what a change in routine would do.
+## More projects
 
-- 📈 Tracks SpO₂, heart rate, respiratory rate, HRV, sleep and symptoms
-- 🌫️ Links risk to PM2.5 and workplace smoke exposure across the day
-- 🎛️ What-if simulator: less exposure, better sleep, more activity
+- **[Valter.ai](https://valterai.vercel.app/)**: stock research in plain English, built on Claude and TradingView charts
+- **[DisasterReliefRail](https://github.com/Hariharaaa/DisasterReliefRail)**: transparent aid payments through two Soroban contracts on Stellar testnet · [Demo](https://disasterreliefrail.vercel.app/)
+- **[FullMoon](https://github.com/Hariharaaa/Moonlight)**: sealed-bid auctions with zero-knowledge proofs, approved at Level 6 of the Midnight Builder Challenge · [Demo](https://moonlight-nine-theta.vercel.app/)
+- **Pulmira AI**: a respiratory digital twin that links vitals to air quality and simulates what would help · Private, in progress
 
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=000)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Framer](https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white)
+<details>
+<summary><b>Twelve more</b>, from tax to public safety</summary>
 
-`🔒 Private · coming soon`
+<br>
 
-</td>
-<td width="50%" valign="top">
+**AI and data**
 
-### 04 · 📊 Vantage
-**Portfolio intelligence for Indian retail investors**
+- **[Carbon Predictor](https://github.com/Hariharaaa/CarbonPredictor)**: estimates company Scope 1 and 2 emissions with XGBoost, explained with SHAP · [Demo](https://carbonpredictor.streamlit.app/)
+- **[ESG Controversy Detection](https://github.com/Hariharaaa/ControversyDetectionSystem)**: DistilBERT and FinBERT over news and SEC filings, with rolling risk scores
+- **[Sakshyam](https://github.com/Hariharaaa/Sakshyam)**: evidence-checked early warning for urban crime trends, a team build for DATANYX'26
+- **[Kavrix](https://github.com/Hariharaaa/Kavrix)**: crowd-crush warnings from drone footage, a team build for CipherCop 2026 · [Demo](https://kavrix-blond.vercel.app/)
+- **[AuthentiQ.ai](https://github.com/Hariharaaa/AuthentiQ.ai)**: document verification that flags fraud and anchors integrity on a blockchain
+- **[CodexNightline](https://github.com/Hariharaaa/CodexNightline)**: designs and diagrams user-retention systems from a short brief
+- **PrepareView**: AI interview practice for students, built with Flutter · Private
 
-Consolidates stocks, mutual funds, EPF, bonds, gold and REITs, then looks inside each fund to the companies underneath. Every score is a documented rule, not a model.
+**Fintech**
 
-- 🔍 Look-through overlap engine finds the same stock held via many funds
-- 🩺 0–100 health score, risk capacity check and −15% / −30% shock simulator
-- 🧾 Gemini explains the numbers but never computes them; one-click PDF audit
+- **[Dry Run](https://github.com/Hariharaaa/dryRun)**: replay a real NIFTY 50 crash with ₹10 lakh of virtual money
+- **[TaxTrust](https://github.com/Hariharaaa/TAXTRUST)**: Indian income tax, computed line by line and sealed so an accountant can verify it
+- **[Trust-Pay](https://github.com/Hariharaaa/Trust-Pay)**: money that can only be spent on the category it was meant for
 
-![Next.js](https://img.shields.io/badge/Next.js_15-000?style=flat-square&logo=next.js&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini_2.5-8E75FF?style=flat-square&logo=googlegemini&logoColor=white)
-![Puppeteer](https://img.shields.io/badge/Puppeteer-40B5A4?style=flat-square&logo=puppeteer&logoColor=white)
+**Web3**
 
-[**Repo**](https://github.com/Hariharaaa/Vantage)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 05 · 📈 Valter.ai
-**Wall Street research, zero complexity**
-
-Turns earnings, SEC filings and market data into plain-English insight in seconds, with live tickers and TradingView charts for the portfolio.
-
-- 🧠 Claude-powered analysis grounded in real-time market data
-- 📊 TradingView charting and a market scanner
-- 💼 Portfolio view built for everyday investors
-
-![Next.js](https://img.shields.io/badge/Next.js-000?style=flat-square&logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=000)
-![Anthropic](https://img.shields.io/badge/Anthropic_SDK-191919?style=flat-square&logo=anthropic&logoColor=white)
-![TradingView](https://img.shields.io/badge/TradingView-131622?style=flat-square&logo=tradingview&logoColor=white)
-
-[**Live demo →**](https://valterai.vercel.app/)
-
-</td>
-<td width="50%" valign="top">
-
-### 06 · 🚆 DisasterReliefRail
-**Transparent aid on Stellar Soroban**
-
-Relief organisations pool donations in a smart contract and pay verified recipient wallets directly, with every disbursement publicly auditable.
-
-- 📜 Two Soroban contracts, `ReliefFund` and `RecipientRegistry`, calling each other
-- 🗂️ Donor and admin portals, disaster campaigns and a verified recipient registry
-- 🔁 Grew from Level 1 to Level 5 on user feedback: activity feed, impact summary, guided onboarding
-
-![Stellar](https://img.shields.io/badge/Stellar_Soroban-7D00FF?style=flat-square&logo=stellar&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000?style=flat-square&logo=rust&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
-![Freighter](https://img.shields.io/badge/Freighter-1A1A2E?style=flat-square)
-
-[**Repo**](https://github.com/Hariharaaa/DisasterReliefRail) · [**Live demo →**](https://disasterreliefrail.vercel.app/)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 07 · 💧 Dropwise
-**AI's water footprint, measured and controlled**
-
-A sidecar for the Bifrost AI gateway that estimates the water behind every request and cuts avoidable waste.
-
-- 🔀 Routes easy prompts to smaller models and caches safe answers: **22.5% fewer model calls, 24.1% fewer tokens** on a 200-request run
-- 📚 Evidence registry kept current with Tavily; a figure is only accepted if its quote appears verbatim in the source
-- ⏱️ Time-shifts deferrable requests to lower-impact hours
-
-![Next.js](https://img.shields.io/badge/Next.js-000?style=flat-square&logo=next.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-
-[**Repo**](https://github.com/Hariharaaa/Dropwise) · [**Live demo →**](https://dropwise-three.vercel.app/) · [**Video**](https://youtu.be/qcdsdRbtRNA)
-
-</td>
-<td width="50%" valign="middle" align="center">
-
-<h3>✨ More on GitHub</h3>
-
-<p>19 public repositories across AI, fintech, Web3 and climate</p>
-
-<a href="https://github.com/Hariharaaa?tab=repositories"><img src="https://img.shields.io/badge/Browse_all_repos-181717?style=for-the-badge&logo=github&logoColor=white" alt="Browse all repos" /></a>
-
-</td>
-</tr>
-</table>
-
-### 🧩 More Projects
-
-| Project | What it does | Built with |
-|:--|:--|:--|
-| [**FullMoon**](https://github.com/Hariharaaa/Moonlight) · [demo](https://moonlight-two-mu.vercel.app) | Sealed-bid auction marketplace on Midnight using zero-knowledge proofs | TypeScript · Midnight |
-| [**AuthentiQ.ai**](https://github.com/Hariharaaa/AuthentiQ.ai) | Document verification that flags fraud and anchors integrity on a blockchain | TypeScript |
-| [**Sakshyam**](https://github.com/Hariharaaa/Sakshyam) | Evidence-checked early warning for urban crime trends, with a person approving every alert (DATANYX'26) | Python · Next.js · MapLibre |
-| [**Dry Run**](https://github.com/Hariharaaa/dryRun) | Rehearse money decisions: survive a NIFTY 50 crash with ₹10L of practice money | TypeScript |
-| [**Carbon Predictor**](https://github.com/Hariharaaa/CarbonPredictor) · [demo](https://carbonpredictor.streamlit.app/) | Estimates company Scope 1 & 2 emissions with explainable ML | Python · XGBoost · SHAP · Streamlit |
-| [**ESG Controversy Detection**](https://github.com/Hariharaaa/ControversyDetectionSystem) | Two-stage NLP pipeline over news and SEC filings with rolling risk scores | DistilBERT · FinBERT · Streamlit |
-| [**DHRW**](https://github.com/Hariharaaa/DHRW) | Patient-controlled medical records with smart contracts and IPFS | JavaScript · IPFS |
-| [**PollWithStellar**](https://github.com/Hariharaaa/PollWithStellar) | On-chain polling dApp with live results on Stellar Testnet | JavaScript · Stellar |
-
----
-
-## 🛠️ Tech Stack
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,js,ts,dart,java,rust,html,css&theme=dark" alt="Languages" />
-<br/>
-<img src="https://skillicons.dev/icons?i=nextjs,react,flutter,fastapi,flask,tailwind,vite,nodejs&theme=dark" alt="Frameworks" />
-<br/>
-<img src="https://skillicons.dev/icons?i=aws,supabase,firebase,postgres,sqlite,vercel,docker,git,figma&theme=dark" alt="Cloud and tools" />
-
-<br/>
-
-![Anthropic](https://img.shields.io/badge/Anthropic_SDK-191919?style=for-the-badge&logo=anthropic&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/Google_Gen_AI-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7?style=for-the-badge&logo=google&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-EC6E17?style=for-the-badge)
-![SHAP](https://img.shields.io/badge/SHAP-8B5CF6?style=for-the-badge)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Stellar](https://img.shields.io/badge/Stellar-7D00FF?style=for-the-badge&logo=stellar&logoColor=white)
-![PayPal](https://img.shields.io/badge/PayPal_APIs-003087?style=for-the-badge&logo=paypal&logoColor=white)
-
-</div>
-
----
-
-## 💼 Experience
-
-| | Role | Organization | Impact |
-|:-:|:-----|:-------------|:-------|
-| 🚀 | **Founder** | WebReel Studio | Freelance digital growth studio: end-to-end web, mobile & branding |
-| 📈 | **Founder** | Valter.ai | AI stock intelligence platform for investment research & portfolio analytics |
-| 🤖 | **AI Intern** | Skilleareum | Agentic AI workflows & decentralized gamification · **↑ 20% engagement** |
-| 🌐 | **Web Development Intern** | Centaur Digital / TANSI | Production web systems & process optimization · **↑ 40% efficiency** |
-
-## 🏅 Certifications
-
-<div align="center">
-
-![AWS](https://img.shields.io/badge/AWS-Certified_Cloud_Practitioner-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)
-![Cisco](https://img.shields.io/badge/Cisco-CCNA-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
-![ServiceNow](https://img.shields.io/badge/ServiceNow-Creator_Studio-62D84E?style=for-the-badge&logo=servicenow&logoColor=white)
-![JLPT](https://img.shields.io/badge/JLPT-N5_Japanese-DC143C?style=for-the-badge)
-
-</div>
-
----
-
-## 📊 GitHub Analytics
-
-<div align="center">
-
-<img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Hariharaaa&theme=github_dark" alt="GitHub stats" />
-<img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Hariharaaa&theme=github_dark" alt="Top languages" />
-
-<img src="https://streak-stats.demolab.com?user=Hariharaaa&theme=github-dark-blue&hide_border=true&background=0D1117&ring=6E40C9&fire=A371F7&currStreakLabel=A371F7&sideLabels=C9D1D9&dates=8B949E" alt="GitHub streak" />
-
-<br/><br/>
+- **[DHRW](https://github.com/Hariharaaa/DHRW)**: patient-controlled medical records with smart contracts and IPFS
+- **[PollWithStellar](https://github.com/Hariharaaa/PollWithStellar)**: on-chain polls with live results on Stellar Testnet
+
+</details>
+
+## Stack
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack/languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack/languages-light.svg">
+  <img src="assets/stack/languages-dark.svg" width="420" alt="Languages: Python, TypeScript, JavaScript, Dart, Rust">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack/frontend-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack/frontend-light.svg">
+  <img src="assets/stack/frontend-dark.svg" width="420" alt="Frontend and mobile: Next.js, React, Tailwind CSS, Flutter, Figma">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack/backend-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack/backend-light.svg">
+  <img src="assets/stack/backend-dark.svg" width="420" alt="Backend and databases: FastAPI, Flask, Node.js, PostgreSQL, Supabase">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack/ai-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack/ai-light.svg">
+  <img src="assets/stack/ai-dark.svg" width="420" alt="AI and machine learning: Claude, Gemini, Hugging Face, MediaPipe, Streamlit">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack/cloud-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack/cloud-light.svg">
+  <img src="assets/stack/cloud-dark.svg" width="420" alt="Cloud and infrastructure: AWS, Vercel, Docker, Firebase, GitHub Actions">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack/chain-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack/chain-light.svg">
+  <img src="assets/stack/chain-dark.svg" width="420" alt="Blockchain and payments: Stellar, Midnight, Ethereum, IPFS, PayPal">
+</picture>
+
+## Experience
+
+| Role | What I did |
+|:--|:--|
+| **Founder**<br>WebReel Studio | Run a freelance studio end to end: websites, mobile, branding and client delivery |
+| **Founder**<br>Valter.ai | Built an AI stock intelligence platform for investment research and portfolio analytics |
+| **AI Intern**<br>Skilleareum | Built agentic AI workflows and decentralized gamification, lifting user engagement by **20%** |
+| **Web Development Intern**<br>Centaur Digital / TANSI | Built production web systems and improved process efficiency by **40%** |
+
+**Credentials:** AWS Certified Cloud Practitioner · Cisco CCNA · ServiceNow Creator Studio · JLPT N5 Japanese
+
+## Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hariharaaa/Hariharaaa/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hariharaaa/Hariharaaa/output/github-contribution-grid-snake.svg">
-  <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/Hariharaaa/Hariharaaa/output/github-contribution-grid-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Hariharaaa/Hariharaaa/output/github-contribution-grid-snake-dark.svg" width="100%" alt="My GitHub contributions over the past year">
 </picture>
 
-</div>
+## Build something with me
 
----
+If you're working on an AI product, an open-source project, a startup or a hackathon entry where the details matter, I'd like to hear about it.
 
-<div align="center">
+**[Portfolio](https://pre-portfolio-plum.vercel.app/)**&nbsp;· **[WebReel Studio](https://webreelstudio.vercel.app/)**&nbsp;· **[LinkedIn](https://linkedin.com/in/harihara-srinivas-05798b333)**&nbsp;· **[Email](mailto:harihara0328@gmail.com)**
 
-### Let's build something exceptional ✨
-
-Have an idea, a hackathon or a project in mind? Let's talk.
-
-<a href="https://webreelstudio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-6e40c9?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-<a href="mailto:harihara0328@gmail.com"><img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
-<a href="https://linkedin.com/in/harihara-srinivas-05798b333"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="https://github.com/Hariharaaa"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6e40c9,50:2d1b69,100:0d1117&height=120&section=footer" width="100%" alt="" />
-
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+  <img src="assets/footer-dark.svg" width="100%" alt="">
+</picture>
