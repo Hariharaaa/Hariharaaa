@@ -357,7 +357,7 @@ macOS 14 or later, on Apple Silicon and Intel.
 
 ---
 
-<a href="https://github.com/Hariharaaa/DUSK"><img align="right" src="assets/projects/dusk.svg" width="420" alt="Dusk: reaction, tremor and speech signals enter a moon as its shadow clears. One answer comes out, fit for duty."></a>
+<a href="https://dusk-proj.netlify.app/"><img align="right" src="assets/projects/dusk.svg" width="420" alt="Dusk: reaction, tremor and speech signals enter a moon as its shadow clears. One answer comes out, fit for duty."></a>
 
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/dusk-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/dusk-light.svg"><img src="assets/names/dusk-dark.svg" height="54" alt="Dusk"></picture></h3>
 
@@ -367,7 +367,7 @@ A check before the shift, for jobs where a lapse is dangerous, like flying or su
 
 Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.<br clear="all">
 
-**[See Dusk's code →](https://github.com/Hariharaaa/DUSK)** &nbsp; <sub>Python · React · Claude · Midnight</sub>
+**[Explore Dusk →](https://dusk-proj.netlify.app/)** · [Code](https://github.com/Hariharaaa/DUSK) &nbsp; <sub>Python · React · Claude · Midnight</sub>
 
 <details>
 <summary><b>Inside Dusk</b>: what stays private, what goes public</summary>

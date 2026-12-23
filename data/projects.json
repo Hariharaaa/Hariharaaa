@@ -188,9 +188,11 @@
       "description": "A check before the shift, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech.",
       "proof": "Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.",
       "stack": ["Python", "React", "Claude", "Midnight"],
-      "action": "See Dusk's code",
-      "url": "https://github.com/Hariharaaa/DUSK",
-      "links": [],
+      "action": "Explore Dusk",
+      "url": "https://dusk-proj.netlify.app/",
+      "links": [
+        ["Code", "https://github.com/Hariharaaa/DUSK"]
+      ],
       "alt": "Dusk: reaction, tremor and speech signals enter a moon as its shadow clears. One answer comes out, fit for duty.",
       "inside": "what stays private, what goes public",
       "flow": {
