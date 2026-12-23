@@ -30,14 +30,15 @@ I'm a third-year computer science student in Chennai, India, and founder of WebR
 <!-- projects:start -->
 <a href="https://vantage-portfolio.netlify.app/"><img align="left" src="assets/projects/vantage.svg" width="420" alt="Vantage: money flows from three funds, one after another, into the same stock."></a>
 
-### Vantage won the SEBI Jury Award at Global Fintech Fest 2026
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/vantage-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/vantage-light.svg"><img src="assets/names/vantage-dark.svg" height="54" alt="Vantage"></picture></h3>
+
+**Won the SEBI Jury Award at Global Fintech Fest 2026**
 
 Portfolio intelligence for Indian retail investors. It looks through every fund to the companies underneath and shows where you hold the same stock more than once.
 
-Gemini explains the numbers. It is never allowed to calculate them.
+Gemini explains the numbers. It is never allowed to calculate them.<br clear="all">
 
-<sub>Next.js · TypeScript · Gemini · Puppeteer</sub><br>
-**[Explore Vantage →](https://vantage-portfolio.netlify.app/)** · [Code](https://github.com/Hariharaaa/Vantage)<br clear="all">
+**[Explore Vantage →](https://vantage-portfolio.netlify.app/)** · [Code](https://github.com/Hariharaaa/Vantage) &nbsp; <sub>Next.js · TypeScript · Gemini · Puppeteer</sub>
 
 <details>
 <summary><b>Inside Vantage</b>: look-through, step by step</summary>
@@ -109,18 +110,19 @@ flowchart LR
 
 </details>
 
-<br>
+---
 
 <a href="https://yonder-the-space.vercel.app"><img align="right" src="assets/projects/yonder.svg" width="420" alt="Yonder: a lander crosses a turning galaxy, touches down on a planet and plants a flag."></a>
 
-### Yonder holds 640 billion stars and stores none of them
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/yonder-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/yonder-light.svg"><img src="assets/names/yonder-dark.svg" height="54" alt="Yonder"></picture></h3>
+
+**Holds 640 billion stars and stores none of them**
 
 A space game that runs in the browser. Fly a lander between planets, dock with a spinning station and plant your flag on a star.
 
-It runs the same code as the blockchain, so any star can be checked against the chain.
+It runs the same code as the blockchain, so any star can be checked against the chain.<br clear="all">
 
-<sub>Three.js · TypeScript · Gno · WebAssembly</sub><br>
-**[Play Yonder →](https://yonder-the-space.vercel.app)**<br clear="all">
+**[Play Yonder →](https://yonder-the-space.vercel.app)** &nbsp; <sub>Three.js · TypeScript · Gno · WebAssembly</sub>
 
 <details>
 <summary><b>Inside Yonder</b>: a universe you can recompute</summary>
@@ -182,18 +184,19 @@ Find the star for your name, then ask the chain about it. Your browser and a nod
 
 </details>
 
-<br>
+---
 
 <a href="https://levee-pi.vercel.app/"><img align="left" src="assets/projects/levee.svg" width="420" alt="LEVee: a hurricane 72 hours out. Payments reach four responders on the coast before the 48 and 24 hour marks."></a>
 
-### LEVee pays responders up to 72 hours before landfall
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/levee-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/levee-light.svg"><img src="assets/names/levee-dark.svg" height="54" alt="LEVee"></picture></h3>
+
+**Pays responders up to 72 hours before landfall**
 
 Donors pledge once. When a hurricane is forecast, vetted local groups are paid while there is still time to use the money.
 
-Claude agents advise. Only published rules can move money, on PayPal's sandbox.
+Claude agents advise. Only published rules can move money, on PayPal's sandbox.<br clear="all">
 
-<sub>Next.js · TypeScript · Claude · PayPal</sub><br>
-**[Watch LEVee →](https://youtu.be/SCKDH2wnVVg)** · [Website](https://levee-pi.vercel.app/) · [Code](https://github.com/Hariharaaa/LEVee)<br clear="all">
+**[Watch LEVee →](https://youtu.be/SCKDH2wnVVg)** · [Website](https://levee-pi.vercel.app/) · [Code](https://github.com/Hariharaaa/LEVee) &nbsp; <sub>Next.js · TypeScript · Claude · PayPal</sub>
 
 <details>
 <summary><b>Inside LEVee</b>: from forecast to payment</summary>
@@ -263,18 +266,19 @@ flowchart TB
 
 </details>
 
-<br>
+---
 
 <a href="https://kavrix-blond.vercel.app/"><img align="right" src="assets/projects/kavrix.svg" width="420" alt="Kavrix, simulated view: a drone watches a crowd pack together while the crush risk climbs from moderate to high."></a>
 
-### Kavrix warns officers as a crowd turns dangerous
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/kavrix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/kavrix-light.svg"><img src="assets/names/kavrix-dark.svg" height="54" alt="Kavrix"></picture></h3>
+
+**Warns officers as a crowd turns dangerous**
 
 It counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100.
 
-Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.
+Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.<br clear="all">
 
-<sub>Python · YOLOv8 · FastAPI · React</sub><br>
-**[Explore Kavrix →](https://kavrix-blond.vercel.app/)** · [Code](https://github.com/Hariharaaa/Kavrix)<br clear="all">
+**[Explore Kavrix →](https://kavrix-blond.vercel.app/)** · [Code](https://github.com/Hariharaaa/Kavrix) &nbsp; <sub>Python · YOLOv8 · FastAPI · React</sub>
 
 <details>
 <summary><b>Inside Kavrix</b>: early warnings, private faces, signed evidence</summary>
@@ -309,18 +313,19 @@ flowchart TB
 
 </details>
 
-<br>
+---
 
 <a href="https://finotch.vercel.app/"><img align="left" src="assets/projects/finotch.svg" width="420" alt="Finotch: the MacBook notch opens into a music player, turns into a focus timer, then today's calendar, and closes."></a>
 
-### Finotch turns the MacBook notch into something useful
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/finotch-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/finotch-light.svg"><img src="assets/names/finotch-dark.svg" height="54" alt="Finotch"></picture></h3>
+
+**Turns the MacBook notch into something useful**
 
 A Mac app that opens when you hover the notch: music with synced lyrics, calendar, tasks, a focus timer and a shelf for files.
 
-A real product, with a 7-day free trial, a one-time price and its own license server.
+A real product, with a 7-day free trial, a one-time price and its own license server.<br clear="all">
 
-<sub>Swift · SwiftUI · Core Animation · Razorpay</sub><br>
-**[Try Finotch →](https://finotch.vercel.app/)** · [Guide](https://finotch.vercel.app/guide.html)<br clear="all">
+**[Try Finotch →](https://finotch.vercel.app/)** · [Guide](https://finotch.vercel.app/guide.html) &nbsp; <sub>Swift · SwiftUI · Core Animation · Razorpay</sub>
 
 <details>
 <summary><b>Inside Finotch</b>: what lives in the notch</summary>

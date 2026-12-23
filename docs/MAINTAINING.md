@@ -5,6 +5,7 @@ Projects and achievements live in `data/`. The README, the drawings and the comp
 | To change | Edit | Then run |
 | --- | --- | --- |
 | A project, its links or its diagram | [`data/projects.json`](../data/projects.json) | `python3 scripts/build_readme.py` |
+| A featured project's name or colour | [`data/projects.json`](../data/projects.json) | `python3 scripts/build_assets.py` and `python3 scripts/build_readme.py` |
 | A walkthrough | `data/walkthroughs/` | `python3 scripts/build_readme.py` |
 | An event on the timeline | [`data/achievements.json`](../data/achievements.json) | `python3 scripts/build_assets.py` and `python3 scripts/build_readme.py` |
 | The hero, covers, buttons or stack | `scripts/draw_*.py` | `python3 scripts/build_assets.py` |

@@ -32,16 +32,24 @@ def fold(summary, name, flow=None):
     return f"<details>\n<summary>{summary}</summary>\n<br>\n\n{body}\n\n</details>\n"
 
 
+def wordmark(p):
+    src = f"assets/names/{p['id']}"
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{src}-dark.svg"><source media="(prefers-color-scheme: light)" '
+            f'srcset="{src}-light.svg"><img src="{src}-dark.svg" height="54" alt="{p["name"]}"></picture>')
+
+
 def featured():
     out = []
     for i, p in enumerate(PROJECTS["featured"]):
         side = "left" if i % 2 == 0 else "right"
         links = " · ".join([f"**[{p['action']} →]({p['url']})**"] + [f"[{a}]({b})" for a, b in p["links"]])
+        claim = p["headline"].removeprefix(p["name"]).strip()  # the name is already above it, large
         out.append(f'<a href="{p.get("cover", p["url"])}"><img align="{side}" src="assets/projects/{p["id"]}.svg" width="420" alt="{p["alt"]}"></a>\n\n'
-                   f"### {p['headline']}\n\n{p['description']}\n\n{p['proof']}\n\n<sub>{' · '.join(p['stack'])}</sub><br>\n{links}<br clear=\"all\">\n\n"
+                   f"<h3>{wordmark(p)}</h3>\n\n**{claim[0].upper() + claim[1:]}**\n\n{p['description']}\n\n{p['proof']}<br clear=\"all\">\n\n"
+                   f"{links} &nbsp; <sub>{' · '.join(p['stack'])}</sub>\n\n"
                    + fold(f"<b>Inside {p['name']}</b>: {p['inside']}", p["id"], p["flow"])
                    + (fold(f"<b>Try it here</b>: {p['play'][0].lower() + p['play'][1:]}", p["id"] + "-play") if "play" in p else ""))
-    return "\n<br>\n\n".join(out)
+    return "\n---\n\n".join(out)
 
 
 def more():
