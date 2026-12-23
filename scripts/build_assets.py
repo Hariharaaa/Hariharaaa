@@ -387,6 +387,131 @@ def vantage():
                  "Vantage cover: three investments looked through to their holdings, all reaching the same stock", defs, art, bg)
 
 
+def yonder():
+    gold, pale, bg = "#FBBF24", "#FEF3C7", "#0B0B10"
+    cx, cy, tilt = 850, 236, math.radians(-16)
+
+    def at(r, a):  # the disc, seen from above its edge
+        x, y = r * math.cos(a), r * math.sin(a) * .42
+        return cx + x * math.cos(tilt) - y * math.sin(tilt), cy + x * math.sin(tilt) + y * math.cos(tilt)
+
+    art = f'<ellipse cx="{cx}" cy="{cy}" rx="380" ry="230" fill="url(#gw)"/><g mask="url(#m)" fill="none" stroke-linecap="round">'
+    for r in range(60, 361, 50):
+        ring = smooth([at(r, k / 60 * math.tau) for k in range(61)], 5)
+        art += f'<path d="{ring}" stroke="{gold}" stroke-width="1" opacity=".16"/>'
+    # every star comes from its index alone, as in the game: computed, never stored
+    tiers = {}
+    for k in range(2600):
+        arm, u = k % 4, _r(k, 1) ** .72
+        r = 14 + 350 * u
+        spread = (.62 - .34 * u) * (_r(k, 2) + _r(k, 3) - 1)
+        x, y = at(r, arm * math.pi / 2 + 1.05 * math.log(r / 14) + spread * 1.5)
+        y += 13 * math.exp(-r / 70) * (_r(k, 4) * 2 - 1)
+        tiers.setdefault((int(u * 3.99), int(_r(k, 5) ** 3 * 2.99)), []).append((x, y))
+    for (band, big), stars in sorted(tiers.items()):
+        d = "".join(f"M{n(x)} {n(y)}h0" for x, y in stars)
+        art += f'<path d="{d}" stroke="{mix("#FFFBEB", "#B4690E", band / 4)}" stroke-width="{1.5 + big * 1.1:.1f}" opacity="{.95 - band * .14:.2f}"/>'
+    art += f'</g><circle cx="{cx}" cy="{cy}" r="58" fill="url(#core)"/>'
+    # one flight, one flag
+    sx, sy = at(262, math.radians(-52))
+    flight = f"M560 418C760 476 1010 420 1064 300S{n(sx + 44)} {n(sy + 70)} {n(sx)} {n(sy)}"
+    art += f'<path d="{flight}" fill="none" stroke="{INK}" stroke-width="2" opacity=".7"/>'
+    art += signal(flight, gold, "#fff", 2.8, 7) + node(560, 418, 6, INK, bg, False) + node(sx, sy, 9, gold, bg)
+    art += (f'<path d="M{n(sx)} {n(sy - 9)}v-58" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>'
+            f'<path d="M{n(sx + 1)} {n(sy - 66)}l34 11-34 12z" fill="{gold}"/>')
+    art += label("your flag", sx + 24, sy + 7, INK, size=19, halo=bg)
+    defs = (f'<radialGradient id="core"><stop stop-color="#FFFBEB"/><stop offset=".25" stop-color="{pale}" stop-opacity=".75"/>'
+            f'<stop offset="1" stop-color="{gold}" stop-opacity="0"/></radialGradient>')
+    return cover("Yonder", ["640 billion stars,", "computed, never stored"], "#D97706",
+                 "Yonder cover: a spiral galaxy with a flight path to one star, marked with a flag", defs, art, bg)
+
+
+def kavrix():
+    red, amber, bg = "#FB7185", "#FDBA74", "#100B10"
+    hx, hy = 806, 300  # where the crowd is tightest
+
+    def density(x, y):
+        d = math.exp(-(((x - hx) / 150) ** 2 + ((y - hy) / 92) ** 2))
+        d += .42 * math.exp(-(((x - 1030) / 120) ** 2 + ((y - 372) / 70) ** 2))
+        return d + .07 * noise(x / 60, y / 60, 41)
+
+    art = f'<ellipse cx="{hx}" cy="{hy}" rx="320" ry="240" fill="url(#gw)"/><g mask="url(#m)">'
+    levels = [.14, .26, .4, .55, .7, .85]
+    iso = contours(density, (500, 90, 1210, 490), 6, levels)
+    for i, lv in enumerate(levels):
+        d = "".join(smooth(p) for p in iso[lv])
+        art += f'<path d="{d}" fill="{red}" fill-opacity=".055" stroke="{mix("#7C3A4A", red, i / 4)}" stroke-width="{1.2 + i * .12:.1f}"/>'
+    people, tiers = [], {}
+    for k in range(9000):  # one dot per person, never overlapping
+        x, y = 505 + _r(k, 1) * 690, 100 + _r(k, 2) * 372
+        if x > 985 and y < 190:  # room for the label
+            continue
+        v = density(x, y)
+        if _r(k, 3) < v * 1.25 and all(abs(x - a) + abs(y - b) > 10.5 for a, b in people):
+            people.append((x, y))
+            tiers.setdefault(min(3, int(v * 4)), []).append((x, y))
+    for band, pts in sorted(tiers.items()):
+        d = "".join(f"M{n(x)} {n(y)}h0" for x, y in pts)
+        art += f'<path d="{d}" fill="none" stroke="{mix(amber, "#FFF1F2", band / 3)}" stroke-width="{4.2 + band * .4:.1f}" stroke-linecap="round" opacity="{.5 + band * .16:.2f}"/>'
+    art += "</g>"
+    # the drone and what it sees
+    dx, dy = 806, 74
+    art += f'<path d="M{dx} {dy + 10}L{hx - 178} 250V396H{hx + 178}V250z" fill="url(#beam)"/>'
+    corners = [(hx - 178, 212, 1, 1), (hx + 178, 212, -1, 1), (hx - 178, 396, 1, -1), (hx + 178, 396, -1, -1)]
+    art += '<path d="' + "".join(f"M{x} {y + 26 * v}V{y}H{x + 26 * h}" for x, y, h, v in corners)
+    art += f'" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    art += f'<g fill="none" stroke="{INK}" stroke-linecap="round"><path d="M{dx - 44} {dy - 14}L{dx - 14} {dy}M{dx + 44} {dy - 14}L{dx + 14} {dy}" stroke-width="4"/>'
+    for side in (-1, 1):
+        x = dx + side * 46
+        art += f'<path d="M{x} {dy - 14}v-9M{x - 27} {dy - 25}h54" stroke-width="2.6"/>'
+    art += (f'</g><rect x="{dx - 19}" y="{dy - 10}" width="38" height="20" rx="8" fill="{INK}"/>'
+            f'<circle cx="{dx}" cy="{dy + 13}" r="6" fill="{bg}" stroke="{red}" stroke-width="2.6"/>')
+    art += f'<path d="M{hx + 178} 212L{hx + 202} 166" stroke="{INK}" stroke-width="1.5"/>' + label("crush risk", hx + 202, 112, DIM, size=19) + text("HIGH", hx + 201, 150, 38, red, "strong")
+    art += signal(f"M{dx} {dy + 20}V{hy}", red, "#fff", 2.6, 5, 0, 20)
+    defs = (f'<linearGradient id="beam" x2="0" y2="1"><stop stop-color="{red}" stop-opacity=".34"/>'
+            f'<stop offset="1" stop-color="{red}" stop-opacity="0"/></linearGradient>')
+    return cover("Kavrix", ["Early warning for", "crowd crushes"], "#E11D48",
+                 "Kavrix cover: a drone over a crowd, with density contours tightening around a high crush risk", defs, art, bg)
+
+
+def finotch():
+    lime, bg = "#BEF264", "#0C0F0B"
+    x0, x1, top, cx = 520, 1160, 58, 840
+    art = f'<ellipse cx="{cx}" cy="200" rx="380" ry="260" fill="url(#gw)"/>'
+    # a MacBook's display, cut off by the cover
+    art += (f'<path d="M{x0} 500V{top + 26}a26 26 0 0 1 26-26H{x1 - 26}a26 26 0 0 1 26 26V500" fill="url(#wall)" stroke="#4B5563" stroke-width="2.5"/>')
+    waves = ""
+    for i in range(9):
+        pts = [(x, 318 + i * 21 + 26 * noise(x / 150, i * .35, 51) + 10 * noise(x / 60, i * .5, 52)) for x in range(x0 - 10, x1 + 12, 8)]
+        waves += f'<path d="{smooth(pts, 6)}" stroke-width="1.4" opacity="{.62 - i * .05:.2f}"/>'
+    art += f'<g clip-path="url(#scr)" fill="none" stroke="{lime}">{waves}</g>'
+    # the notch, open
+    w, h, r = 214, 196, 34
+    art += (f'<path d="M{cx - w - 16} {top + 1}q16 0 16 16V{top + h - r}a{r} {r} 0 0 0 {r} {r}H{cx + w - r}a{r} {r} 0 0 0 {r}-{r}V{top + 17}q0-16 16-16z" fill="#000" stroke="#2A3026" stroke-width="1.5"/>'
+            f'<circle cx="{cx}" cy="{top + 19}" r="6" fill="#111827" stroke="#374151" stroke-width="2"/>')
+    ax, ay = cx - w + 26, top + 48  # album art: rings, like a record
+    art += f'<rect x="{ax}" y="{ay}" width="92" height="92" rx="18" fill="url(#art)"/><g fill="none" stroke="#0C0F0B" stroke-width="2" opacity=".55">'
+    art += "".join(f'<circle cx="{ax + 46}" cy="{ay + 46}" r="{q}"/>' for q in (10, 18, 26, 34)) + "</g>"
+    for i in range(24):  # level meter
+        hgt = 10 + 44 * abs(math.sin(i * .62) * math.cos(i * .23 + .4)) + 8 * _r(i, 6)
+        x = ax + 122 + i * 10.6
+        art += f'<path d="M{n(x)} {n(ay + 34 - hgt / 2)}v{n(hgt)}" stroke="{lime if i < 14 else "#4D5A3C"}" stroke-width="5" stroke-linecap="round"/>'
+    bar = f"M{ax + 122} {ay + 84}h244"
+    art += (f'<path d="{bar}" stroke="#2F362A" stroke-width="6" stroke-linecap="round"/>'
+            f'<path d="M{ax + 122} {ay + 84}h146" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+            f'<circle cx="{ax + 268}" cy="{ay + 84}" r="8" fill="{INK}"/>')
+    # its tabs: music, calendar, timer, tasks, shelf
+    for i in range(5):
+        art += f'<circle cx="{cx + (i - 2) * 26}" cy="{top + h - 24}" r="{6 if i == 0 else 4}" fill="{lime if i == 0 else "#4B5563"}"/>'
+    # the pointer that opened it
+    art += (f'<path d="M{cx + 118} {top + h + 12}l0 44 11-10 8 18 8-4-8-17 15-1z" fill="{INK}" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')
+    defs = (f'<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#1A2212"/><stop offset="1" stop-color="#0F1410"/></linearGradient>'
+            f'<linearGradient id="art" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ECFCCB"/><stop offset="1" stop-color="#65A30D"/></linearGradient>'
+            f'<clipPath id="scr"><path d="M{x0} 500V{top}H{x1}V500z"/></clipPath>')
+    return cover("Finotch", ["Your MacBook's notch,", "put to work"], "#65A30D",
+                 "Finotch cover: a MacBook screen with the notch opened into a music player", defs, art, bg)
+
+
 # ---- footer ---------------------------------------------------------------------------
 
 def footer(theme):
@@ -462,7 +587,7 @@ def main():
         files[f"footer-{theme}.svg"] = footer(theme)
         for key, (title, items) in STACK.items():
             files[f"stack/{key}-{theme}.svg"] = stack(theme, title, items)
-    for draw in (levee, dropwise, dusk, vantage):
+    for draw in (vantage, yonder, levee, kavrix, finotch, dropwise, dusk):
         files[f"projects/{draw.__name__}.svg"] = draw()
     for name, body in files.items():
         (OUT / name).write_text(body)
