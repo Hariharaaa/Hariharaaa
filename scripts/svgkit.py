@@ -3,6 +3,7 @@ import json
 import math
 import re
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 GLYPHS = json.loads((Path(__file__).parent / "glyphs.json").read_text())
 
@@ -10,6 +11,11 @@ GLYPHS = json.loads((Path(__file__).parent / "glyphs.json").read_text())
 def n(v):
     s = f"{v:.1f}"
     return "0" if s in ("-0.0", "0.0") else s.removesuffix(".0")
+
+
+def mix(a, b, t):
+    a, b = (tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in (a, b))
+    return "#" + "".join(f"{round(x + (y - x) * max(0, min(1, t))):02X}" for x, y in zip(a, b))
 
 
 # ---- lettering: outlined, so it looks the same on every device ----------------
@@ -21,6 +27,16 @@ def measure(text, size, style="text", track=0):
     return w * size / 1000 + track * max(len(text) - 1, 0)
 
 
+def fit(s, width, size, style="text"):
+    """Keep only characters we have outlines for, and shorten to fit."""
+    s = " ".join("".join(c if c in GLYPHS[style]["glyphs"] else " " for c in s).split())
+    if measure(s, size, style) <= width:
+        return s
+    while s and measure(s + "...", size, style) > width:
+        s = s[:-1]
+    return s.rstrip(" ,.;:-") + "..."
+
+
 def text(s, x, y, size, fill, style="text", anchor="start", track=0, extra=""):
     face, k = GLYPHS[style], size / 1000
     x -= {"start": 0, "middle": 0.5, "end": 1}[anchor] * measure(s, size, style, track)
@@ -28,7 +44,7 @@ def text(s, x, y, size, fill, style="text", anchor="start", track=0, extra=""):
     for i, c in enumerate(s):
         adv, d = face["glyphs"][c]
         out.append(re.sub(r"(-?\d+) (-?\d+)",
-                          lambda m: f"{int(m[1]) * k + x:.2f} {int(m[2]) * k + y:.2f}", d))
+                          lambda m: f"{n(int(m[1]) * k + x)} {n(int(m[2]) * k + y)}", d))
         x += (adv + face["kern"].get(s[i:i + 2], 0)) * k + track
     return f'<path fill="{fill}" d="{"".join(out)}"{extra}/>'
 
@@ -149,9 +165,66 @@ def signal(d, color, head, width=2, dur=7, delay=0, tail=9):
 
 MOTION = ("<style>.s{stroke-dashoffset:calc(var(--o) * 1px - 62px);animation:t 7s linear infinite}"
           "@keyframes t{from{stroke-dashoffset:calc(var(--o) * 1px)}to{stroke-dashoffset:calc(var(--o) * 1px - 110px)}}"
-          "@media(prefers-reduced-motion:reduce){.s{animation:none}}</style>")
+          "@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>")
+
+
+class Story:
+    """One looping story, told in CSS keyframes.
+
+    What an element looks like without its animation is the finished picture. The loop opens on that
+    picture (it starts at `rest` percent) and it is also what reduced-motion visitors keep.
+    """
+
+    def __init__(self, loop, rest=88):
+        self.loop, self.rest, self.rules = loop, rest, {}
+
+    def at(self, frames, dur=0, delay=None, ease="ease-in-out"):
+        """frames: {percent or (from, to): css}. Returns a class attribute."""
+        body = "".join(",".join(f"{q:g}%" for q in (k if isinstance(k, tuple) else (k,))) + "{" + css + "}"
+                       for k, css in frames.items())
+        wait = -self.loop * self.rest / 100 if delay is None and not dur else (delay or 0)
+        key = (body, dur or self.loop, wait, ease)
+        name = self.rules.setdefault(key, f"k{len(self.rules)}")
+        return f' class="{name}"'
+
+    def show(self, a, b, low=0, ease="ease-out"):
+        """Hidden until a, fully there by b, then it stays until the loop starts over."""
+        return self.at({0: "opacity:1", 4: f"opacity:{low}", a: f"opacity:{low}", (b, 100): "opacity:1"}, ease=ease)
+
+    def pop(self, a, b, small=.6):
+        """Like show, but it lands with a little spring. Draw the element around 0,0."""
+        return self.at({0: "opacity:1;transform:none", 4: f"opacity:0;transform:scale({small})",
+                        a: f"opacity:0;transform:scale({small})", (a + b) / 2: "opacity:1;transform:scale(1.08)",
+                        (b, 100): "opacity:1;transform:none"})
+
+    def ring(self, x, y, r, color, a, b, grow=3.2, width=3):
+        """A pulse that spreads once. Not part of the finished picture."""
+        c = self.at({(0, a): "opacity:0;transform:scale(1)", a + 1: "opacity:.9;transform:scale(1)",
+                     (b, 100): f"opacity:0;transform:scale({grow})"}, ease="ease-out")
+        return (f'<g transform="translate({n(x)} {n(y)})"><circle r="{n(r)}" fill="none" stroke="{color}" '
+                f'stroke-width="{width}" opacity="0"{c}/></g>')
+
+    def run(self, d, color, a, b, head="#fff", width=3, tail=16):
+        """A light that crosses the path once, between a and b."""
+        out = ""
+        for length, w, c, o in ((tail, width, color, .6), (tail * .4, width, color, 1), (.4, width * 2.2, head, 1)):
+            k = self.at({(0, a): f"stroke-dashoffset:{length:g}px", (b, 100): "stroke-dashoffset:-102px"})
+            out += (f'<path d="{d}" pathLength="100" stroke="{c}" stroke-width="{n(w)}" opacity="{o}" '
+                    f'stroke-dasharray="{length:g} 300" stroke-dashoffset="-102"{k}/>')
+        return f'<g fill="none" stroke-linecap="round">{out}</g>'
+
+    def style(self):
+        out = ""
+        for (body, dur, wait, ease), name in self.rules.items():
+            out += f"@keyframes {name}{{{body}}}.{name}{{animation:{name} {dur:g}s {ease} {wait:g}s infinite}}"
+        return out
+
+
+def motion(*stories):
+    return MOTION.replace("@media", "".join(s.style() for s in stories) + "@media", 1)
 
 
 def svg(w, h, title, body):
+    title = escape(title, {'"': "&quot;"})
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
             f'aria-label="{title}"><title>{title}</title>{body}</svg>\n')

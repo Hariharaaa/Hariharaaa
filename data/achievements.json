@@ -1,0 +1,14 @@
+[
+  {"date": "Jul 2026", "event": "Codex Nightline", "host": "OpenAI Codex, Kochi Metro", "status": "Participant", "project": "CodexNightline", "color": "#38BDF8",
+   "link": "https://github.com/Hariharaaa/CodexNightline"},
+  {"date": "Sep 2026", "event": "Midnight Builder Challenge", "host": "Approved at Level 6", "status": "Milestone completed", "project": "FullMoon", "color": "#A78BFA",
+   "link": "https://github.com/Hariharaaa/Moonlight"},
+  {"date": "Sep 2026", "event": "SEBI Jury Award", "host": "Global Fintech Fest 2026", "status": "Award recipient", "project": "Vantage", "color": "#34D399",
+   "link": "https://github.com/Hariharaaa/Vantage", "top": true},
+  {"date": "Dec 2026", "event": "CipherCop 2026", "host": "Team of four", "status": "Project submitted", "project": "Kavrix", "color": "#FB7185",
+   "link": "https://github.com/Hariharaaa/Kavrix"},
+  {"date": "Dec 2026", "event": "DATANYX'26", "host": "Team build", "status": "Participant", "project": "Sakshyam", "color": "#38BDF8",
+   "link": "https://github.com/Hariharaaa/Sakshyam"},
+  {"date": "Dec 2026", "event": "Gnome Tavern Hackathon", "host": "On a Gno.land testnet", "status": "Participant", "project": "Yonder", "color": "#FBBF24",
+   "link": "https://yonder-the-space.vercel.app"}
+]
