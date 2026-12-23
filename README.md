@@ -17,7 +17,7 @@ I'm a third-year computer science student in Chennai, India, and the founder of 
 
 ## Selected work
 
-<a href="https://github.com/Hariharaaa/Vantage"><img src="assets/projects/vantage.svg" width="100%" alt="Vantage: see what your funds really own. Three investments looked through to their holdings, all reaching the same stock."></a>
+<a href="https://vantage-portfolio.netlify.app/"><img src="assets/projects/vantage.svg" width="100%" alt="Vantage: see what your funds really own. Three investments looked through to their holdings, all reaching the same stock."></a>
 
 ### Vantage won the SEBI Jury Award at Global Fintech Fest 2026
 
@@ -26,7 +26,7 @@ Portfolio intelligence for Indian retail investors. It looks through every fund 
 Every score is a documented rule you can check. Gemini explains the numbers and is never allowed to calculate them.
 
 Next.js · TypeScript · Gemini · Puppeteer<br>
-**[Code](https://github.com/Hariharaaa/Vantage)**
+**[Live webpage](https://vantage-portfolio.netlify.app/)** · **[Code](https://github.com/Hariharaaa/Vantage)**
 
 <br>
 
@@ -52,7 +52,7 @@ Donors pledge once. When a hurricane is forecast, vetted local groups get the mo
 A full replay of Hurricane Helene costs about $0.035 in model usage. Payments run on PayPal's sandbox.
 
 Next.js · TypeScript · Claude · PayPal<br>
-**[Live demo](https://levee-pi.vercel.app/)** · **[Video](https://youtu.be/SCKDH2wnVVg)** · **[Code](https://github.com/Hariharaaa/LEVee)**
+**[Live webpage](https://levee-pi.vercel.app/)** · **[Video](https://youtu.be/SCKDH2wnVVg)** · **[Code](https://github.com/Hariharaaa/LEVee)**
 
 <br>
 
@@ -65,7 +65,7 @@ It counts people in drone footage and turns density and movement into a crush-ri
 Events are hash-chained and each run is signed, so tampering shows. The AI ran on recorded footage, and the drones are simulated. Built by a team of four for CipherCop 2026.
 
 Python · YOLOv8 · FastAPI · React<br>
-**[Live demo](https://kavrix-blond.vercel.app/)** · **[Code](https://github.com/Hariharaaa/Kavrix)**
+**[Live webpage](https://kavrix-blond.vercel.app/)** · **[Code](https://github.com/Hariharaaa/Kavrix)**
 
 <br>
 
@@ -85,11 +85,11 @@ Swift · SwiftUI · Core Animation · Razorpay<br>
 <a href="https://dropwise-three.vercel.app/"><img src="assets/projects/dropwise.svg" width="420" alt="Dropwise: AI requests, measured in water. Of 200 requests, 45 are answered from cache, 72 go to a small model and 83 to a large one."></a>
 <a href="https://github.com/Hariharaaa/DUSK"><img src="assets/projects/dusk.svg" width="420" alt="Dusk: fit for duty, proven without the health data. A biometric waveform enters a moon and leaves as a single proof."></a>
 
-- **[Dropwise](https://github.com/Hariharaaa/Dropwise)**: measures the water behind AI requests and cuts the waste, with 22.5% fewer model calls and 24.1% fewer tokens in a 200-request test that replayed recorded answers and repeated a quarter of its prompts · [Demo](https://dropwise-three.vercel.app/) · [Video](https://youtu.be/qcdsdRbtRNA)
+- **[Dropwise](https://github.com/Hariharaaa/Dropwise)**: measures the water behind AI requests and cuts the waste, with 22.5% fewer model calls and 24.1% fewer tokens in a 200-request test that replayed recorded answers and repeated a quarter of its prompts · [Live webpage](https://dropwise-three.vercel.app/) · [Video](https://youtu.be/qcdsdRbtRNA)
 - **[Dusk](https://github.com/Hariharaaa/DUSK)**: pre-shift fitness checks for pilots and surgeons, proven on Midnight TestNet without revealing the health data
 - **[Valter.ai](https://valterai.vercel.app/)**: stock research in plain English, built on Claude and TradingView charts
-- **[DisasterReliefRail](https://github.com/Hariharaaa/DisasterReliefRail)**: transparent aid payments through two Soroban contracts on Stellar testnet · [Demo](https://disasterreliefrail.vercel.app/)
-- **[FullMoon](https://github.com/Hariharaaa/Moonlight)**: sealed-bid auctions with zero-knowledge proofs, approved at Level 6 of the Midnight Builder Challenge · [Demo](https://moonlight-nine-theta.vercel.app/)
+- **[DisasterReliefRail](https://github.com/Hariharaaa/DisasterReliefRail)**: transparent aid payments through two Soroban contracts on Stellar testnet · [Live webpage](https://disasterreliefrail.vercel.app/)
+- **[FullMoon](https://github.com/Hariharaaa/Moonlight)**: sealed-bid auctions with zero-knowledge proofs, approved at Level 6 of the Midnight Builder Challenge · [Live webpage](https://moonlight-nine-theta.vercel.app/)
 - **Pulmira AI**: a respiratory digital twin that links vitals to air quality and simulates what would help · Private, in progress
 
 <details>
@@ -99,7 +99,7 @@ Swift · SwiftUI · Core Animation · Razorpay<br>
 
 **AI and data**
 
-- **[Carbon Predictor](https://github.com/Hariharaaa/CarbonPredictor)**: estimates company Scope 1 and 2 emissions with XGBoost, explained with SHAP · [Demo](https://carbonpredictor.streamlit.app/)
+- **[Carbon Predictor](https://github.com/Hariharaaa/CarbonPredictor)**: estimates company Scope 1 and 2 emissions with XGBoost, explained with SHAP · [Live webpage](https://carbonpredictor.streamlit.app/)
 - **[ESG Controversy Detection](https://github.com/Hariharaaa/ControversyDetectionSystem)**: DistilBERT and FinBERT over news and SEC filings, with rolling risk scores
 - **[Sakshyam](https://github.com/Hariharaaa/Sakshyam)**: evidence-checked early warning for urban crime trends, a team build for DATANYX'26
 - **[AuthentiQ.ai](https://github.com/Hariharaaa/AuthentiQ.ai)**: document verification that flags fraud and anchors integrity on a blockchain
@@ -124,7 +124,7 @@ Swift · SwiftUI · Core Animation · Razorpay<br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack/languages-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stack/languages-light.svg">
-  <img src="assets/stack/languages-dark.svg" width="420" alt="Languages: Python, TypeScript, JavaScript, Dart, Rust">
+  <img src="assets/stack/languages-dark.svg" width="420" alt="Languages: Python, TypeScript, Swift, JavaScript, Dart, Rust">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack/frontend-dark.svg">

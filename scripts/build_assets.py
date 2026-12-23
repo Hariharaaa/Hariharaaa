@@ -546,8 +546,8 @@ def footer(theme):
 
 ICONS = json.loads((Path(__file__).parent / "icons.json").read_text())  # Simple Icons, CC0
 STACK = {
-    "languages": ("Languages", [("python", "Python"), ("typescript", "TypeScript"), ("javascript", "JavaScript"),
-                                ("dart", "Dart"), ("rust", "Rust")]),
+    "languages": ("Languages", [("python", "Python"), ("typescript", "TypeScript"), ("swift", "Swift"),
+                                ("javascript", "JavaScript"), ("dart", "Dart"), ("rust", "Rust")]),
     "frontend": ("Frontend & Mobile", [("nextdotjs", "Next.js"), ("react", "React"), ("tailwindcss", "Tailwind"),
                                        ("flutter", "Flutter"), ("figma", "Figma")]),
     "backend": ("Backend & Databases", [("fastapi", "FastAPI"), ("flask", "Flask"), ("nodedotjs", "Node.js"),
