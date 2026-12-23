@@ -354,14 +354,62 @@ flowchart TB
 macOS 14 or later, on Apple Silicon and Intel.
 
 </details>
+
+---
+
+<a href="https://github.com/Hariharaaa/DUSK"><img align="right" src="assets/projects/dusk.svg" width="420" alt="Dusk: reaction, tremor and speech signals enter a moon as its shadow clears. One answer comes out, fit for duty."></a>
+
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/dusk-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/dusk-light.svg"><img src="assets/names/dusk-dark.svg" height="54" alt="Dusk"></picture></h3>
+
+**Shows a worker is fit for duty, not their health data**
+
+A check before the shift, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech.
+
+Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.<br clear="all">
+
+**[See Dusk's code →](https://github.com/Hariharaaa/DUSK)** &nbsp; <sub>Python · React · Claude · Midnight</sub>
+
+<details>
+<summary><b>Inside Dusk</b>: what stays private, what goes public</summary>
+<br>
+
+**How it works.** Code turns the three tests into four scores, and an average of 60 or more is fit for duty. The scores stay in Dusk's own database.
+
+```mermaid
+flowchart TB
+    tests["Three short tests<br/>memory, hands, voice"]
+    score{{"Scoring<br/>fixed rules"}}
+    brief["Claude<br/>writes the briefing"]
+    store["Private record"]
+    chain["Midnight<br/>fingerprint and result"]
+    pass["Readiness passport<br/>QR code"]
+    tests --> score
+    score --> brief
+    score -->|"full scores"| store
+    score -->|"SHA-256"| chain
+    chain --> pass
+```
+
+**What goes on the blockchain.** The employee ID, fit or not fit, and a fingerprint of the full result. Nothing about reaction time, tremor or voice.
+
+**Engineering decisions**
+- Fingertips are measured against the palm, not the picture, so a shaky camera doesn't count as a shaky hand.
+- Below 24 frames a second, the tremor test refuses to run instead of guessing.
+- Only the holder of the owner key can write a record. A zero-knowledge proof checks the key without revealing it.
+
+**The hard part.** Showing that a check happened, and that nobody edited it later, without publishing anyone's health data.
+
+Built for Midnight's test networks. It is a screening tool, not a medical diagnosis.
+
+</details>
 <!-- projects:end -->
 
 <!-- more:start -->
 <details>
-<summary><b>17 more projects</b>: Dropwise, Dusk, Valter.ai, Pulmira AI, Carbon Predictor and others</summary>
+<summary><b>16 more projects</b>: Dropwise, Valter.ai, Pulmira AI, Carbon Predictor, ESG Controversy Detection and others</summary>
 <br>
 
-<a href="https://dropwise-three.vercel.app/"><img src="assets/projects/dropwise.svg" width="420" alt="Dropwise: AI requests, measured in water. Of 200 requests, 45 are answered from cache, 72 go to a small model and 83 to a large one."></a> <a href="https://github.com/Hariharaaa/DUSK"><img src="assets/projects/dusk.svg" width="420" alt="Dusk: fit for duty, proven without the health data. A biometric waveform enters a moon and leaves as a single proof."></a>
+<a href="https://dropwise-three.vercel.app/"><img src="assets/projects/dropwise.svg" width="420" alt="Dropwise: AI requests, measured in water. Of 200 requests, 45 are answered from cache, 72 go to a small model and 83 to a large one."></a>
 
 **AI and data**
 
@@ -375,19 +423,18 @@ macOS 14 or later, on Apple Silicon and Intel.
 - **[CodexNightline](https://github.com/Hariharaaa/CodexNightline)**: designs and diagrams user-retention systems from a short brief
 - **PrepareView**: AI interview practice for students, built with Flutter · Private
 
-**Web3**
-
-- **[Dusk](https://github.com/Hariharaaa/DUSK)**: pre-shift fitness checks for pilots and surgeons, proven on Midnight TestNet without revealing the health data
-- **[DisasterReliefRail](https://github.com/Hariharaaa/DisasterReliefRail)**: transparent aid payments through two Soroban contracts on Stellar testnet · [Website](https://disasterreliefrail.vercel.app/)
-- **[FullMoon](https://github.com/Hariharaaa/Moonlight)**: sealed-bid auctions with zero-knowledge proofs, approved at Level 6 of the Midnight Builder Challenge · [Website](https://moonlight-nine-theta.vercel.app/)
-- **[DHRW](https://github.com/Hariharaaa/DHRW)**: patient-controlled medical records with smart contracts and IPFS
-- **[PollWithStellar](https://github.com/Hariharaaa/PollWithStellar)**: on-chain polls with live results on Stellar Testnet
-
 **Fintech**
 
 - **[Dry Run](https://github.com/Hariharaaa/dryRun)**: replay a real NIFTY 50 crash with ₹10 lakh of virtual money
 - **[TaxTrust](https://github.com/Hariharaaa/TAXTRUST)**: Indian income tax, computed line by line and sealed so an accountant can verify it
 - **[Trust-Pay](https://github.com/Hariharaaa/Trust-Pay)**: money that can only be spent on the category it was meant for
+
+**Web3**
+
+- **[DisasterReliefRail](https://github.com/Hariharaaa/DisasterReliefRail)**: transparent aid payments through two Soroban contracts on Stellar testnet · [Website](https://disasterreliefrail.vercel.app/)
+- **[FullMoon](https://github.com/Hariharaaa/Moonlight)**: sealed-bid auctions with zero-knowledge proofs, approved at Level 6 of the Midnight Builder Challenge · [Website](https://moonlight-nine-theta.vercel.app/)
+- **[DHRW](https://github.com/Hariharaaa/DHRW)**: patient-controlled medical records with smart contracts and IPFS
+- **[PollWithStellar](https://github.com/Hariharaaa/PollWithStellar)**: on-chain polls with live results on Stellar Testnet
 
 </details>
 <!-- more:end -->

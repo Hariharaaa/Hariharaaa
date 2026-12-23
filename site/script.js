@@ -158,6 +158,31 @@ const labs = {
     box.append(h('div', { class: 'mac' }, notch, h('p', { class: 'hint' }, matchMedia('(hover: hover)').matches ? 'Hover the notch' : 'Tap the notch')),
       h('figcaption', {}, 'Start the timer, then move away. The countdown stays beside the notch.'))
   },
+
+  dusk(box) {
+    const scores = { Hands: 82, Reaction: 74, Memory: 68, Speech: 80 }
+    const night = s('circle', { cy: 74, r: 78, fill: 'var(--panel)' })
+    const moon = s('svg', { viewBox: '0 0 160 160', 'aria-hidden': 'true' }, s('clipPath', { id: 'moon' }, s('circle', { cx: 80, cy: 80, r: 70 })),
+      s('g', { 'clip-path': 'url(#moon)' }, s('circle', { cx: 80, cy: 80, r: 70, fill: 'var(--accent)' }),
+        [[52, 58, 15], [98, 44, 9], [108, 92, 19], [66, 112, 12]].map(([cx, cy, r]) => s('circle', { cx, cy, r, fill: 'var(--panel)', opacity: .28 })), night),
+      s('circle', { cx: 80, cy: 80, r: 70, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }))
+    const big = h('strong'), small = h('span', { class: 'note' }), result = h('dd'), print = h('dd', { class: 'print' })
+    async function draw() {
+      const all = Object.values(scores), average = Math.round(all.reduce((a, b) => a + b, 0) / all.length), fit = average >= 60, record = JSON.stringify(scores)
+      night.setAttribute('cx', 80 - average * 1.5)
+      big.textContent = fit ? 'Fit for duty' : 'Not fit for duty'
+      small.textContent = `Average ${average}, and 60 is enough`
+      result.textContent = fit ? 'Fit' : 'Not fit'
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record))
+      if (record === JSON.stringify(scores)) print.textContent = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('')
+    }
+    box.append(h('div', { class: 'passport' }, moon, h('div', {}, h('h4', {}, 'On the blockchain'),
+      h('dl', {}, h('dt', {}, 'Employee'), h('dd', {}, 'E-1042'), h('dt', {}, 'Result'), result, h('dt', {}, 'Fingerprint'), print))),
+      h('div', { class: 'reading', role: 'status' }, big, small),
+      ...Object.keys(scores).map(k => slider(k, { min: 0, max: 100, value: scores[k], show: String, input: v => { scores[k] = v; draw() } })),
+      h('figcaption', {}, 'A made-up worker. Move a score: the fingerprint changes completely, but the score itself is never published.'))
+    draw()
+  },
 }
 
 // ---- architecture: press a part to see what it does and what it touches ----------------------

@@ -177,6 +177,39 @@
           ["pop", "closed", "a moment later"]
         ]
       }
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "accent": "#93C5FD",
+      "accentLight": "#1D4ED8",
+      "category": "Web3 and games",
+      "headline": "Dusk shows a worker is fit for duty, not their health data",
+      "description": "A check before the shift, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech.",
+      "proof": "Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.",
+      "stack": ["Python", "React", "Claude", "Midnight"],
+      "action": "See Dusk's code",
+      "url": "https://github.com/Hariharaaa/DUSK",
+      "links": [],
+      "alt": "Dusk: reaction, tremor and speech signals enter a moon as its shadow clears. One answer comes out, fit for duty.",
+      "inside": "what stays private, what goes public",
+      "flow": {
+        "nodes": [
+          {"id": "tests", "col": 0, "label": "Three short tests\nmemory, hands, voice", "text": "Memory and reaction time, a hand held up to the webcam and a traced spiral, then 30 seconds of reading aloud."},
+          {"id": "score", "col": 1, "label": "Scoring\nfixed rules", "text": "Four scores from 0 to 100. An average of 60 or more is fit for duty. No AI is involved in the decision.", "hub": true},
+          {"id": "brief", "col": 2, "label": "Claude\nwrites the briefing", "text": "Puts the scores into words. It can't change them, and a plain template steps in if it is unavailable."},
+          {"id": "store", "col": 2, "label": "Private record", "text": "The full scores stay in Dusk's own database."},
+          {"id": "chain", "col": 2, "label": "Midnight\nfingerprint and result", "text": "The blockchain holds the employee ID, fit or not fit, and a SHA-256 fingerprint of the full result. No scores."},
+          {"id": "pass", "col": 3, "label": "Readiness passport\nQR code", "text": "A supervisor scans it. If the record was changed afterwards, its fingerprint no longer matches the one on the chain."}
+        ],
+        "edges": [
+          ["tests", "score"],
+          ["score", "brief"],
+          ["score", "store", "full scores"],
+          ["score", "chain", "SHA-256"],
+          ["chain", "pass"]
+        ]
+      }
     }
   ],
   "more": [
@@ -194,18 +227,6 @@
         ["Website", "https://dropwise-three.vercel.app/"],
         ["Video", "https://youtu.be/qcdsdRbtRNA"]
       ]
-    },
-    {
-      "name": "Dusk",
-      "group": "Web3",
-      "category": "Web3 and games",
-      "stack": ["Midnight"],
-      "url": "https://github.com/Hariharaaa/DUSK",
-      "cover": "dusk",
-      "coverUrl": "https://github.com/Hariharaaa/DUSK",
-      "alt": "Dusk: fit for duty, proven without the health data. A biometric waveform enters a moon and leaves as a single proof.",
-      "text": "pre-shift fitness checks for pilots and surgeons, proven on Midnight TestNet without revealing the health data",
-      "links": []
     },
     {
       "name": "Valter.ai",

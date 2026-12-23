@@ -1,4 +1,4 @@
-"""The five featured covers. Each one acts out what the product does, on a loop."""
+"""The featured covers. Each one acts out what the product does, on a loop."""
 import math
 import re
 
@@ -404,7 +404,71 @@ def finotch():
     return cover("Finotch: the MacBook notch opens into a music player, turns into a focus timer, then today's calendar, and closes", "#65A30D", bg, defs, art, s)
 
 
-# ---- Dropwise and Dusk: wide banners for the smaller slots ----------------------------------------
+# ---- Dusk: three signals go in, one answer comes out ---------------------------------------------
+
+def dusk():
+    pale, blue, bg = "#BFDBFE", "#3B82F6", "#0A0D16"
+    s = Story(14, 86)
+    cx, cy, R = 786, 222, 146
+    art = f'<circle cx="{cx}" cy="{cy}" r="300" fill="url(#gw)"/>'
+    for k in range(60):  # a few stars, clear of everything else
+        x, y = 450 + rnd(k, 1) * 740, 14 + rnd(k, 2) * 452
+        if math.hypot(x - cx, y - cy) > R + 30 and (y < 70 or (y > 400 and abs(x - cx) > 170) or (x > 960 and abs(y - cy) > 90)):
+            art += f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(1 + 1.2 * rnd(k, 3))}" fill="{pale}" opacity="{.25 + .5 * rnd(k, 4):.2f}"/>'
+    # each signal repeats every 120 units, so sliding it by 120 loops cleanly
+    shapes = (lambda x: -34 * math.exp(-(((x % 120) - 60) / 5) ** 2) + 13 * math.exp(-(((x % 120) - 74) / 6) ** 2),
+              lambda x: 10 * math.sin(x * math.tau / 15) * (.7 + .3 * math.sin(x * math.tau / 120)),
+              lambda x: 25 * math.sin(x * math.tau / 10) * math.sin(x * math.tau / 120) ** 2)
+    art += '<g mask="url(#in)">'
+    for i, (word, wave) in enumerate(zip(("reaction", "tremor", "speech"), shapes)):
+        y = 132 + i * 100
+        slide = s.at({0: "transform:translateX(-120px)", 100: "transform:none"}, dur=(4, 6, 5)[i], ease="linear")
+        d = smooth([(x, y + wave(x)) for x in range(320, 800, 2)], 2)
+        art += f'<path d="{d}" fill="none" stroke="{pale}" stroke-width="3" stroke-linejoin="round"{slide}/>'
+    art += "</g>"
+    for i, word in enumerate(("reaction", "tremor", "speech")):
+        art += tag(word, 462, 132 + i * 100 - (44 if i == 0 else 34), halo=bg)
+    # the moon, drawn as rows of ground so the craters show
+    art += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#moon)"/><g clip-path="url(#disc)"><g fill="none" stroke="url(#lit)">'
+    craters = [(-55, -61, 35), (30, -88, 24), (69, -24, 41), (-17, 52, 46), (55, 77, 28), (-93, 17, 27), (100, 46, 19), (5, -28, 17)]
+    for row in range(-19, 20):
+        y0 = row * 7.6
+        if abs(y0) >= R:
+            continue
+        half, pts = math.sqrt(R * R - y0 * y0), []
+        for k in range(int(half * 2 / 4) + 1):
+            x = -half + k * 4
+            dz = 2.6 * noise(x / 22, y0 / 22, 31) + 1.2 * noise(x / 8, y0 / 8, 32)
+            for ax, ay, ar in craters:  # raised rim, sunken floor
+                q = math.hypot(x - ax, y0 - ay) / ar
+                dz += -8 * math.exp(-((q - 1) / .22) ** 2) + (5 * (1 - q * q) if q < 1 else 0)
+            pts.append((cx + x, cy + y0 + dz * min(1, (half - abs(x)) / 20)))
+        art += f'<path d="{smooth(pts, 5)}" stroke-width="{2.2 if row % 2 else 1.6}"/>'
+    # night slides off as the tests come in
+    night = s.at({0: "transform:none", 7: "transform:translateX(150px)", 14: "transform:translateX(150px)", (56, 100): "transform:none"})
+    art += f'</g><circle cx="{cx - 190}" cy="{cy - 12}" r="{R + 18}" fill="{bg}" opacity=".86"{night}/></g>'
+    art += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="url(#lit)" stroke-width="2.4"/>'
+    # one answer leaves
+    ox = 1084
+    art += f'<path d="M{cx + R + 12} {cy}H{ox - 44}" stroke="{pale}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".6"/>'
+    art += s.run(f"M{cx + R + 12} {cy}H{ox - 44}", pale, 54, 64, width=4, tail=30)
+    art += s.ring(ox, cy, 32, pale, 64, 78, 2.2)
+    art += (f'<g transform="translate({ox} {cy})"><g{s.pop(62, 68)}><circle r="32" fill="{blue}"/>'
+            f'<path d="M-13 1l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
+    art += f"<g{s.show(64, 70)}>" + tag("fit for duty", ox, cy + 74, INK, "middle") + "</g>"
+    art += tag("scores stay private", cx, 436, DIM, "middle", halo=bg)
+    defs = (f'<radialGradient id="moon" cx=".72" cy=".3" r=".9"><stop stop-color="#1E3A8A"/><stop offset=".55" stop-color="#14213F"/>'
+            f'<stop offset="1" stop-color="{bg}"/></radialGradient>'
+            f'<radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="{cx + 72}" cy="{cy - 66}" r="260"><stop stop-color="#F8FAFC"/>'
+            f'<stop offset=".34" stop-color="{pale}"/><stop offset=".68" stop-color="{blue}"/><stop offset="1" stop-color="#172554"/></radialGradient>'
+            '<linearGradient id="fd" gradientUnits="userSpaceOnUse" x1="440" y1="0" x2="680" y2="0"><stop stop-color="#fff" stop-opacity=".25"/>'
+            '<stop offset=".3" stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset=".94" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<mask id="in" maskUnits="userSpaceOnUse" x="440" y="0" width="260" height="480"><path fill="url(#fd)" d="M440 0h260v480h-260z"/></mask>'
+            f'<clipPath id="disc"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath>')
+    return cover("Dusk: reaction, tremor and speech signals enter a moon as its shadow clears. One answer comes out, fit for duty", blue, bg, defs, art, s)
+
+
+# ---- Dropwise: a wide banner for the smaller slot ------------------------------------------------
 
 def banner(name, lines, accent, alt, defs, art, base="#0B0F16"):
     y = 480 - 52 - 40 * (len(lines) - 1)
@@ -482,53 +546,5 @@ def dropwise():
                  "Dropwise cover: of 200 requests, 45 are answered from cache, 72 go to a small model and 83 to a large one", defs, art)
 
 
-def dusk():
-    lav, indigo, bg = "#C4B5FD", "#6366F1", "#0A0C15"
-    cx, cy, R = 872, 236, 186
-    art = f'<circle cx="{cx}" cy="{cy}" r="330" fill="url(#gw)"/>'
-    for k in range(46):  # a few stars, clear of the lettering
-        x, y = 600 + (rnd(k, 1) * 590), 16 + rnd(k, 2) * 440
-        if math.hypot(x - cx, y - cy) > R + 34 and not (abs(y - cy) < 90 and (x < 700 or x > 1080)):
-            art += f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(.8 + 1.1 * rnd(k, 3))}" fill="{lav}" opacity="{.25 + .5 * rnd(k, 4):.2f}"/>'
-    art += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#moon)"/><g clip-path="url(#disc)"><g fill="none" stroke="url(#lit)">'
-    craters = [(-70, -78, 44), (38, -112, 30), (88, -30, 52), (-22, 66, 58), (70, 98, 36), (-118, 22, 34), (128, 58, 24), (6, -36, 22)]
-    for row in range(-22, 23):
-        y0 = row * 8.4
-        if abs(y0) >= R or row == 0:
-            continue
-        half, pts = math.sqrt(R * R - y0 * y0), []
-        for k in range(int(half * 2 / 4) + 1):
-            x = -half + k * 4
-            dz = 3.2 * noise(x / 26, y0 / 26, 31) + 1.4 * noise(x / 9, y0 / 9, 32)
-            for ax, ay, ar in craters:  # raised rim, sunken floor
-                q = math.hypot(x - ax, y0 - ay) / ar
-                dz += -9 * math.exp(-((q - 1) / .22) ** 2) + (6 * (1 - q * q) if q < 1 else 0)
-            pts.append((cx + x, cy + y0 + dz * min(1, (half - abs(x)) / 24)))
-        art += f'<path d="{smooth(pts, 5)}" stroke-width="{1.9 if row % 2 else 1.3}"/>'
-    art += f'</g><path fill="{bg}" d="M{cx - R} {cy - 24}H{cx + R}V{cy + 24}H{cx - R}z" opacity=".62"/></g>'
-    art += (f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="url(#lit)" stroke-width="2"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{R + 26}" fill="none" stroke="{indigo}" stroke-width="1.2" stroke-dasharray="2 10" opacity=".8"/>')
-    # raw signal goes in, one proof comes out
-    wave = []
-    for k in range(0, 247):
-        x = 500 + k * 2.6
-        amp = 30 * min(1, (x - 500) / 60) * max(0, min(1, (930 - x) / 210)) ** 1.3
-        wave.append((x, cy + amp * (math.sin(x / 5.2) * (.55 + .45 * noise(x / 21, 2, 9)) + .5 * noise(x / 6, 5, 12))))
-    d = smooth(wave, 2.4)
-    art += f'<path d="{d}" fill="none" stroke="url(#wv)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
-    art += signal(f"M940 {cy}H1128", lav, "#fff", 3.2, 5, 0, 22) + node(1140, cy, 11, lav, bg)
-    art += f'<path d="M1135 {cy}l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-    art += label("raw signal", 520, cy - 48, DIM, size=18) + label("proof", 1140, cy + 50, INK, "middle", 18)
-    defs = (f'<radialGradient id="moon" cx=".72" cy=".3" r=".9"><stop stop-color="#312E81"/><stop offset=".55" stop-color="#171638"/>'
-            f'<stop offset="1" stop-color="{bg}"/></radialGradient>'
-            f'<radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="{cx + 92}" cy="{cy - 84}" r="330"><stop stop-color="#F5F3FF"/>'
-            f'<stop offset=".34" stop-color="{lav}"/><stop offset=".68" stop-color="{indigo}"/><stop offset="1" stop-color="#1E1B4B"/></radialGradient>'
-            f'<linearGradient id="wv" gradientUnits="userSpaceOnUse" x1="500" y1="0" x2="1140" y2="0"><stop stop-color="{indigo}" stop-opacity="0"/>'
-            f'<stop offset=".12" stop-color="{lav}"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="{lav}"/></linearGradient>'
-            f'<clipPath id="disc"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath>')
-    return banner("Dusk", ["Fit for duty, proven", "without the health data"], indigo,
-                 "Dusk cover: a biometric waveform enters a moon and leaves as a single proof", defs, art, bg)
-
-
-COVERS = {"vantage": vantage, "yonder": yonder, "levee": levee, "kavrix": kavrix, "finotch": finotch}
-BANNERS = {"dropwise": dropwise, "dusk": dusk}
+COVERS = {"vantage": vantage, "yonder": yonder, "levee": levee, "kavrix": kavrix, "finotch": finotch, "dusk": dusk}
+BANNERS = {"dropwise": dropwise}
