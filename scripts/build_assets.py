@@ -8,7 +8,7 @@ from pathlib import Path
 import draw_brand as brand
 import draw_projects as projects
 import draw_timeline as timeline
-from svgkit import measure, svg, text
+from svgkit import svg, text
 
 ROOT = Path(__file__).parent.parent
 ASSETS = ROOT / "assets"
@@ -16,7 +16,8 @@ ASSETS = ROOT / "assets"
 
 def name(word, color):
     """A project's name as large lettering. README headings can't go bigger without GitHub drawing a rule under them."""
-    return svg(round(measure(word, 46, "display", -1)) + 4, 54, word, text(word, 0, 42, 46, color, "display", track=-1))
+    # 260 wide whatever the word, so in a narrow window every name moves below its cover instead of being squeezed beside it
+    return svg(260, 54, word, text(word, 0, 42, 46, color, "display", track=-1))
 
 
 def main():
