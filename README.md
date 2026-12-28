@@ -9,11 +9,6 @@ More in docs/MAINTAINING.md
 <p align="center">Full Stack Engineer · AI Systems · Founder</p>
 
 <p align="center">
-  <img src="assets/one-piece/east-blue.png" width="100%" alt="Luffy and Koby setting sail in official THE ONE PIECE anime artwork.">
-  <br><sub><a href="https://www.toei-animation.com/the-one-piece-premiere-2027/">East Blue artwork from Toei Animation</a></sub>
-</p>
-
-<p align="center">
 <a href="https://yonder-the-space.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/yonder-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/yonder-light.svg"><img src="assets/icons/yonder-dark.svg" width="136" alt="Play Yonder"></picture></a>
 <a href="https://vantage-portfolio.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/vantage-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/vantage-light.svg"><img src="assets/icons/vantage-dark.svg" width="136" alt="Explore Vantage"></picture></a>
 <a href="https://pre-portfolio-plum.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/portfolio-light.svg"><img src="assets/icons/portfolio-dark.svg" width="136" alt="View Portfolio"></picture></a>
@@ -29,20 +24,24 @@ More in docs/MAINTAINING.md
   <a href="#user-content-contact">Contact</a>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/voyage.svg#still">
+    <img src="assets/one-piece/voyage.svg" width="100%" alt="Sea chart from East Blue through Egghead to Elbaph.">
+  </picture>
+  <br>
+  <a href="https://www.toei-animation.com/the-one-piece-premiere-2027/"><img src="assets/one-piece/east-blue.png" width="100%" alt="Luffy and Koby setting sail in official THE ONE PIECE anime artwork."></a>
+  <br>
+  <a href="https://www.toei-animation.com/one-piece-egghead-will-be-back-april-5-6/"><img src="assets/one-piece/egghead.png" width="49%" alt="Gear Five Luffy and the Straw Hats in the Egghead arc."></a>
+  <a href="https://www.toei-animation.com/one-piece-elbaph/"><img src="assets/one-piece/elbaph.png" width="49%" alt="Luffy and the Straw Hats in the Elbaph arc."></a>
+  <br>
+  <sub>Official anime artwork from Toei Animation. Each image links to its source.</sub>
+</p>
+
 <a name="overview"></a>
 I build AI products for decisions that are expensive to get wrong: when to fund a disaster response before it hits, whether a pilot is fit to fly, what a portfolio really holds. **AI reads and explains. Code you can check makes the call.**
 
 I'm a third-year computer science student in Chennai, India, and founder of WebReel Studio and Valter.ai. I work across agentic AI, fintech, climate, developer infrastructure and privacy, at hackathon pace: idea to product in days.
-
-<details>
-<summary><b>ONE PIECE gallery</b> · Egghead and Elbaph</summary>
-<br>
-<p align="center">
-  <a href="https://www.toei-animation.com/one-piece-egghead-will-be-back-april-5-6/"><img src="assets/one-piece/egghead.png" width="48%" alt="Gear Five Luffy and the Straw Hats in the Egghead arc."></a>
-  <a href="https://www.toei-animation.com/one-piece-elbaph/"><img src="assets/one-piece/elbaph.png" width="48%" alt="Luffy and the Straw Hats in the Elbaph arc."></a>
-  <br><sub>Select an image for its Toei Animation source.</sub>
-</p>
-</details>
 
 ## Projects
 
