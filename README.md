@@ -30,12 +30,25 @@ More in docs/MAINTAINING.md
     <img src="assets/one-piece/voyage.svg" width="100%" alt="Sea chart from East Blue through Egghead to Elbaph.">
   </picture>
   <br>
-  <a href="https://www.toei-animation.com/the-one-piece-premiere-2027/"><img src="assets/one-piece/east-blue.png" width="100%" alt="Luffy and Koby setting sail in official THE ONE PIECE anime artwork."></a>
+  <a href="https://tenor.com/view/one-piece-pirate-ship-gif-1918174397060914378"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/east-blue.png">
+    <img src="assets/one-piece/east-blue.gif" width="100%" alt="Setting sail on the open sea in One Piece">
+  </picture></a>
   <br>
-  <a href="https://www.toei-animation.com/one-piece-egghead-will-be-back-april-5-6/"><img src="assets/one-piece/egghead.png" width="49%" alt="Gear Five Luffy and the Straw Hats in the Egghead arc."></a>
-  <a href="https://www.toei-animation.com/one-piece-elbaph/"><img src="assets/one-piece/elbaph.png" width="49%" alt="Luffy and the Straw Hats in the Elbaph arc."></a>
+  <a href="https://tenor.com/view/egghead-one-piece-luffy-gear-5-gear-fifth-gif-1564334655161517390"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/egghead.png">
+    <img src="assets/one-piece/egghead.gif" width="49%" alt="Gear Five Luffy in the Egghead arc">
+  </picture></a>
+  <a href="https://tenor.com/view/one-piece-elbaph-elbaf-laugh-laughing-gif-2743943258691431063"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/elbaph.png">
+    <img src="assets/one-piece/elbaph.gif" width="49%" alt="Luffy grinning in his Elbaph helmet">
+  </picture></a>
   <br>
-  <sub>Official anime artwork from Toei Animation. Each image links to its source.</sub>
+  <sub>One Piece GIFs via Tenor · Still artwork via Toei Animation
+    (<a href="https://www.toei-animation.com/the-one-piece-premiere-2027/">East Blue</a>,
+    <a href="https://www.toei-animation.com/one-piece-egghead-will-be-back-april-5-6/">Egghead</a>,
+    <a href="https://www.toei-animation.com/one-piece-elbaph/">Elbaph</a>)
+  </sub>
 </p>
 
 <a name="overview"></a>
