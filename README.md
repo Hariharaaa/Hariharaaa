@@ -30,19 +30,10 @@ More in docs/MAINTAINING.md
     <img src="assets/one-piece/voyage.svg" width="100%" alt="Sea chart from East Blue through Egghead to Elbaph.">
   </picture>
   <br>
-  <a href="https://tenor.com/view/one-piece-pirate-ship-gif-1918174397060914378"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/east-blue.png">
-    <img src="assets/one-piece/east-blue.gif" width="100%" alt="Setting sail on the open sea in One Piece">
-  </picture></a>
+  <a href="https://tenor.com/view/one-piece-pirate-ship-gif-1918174397060914378"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/east-blue.png"><img src="assets/one-piece/east-blue.gif" width="100%" alt="Setting sail on the open sea in One Piece"></picture></a>
   <br>
-  <a href="https://tenor.com/view/egghead-one-piece-luffy-gear-5-gear-fifth-gif-1564334655161517390"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/egghead.png">
-    <img src="assets/one-piece/egghead.gif" width="49%" alt="Gear Five Luffy in the Egghead arc">
-  </picture></a>
-  <a href="https://tenor.com/view/one-piece-elbaph-elbaf-laugh-laughing-gif-2743943258691431063"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/elbaph.png">
-    <img src="assets/one-piece/elbaph.gif" width="49%" alt="Luffy grinning in his Elbaph helmet">
-  </picture></a>
+  <a href="https://tenor.com/view/egghead-one-piece-luffy-gear-5-gear-fifth-gif-1564334655161517390"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/egghead.png"><img src="assets/one-piece/egghead.gif" width="49%" alt="Gear Five Luffy in the Egghead arc"></picture></a>
+  <a href="https://tenor.com/view/one-piece-elbaph-elbaf-laugh-laughing-gif-2743943258691431063"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/elbaph.png"><img src="assets/one-piece/elbaph.gif" width="49%" alt="Luffy grinning in his Elbaph helmet"></picture></a>
   <br>
   <sub>One Piece GIFs via Tenor · Still artwork via Toei Animation
     (<a href="https://www.toei-animation.com/the-one-piece-premiere-2027/">East Blue</a>,
@@ -59,18 +50,9 @@ I'm a third-year computer science student in Chennai, India, and founder of WebR
 ## Projects
 
 <p align="center">
-  <a href="https://tenor.com/view/zoro-zoro-one-piece-roronoa-zoro-swordsman-katana-gif-26801487"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/zoro.png">
-    <img src="assets/one-piece/crew/zoro.gif" width="32%" alt="Zoro gripping his sword">
-  </picture></a>
-  <a href="https://tenor.com/view/usopp-one-piece-stampede-one-piece-stampede-movie-gif-5006269540717004997"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/usopp.png">
-    <img src="assets/one-piece/crew/usopp.gif" width="32%" alt="Usopp taking aim with his slingshot">
-  </picture></a>
-  <a href="https://tenor.com/view/one-piece-sanji-cooking-gif-3886833217738828635"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/sanji.png">
-    <img src="assets/one-piece/crew/sanji.gif" width="32%" alt="Sanji cooking in the galley">
-  </picture></a>
+  <a href="https://tenor.com/view/zoro-zoro-one-piece-roronoa-zoro-swordsman-katana-gif-26801487"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/zoro.png"><img src="assets/one-piece/crew/zoro.gif" width="32%" alt="Zoro gripping his sword"></picture></a>
+  <a href="https://tenor.com/view/usopp-one-piece-stampede-one-piece-stampede-movie-gif-5006269540717004997"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/usopp.png"><img src="assets/one-piece/crew/usopp.gif" width="32%" alt="Usopp taking aim with his slingshot"></picture></a>
+  <a href="https://tenor.com/view/one-piece-sanji-cooking-gif-3886833217738828635"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/sanji.png"><img src="assets/one-piece/crew/sanji.gif" width="32%" alt="Sanji cooking in the galley"></picture></a>
 </p>
 
 *Wanted posters from the voyage so far. Each one leads to the real thing.*
@@ -502,18 +484,9 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 ## Achievements
 
 <p align="center">
-  <a href="https://tenor.com/view/anime-one-piece-nami-gif-19414840"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/nami.png">
-    <img src="assets/one-piece/crew/nami.gif" width="32%" alt="Nami turning to smile">
-  </picture></a>
-  <a href="https://tenor.com/view/one-piece-robin-nico-robin-gif-708491990164890824"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/robin.png">
-    <img src="assets/one-piece/crew/robin.gif" width="32%" alt="Nico Robin studying her books">
-  </picture></a>
-  <a href="https://tenor.com/view/one-piece-wano-tony-tony-chopper-chopper-chopper-one-piece-gif-7088103027212940095"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/chopper.png">
-    <img src="assets/one-piece/crew/chopper.gif" width="32%" alt="Chopper cheering in Wano">
-  </picture></a>
+  <a href="https://tenor.com/view/anime-one-piece-nami-gif-19414840"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/nami.png"><img src="assets/one-piece/crew/nami.gif" width="32%" alt="Nami turning to smile"></picture></a>
+  <a href="https://tenor.com/view/one-piece-robin-nico-robin-gif-708491990164890824"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/robin.png"><img src="assets/one-piece/crew/robin.gif" width="32%" alt="Nico Robin studying her books"></picture></a>
+  <a href="https://tenor.com/view/one-piece-wano-tony-tony-chopper-chopper-chopper-one-piece-gif-7088103027212940095"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/chopper.png"><img src="assets/one-piece/crew/chopper.gif" width="32%" alt="Chopper cheering in Wano"></picture></a>
 </p>
 
 *The route so far. The big X marks the treasure.*
@@ -588,18 +561,9 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 ## Contact
 
 <p align="center">
-  <a href="https://tenor.com/view/one-piece-franky-franky-one-piece-cyborg-super-gif-17815663716428955000"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/franky.png">
-    <img src="assets/one-piece/crew/franky.gif" width="32%" alt="Franky striking his Super pose">
-  </picture></a>
-  <a href="https://tenor.com/view/one-piece-brook-brook-one-piece-skeleton-afro-gif-9582094898443622491"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/brook.png">
-    <img src="assets/one-piece/crew/brook.gif" width="32%" alt="Brook laughing in his stage outfit">
-  </picture></a>
-  <a href="https://tenor.com/view/one-piece-jimbei-jinbe-knight-of-the-sea-first-son-of-the-sea-gif-23464785"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/jinbe.png">
-    <img src="assets/one-piece/crew/jinbe.gif" width="32%" alt="Jinbe laughing with the crew">
-  </picture></a>
+  <a href="https://tenor.com/view/one-piece-franky-franky-one-piece-cyborg-super-gif-17815663716428955000"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/franky.png"><img src="assets/one-piece/crew/franky.gif" width="32%" alt="Franky striking his Super pose"></picture></a>
+  <a href="https://tenor.com/view/one-piece-brook-brook-one-piece-skeleton-afro-gif-9582094898443622491"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/brook.png"><img src="assets/one-piece/crew/brook.gif" width="32%" alt="Brook laughing in his stage outfit"></picture></a>
+  <a href="https://tenor.com/view/one-piece-jimbei-jinbe-knight-of-the-sea-first-son-of-the-sea-gif-23464785"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/jinbe.png"><img src="assets/one-piece/crew/jinbe.gif" width="32%" alt="Jinbe laughing with the crew"></picture></a>
 </p>
 
 Putting together a crew for an AI product, open source, a startup or a hackathon entry where details matter? Let's talk.
