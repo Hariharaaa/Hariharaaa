@@ -27,18 +27,22 @@ I'm a third-year computer science student in Chennai, India, and founder of WebR
 
 ## Projects
 
+*Wanted posters from the voyage so far. Each one leads to the real thing.*
+
 <!-- projects:start -->
 <a href="https://vantage-portfolio.netlify.app/"><img align="left" src="assets/projects/vantage.svg" width="420" alt="Vantage: money flows from three funds, one after another, into the same stock."></a>
 
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/vantage-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/vantage-light.svg"><img src="assets/names/vantage-dark.svg" height="54" alt="Vantage"></picture></h3>
+<h3><img src="assets/names/vantage.svg" height="54" alt="Vantage"></h3>
 
 **Won the SEBI Jury Award at Global Fintech Fest 2026**
 
 Portfolio intelligence for Indian retail investors. It looks through every fund to the companies underneath and shows where you hold the same stock more than once.
 
-Gemini explains the numbers. It is never allowed to calculate them.<br clear="all">
+Gemini explains the numbers. It is never allowed to calculate them.
 
-**[Explore Vantage →](https://vantage-portfolio.netlify.app/)** · [Code](https://github.com/Hariharaaa/Vantage) &nbsp; <sub>Next.js · TypeScript · Gemini · Puppeteer</sub>
+**[Explore Vantage →](https://vantage-portfolio.netlify.app/)** · [Code](https://github.com/Hariharaaa/Vantage)
+
+<sub>Next.js · TypeScript · Gemini · Puppeteer</sub><br clear="all">
 
 <details>
 <summary><b>Inside Vantage</b>: look-through, step by step</summary>
@@ -110,19 +114,21 @@ flowchart LR
 
 </details>
 
----
+<img src="assets/rope.svg" width="100%" alt="">
 
 <a href="https://yonder-the-space.vercel.app"><img align="right" src="assets/projects/yonder.svg" width="420" alt="Yonder: a lander crosses a turning galaxy, touches down on a planet and plants a flag."></a>
 
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/yonder-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/yonder-light.svg"><img src="assets/names/yonder-dark.svg" height="54" alt="Yonder"></picture></h3>
+<h3><img src="assets/names/yonder.svg" height="54" alt="Yonder"></h3>
 
 **Holds 640 billion stars and stores none of them**
 
 A space game that runs in the browser. Fly a lander between planets, dock with a spinning station and plant your flag on a star.
 
-It runs the same code as the blockchain, so any star can be checked against the chain.<br clear="all">
+It runs the same code as the blockchain, so any star can be checked against the chain.
 
-**[Play Yonder →](https://yonder-the-space.vercel.app)** &nbsp; <sub>Three.js · TypeScript · Gno · WebAssembly</sub>
+**[Play Yonder →](https://yonder-the-space.vercel.app)**
+
+<sub>Three.js · TypeScript · Gno · WebAssembly</sub><br clear="all">
 
 <details>
 <summary><b>Inside Yonder</b>: a universe you can recompute</summary>
@@ -184,19 +190,21 @@ Find the star for your name, then ask the chain about it. Your browser and a nod
 
 </details>
 
----
+<img src="assets/rope.svg" width="100%" alt="">
 
 <a href="https://levee-pi.vercel.app/"><img align="left" src="assets/projects/levee.svg" width="420" alt="LEVee: a hurricane 72 hours out. Payments reach four responders on the coast before the 48 and 24 hour marks."></a>
 
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/levee-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/levee-light.svg"><img src="assets/names/levee-dark.svg" height="54" alt="LEVee"></picture></h3>
+<h3><img src="assets/names/levee.svg" height="54" alt="LEVee"></h3>
 
 **Pays responders up to 72 hours before landfall**
 
 Donors pledge once. When a hurricane is forecast, vetted local groups are paid while there is still time to use the money.
 
-Claude agents advise. Only published rules can move money, on PayPal's sandbox.<br clear="all">
+Claude agents advise. Only published rules can move money, on PayPal's sandbox.
 
-**[Watch LEVee →](https://youtu.be/SCKDH2wnVVg)** · [Website](https://levee-pi.vercel.app/) · [Code](https://github.com/Hariharaaa/LEVee) &nbsp; <sub>Next.js · TypeScript · Claude · PayPal</sub>
+**[Watch LEVee →](https://youtu.be/SCKDH2wnVVg)** · [Website](https://levee-pi.vercel.app/) · [Code](https://github.com/Hariharaaa/LEVee)
+
+<sub>Next.js · TypeScript · Claude · PayPal</sub><br clear="all">
 
 <details>
 <summary><b>Inside LEVee</b>: from forecast to payment</summary>
@@ -266,19 +274,21 @@ flowchart TB
 
 </details>
 
----
+<img src="assets/rope.svg" width="100%" alt="">
 
 <a href="https://kavrix-blond.vercel.app/"><img align="right" src="assets/projects/kavrix.svg" width="420" alt="Kavrix, simulated view: a drone watches a crowd pack together while the crush risk climbs from moderate to high."></a>
 
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/kavrix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/kavrix-light.svg"><img src="assets/names/kavrix-dark.svg" height="54" alt="Kavrix"></picture></h3>
+<h3><img src="assets/names/kavrix.svg" height="54" alt="Kavrix"></h3>
 
 **Warns officers as a crowd turns dangerous**
 
 It counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100.
 
-Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.<br clear="all">
+Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.
 
-**[Explore Kavrix →](https://kavrix-blond.vercel.app/)** · [Code](https://github.com/Hariharaaa/Kavrix) &nbsp; <sub>Python · YOLOv8 · FastAPI · React</sub>
+**[Explore Kavrix →](https://kavrix-blond.vercel.app/)** · [Code](https://github.com/Hariharaaa/Kavrix)
+
+<sub>Python · YOLOv8 · FastAPI · React</sub><br clear="all">
 
 <details>
 <summary><b>Inside Kavrix</b>: early warnings, private faces, signed evidence</summary>
@@ -313,19 +323,21 @@ flowchart TB
 
 </details>
 
----
+<img src="assets/rope.svg" width="100%" alt="">
 
 <a href="https://finotch.vercel.app/"><img align="left" src="assets/projects/finotch.svg" width="420" alt="Finotch: the MacBook notch opens into a music player, turns into a focus timer, then today's calendar, and closes."></a>
 
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/finotch-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/finotch-light.svg"><img src="assets/names/finotch-dark.svg" height="54" alt="Finotch"></picture></h3>
+<h3><img src="assets/names/finotch.svg" height="54" alt="Finotch"></h3>
 
 **Turns the MacBook notch into something useful**
 
 A Mac app that opens when you hover the notch: music with synced lyrics, calendar, tasks, a focus timer and a shelf for files.
 
-A real product, with a 7-day free trial, a one-time price and its own license server.<br clear="all">
+A real product, with a 7-day free trial, a one-time price and its own license server.
 
-**[Try Finotch →](https://finotch.vercel.app/)** · [Guide](https://finotch.vercel.app/guide.html) &nbsp; <sub>Swift · SwiftUI · Core Animation · Razorpay</sub>
+**[Try Finotch →](https://finotch.vercel.app/)** · [Guide](https://finotch.vercel.app/guide.html)
+
+<sub>Swift · SwiftUI · Core Animation · Razorpay</sub><br clear="all">
 
 <details>
 <summary><b>Inside Finotch</b>: what lives in the notch</summary>
@@ -355,19 +367,21 @@ macOS 14 or later, on Apple Silicon and Intel.
 
 </details>
 
----
+<img src="assets/rope.svg" width="100%" alt="">
 
 <a href="https://dusk-proj.netlify.app/"><img align="right" src="assets/projects/dusk.svg" width="420" alt="Dusk: reaction, tremor and speech signals enter a moon as its shadow clears. One answer comes out, fit for duty."></a>
 
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/dusk-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/dusk-light.svg"><img src="assets/names/dusk-dark.svg" height="54" alt="Dusk"></picture></h3>
+<h3><img src="assets/names/dusk.svg" height="54" alt="Dusk"></h3>
 
 **Shows a worker is fit for duty, not their health data**
 
 A check before the shift, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech.
 
-Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.<br clear="all">
+Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.
 
-**[Explore Dusk →](https://dusk-proj.netlify.app/)** · [Code](https://github.com/Hariharaaa/DUSK) &nbsp; <sub>Python · React · Claude · Midnight</sub>
+**[Explore Dusk →](https://dusk-proj.netlify.app/)** · [Code](https://github.com/Hariharaaa/DUSK)
+
+<sub>Python · React · Claude · Midnight</sub><br clear="all">
 
 <details>
 <summary><b>Inside Dusk</b>: what stays private, what goes public</summary>
@@ -441,17 +455,18 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 
 ## Achievements
 
+*The route so far. The big X marks the treasure.*
+
 <!-- achievements:start -->
 <picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/timeline/timeline-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/timeline/timeline-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline/timeline-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/timeline/timeline-mobile-light.svg">
-  <img src="assets/timeline/timeline-dark.svg" width="100%" alt="Timeline. Jul 2026: Codex Nightline, participant, CodexNightline. Sep 2026: Midnight Builder Challenge, milestone completed, FullMoon. Sep 2026: SEBI Jury Award, award recipient, Vantage. Dec 2026: CipherCop 2026, project submitted, Kavrix. Dec 2026: DATANYX&#x27;26, participant, Sakshyam. Dec 2026: Gnome Tavern Hackathon, participant, Yonder.">
+  <source media="(max-width: 640px)" srcset="assets/timeline/timeline-mobile.svg">
+  <img src="assets/timeline/timeline.svg" width="100%" alt="Timeline. Jul 2026: Codex Nightline, participant, CodexNightline. Sep 2026: Midnight Builder Challenge, milestone completed, FullMoon. Sep 2026: SEBI Jury Award, award recipient, Vantage. Dec 2026: CipherCop 2026, project submitted, Kavrix. Dec 2026: DATANYX&#x27;26, participant, Sakshyam. Dec 2026: Gnome Tavern Hackathon, participant, Yonder.">
 </picture>
 <!-- achievements:end -->
 
 ## Experience
+
+*Two ships of my own, and two where I joined the crew.*
 
 - **Founder, WebReel Studio**: runs a freelance studio end to end: websites, mobile, branding and delivery
 - **Founder, Valter.ai**: built an AI stock intelligence platform for research and portfolio analytics
@@ -499,6 +514,8 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 
 ## Activity
 
+*The ship's log. It writes itself every few hours.*
+
 <picture>
   <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
   <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/generated/activity-light.svg">
@@ -509,7 +526,7 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 
 ## Contact
 
-Working on an AI product, open source, a startup or a hackathon entry where details matter? Let's talk.
+Putting together a crew for an AI product, open source, a startup or a hackathon entry where details matter? Let's talk.
 
 **[Portfolio](https://pre-portfolio-plum.vercel.app/)**&nbsp;· **[WebReel Studio](https://webreelstudio.vercel.app/)**&nbsp;· **[LinkedIn](https://linkedin.com/in/harihara-srinivas-05798b333)**&nbsp;· **[Email](mailto:harihara0328@gmail.com)**
 

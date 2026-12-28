@@ -32,12 +32,6 @@ def fold(summary, name, flow=None):
     return f"<details>\n<summary>{summary}</summary>\n<br>\n\n{body}\n\n</details>\n"
 
 
-def wordmark(p):
-    src = f"assets/names/{p['id']}"
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{src}-dark.svg"><source media="(prefers-color-scheme: light)" '
-            f'srcset="{src}-light.svg"><img src="{src}-dark.svg" height="54" alt="{p["name"]}"></picture>')
-
-
 def featured():
     out = []
     for i, p in enumerate(PROJECTS["featured"]):
@@ -45,11 +39,12 @@ def featured():
         links = " · ".join([f"**[{p['action']} →]({p['url']})**"] + [f"[{a}]({b})" for a, b in p["links"]])
         claim = p["headline"].removeprefix(p["name"]).strip()  # the name is already above it, large
         out.append(f'<a href="{p.get("cover", p["url"])}"><img align="{side}" src="assets/projects/{p["id"]}.svg" width="420" alt="{p["alt"]}"></a>\n\n'
-                   f"<h3>{wordmark(p)}</h3>\n\n**{claim[0].upper() + claim[1:]}**\n\n{p['description']}\n\n{p['proof']}<br clear=\"all\">\n\n"
-                   f"{links} &nbsp; <sub>{' · '.join(p['stack'])}</sub>\n\n"
+                   f'<h3><img src="assets/names/{p["id"]}.svg" height="54" alt="{p["name"]}"></h3>\n\n'
+                   f"**{claim[0].upper() + claim[1:]}**\n\n{p['description']}\n\n{p['proof']}\n\n"
+                   f"{links}\n\n<sub>{' · '.join(p['stack'])}</sub><br clear=\"all\">\n\n"
                    + fold(f"<b>Inside {p['name']}</b>: {p['inside']}", p["id"], p["flow"])
                    + (fold(f"<b>Try it here</b>: {p['play'][0].lower() + p['play'][1:]}", p["id"] + "-play") if "play" in p else ""))
-    return "\n---\n\n".join(out)
+    return '\n<img src="assets/rope.svg" width="100%" alt="">\n\n'.join(out)
 
 
 def more():
@@ -66,9 +61,8 @@ def more():
 
 def achievements():
     # The description lives here too, so screen readers get every event
-    sources = "".join(f'  <source media="{wide}(prefers-color-scheme: {theme})" srcset="assets/timeline/timeline{size}-{theme}.svg">\n'
-                      for wide, size in (("(min-width: 641px) and ", ""), ("", "-mobile")) for theme in ("dark", "light"))
-    return f'<picture>\n{sources}  <img src="assets/timeline/timeline-dark.svg" width="100%" alt="{escape(summary())}">\n</picture>\n'
+    return ('<picture>\n  <source media="(max-width: 640px)" srcset="assets/timeline/timeline-mobile.svg">\n'
+            f'  <img src="assets/timeline/timeline.svg" width="100%" alt="{escape(summary())}">\n</picture>\n')
 
 
 def fill(readme):

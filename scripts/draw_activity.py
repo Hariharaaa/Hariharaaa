@@ -43,13 +43,13 @@ def terrain(t, s, data, x0, y0, dx, dy, size, box):
     y1, y2 = y0 - dy * .8, y0 + dy * 6.8
     pan = s.at({0: f"transform:translateX({x0 - dx:.0f}px);opacity:0", 4: f"transform:translateX({x0:.0f}px);opacity:1",
                 88: f"transform:translateX({span:.0f}px);opacity:1", (92, 100): f"transform:translateX({span + dx:.0f}px);opacity:0"}, ease="linear")
-    out += f'<g opacity="0"{pan}><path d="M0 {n(y1)}V{n(y2)}" stroke="{t["sky"]}" stroke-width="{size * .09:.1f}" opacity=".6"/><path d="M0 {n(y1)}h{-dx * 1.6:.0f}V{n(y2)}h{dx * 1.6:.0f}z" fill="url(#tail)"/></g>'
+    out += f'<g opacity="0"{pan}><path d="M0 {n(y1)}V{n(y2)}" stroke="{t["red"]}" stroke-width="{size * .09:.1f}" opacity=".6"/><path d="M0 {n(y1)}h{-dx * 1.6:.0f}V{n(y2)}h{dx * 1.6:.0f}z" fill="url(#tail)"/></g>'
     big = max(c for *_, c, _, _ in live)
     for x, y, c, date, week in live:
         at = 4 + 84 * week / 25
         wake = s.at({(0, max(at - .5, .1)): "transform:none", at + 1.5: "transform:scale(1.7)", (at + 9, 100): "transform:none"}, ease="ease-out")
         r = size * (.17 + .5 * math.sqrt(c / big))
-        out += f'<g transform="translate({n(x)} {n(y)})"><circle r="{n(r)}" fill="{mix(t["violet"], t["sky"], week / 25)}"{wake}/></g>'
+        out += f'<g transform="translate({n(x)} {n(y)})"><circle r="{n(r)}" fill="{mix(t["gold"], t["red"], week / 25)}"{wake}/></g>'
     hx, hy, hc, hdate, _ = max(live, key=lambda p: p[2])
     words = f"{hc} on {day(hdate)}"
     lx = hx + dx * 1.5
@@ -106,8 +106,8 @@ def words(data):
 
 
 def defs(t, x1, x2, dx):
-    return (f'<defs><linearGradient id="age" gradientUnits="userSpaceOnUse" x1="{x1}" x2="{x2}" y1="0" y2="0"><stop stop-color="{t["violet"]}"/><stop offset="1" stop-color="{t["sky"]}"/></linearGradient>'
-            f'<linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="{-dx * 1.6:.0f}" x2="0" y1="0" y2="0"><stop stop-color="{t["sky"]}" stop-opacity="0"/><stop offset="1" stop-color="{t["sky"]}" stop-opacity=".22"/></linearGradient></defs>')
+    return (f'<defs><linearGradient id="age" gradientUnits="userSpaceOnUse" x1="{x1}" x2="{x2}" y1="0" y2="0"><stop stop-color="{t["gold"]}"/><stop offset="1" stop-color="{t["red"]}"/></linearGradient>'
+            f'<linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="{-dx * 1.6:.0f}" x2="0" y1="0" y2="0"><stop stop-color="{t["red"]}" stop-opacity="0"/><stop offset="1" stop-color="{t["red"]}" stop-opacity=".22"/></linearGradient></defs>')
 
 
 def others(data):

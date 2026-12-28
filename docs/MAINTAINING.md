@@ -5,7 +5,7 @@ Projects and achievements live in `data/`. The README, the drawings and the comp
 | To change | Edit | Then run |
 | --- | --- | --- |
 | A project, its links or its diagram | [`data/projects.json`](../data/projects.json) | `python3 scripts/build_readme.py` |
-| A featured project's name or colour | [`data/projects.json`](../data/projects.json) | `python3 scripts/build_assets.py` and `python3 scripts/build_readme.py` |
+| A featured project's name, colour or poster line (`bounty`, and only something true) | [`data/projects.json`](../data/projects.json) | `python3 scripts/build_assets.py` and `python3 scripts/build_readme.py` |
 | A walkthrough | `data/walkthroughs/` | `python3 scripts/build_readme.py` |
 | An event on the timeline | [`data/achievements.json`](../data/achievements.json) | `python3 scripts/build_assets.py` and `python3 scripts/build_readme.py` |
 | The hero, covers, buttons or stack | `scripts/draw_*.py` | `python3 scripts/build_assets.py` |
@@ -21,7 +21,13 @@ Before you push, run `python3 scripts/validate.py`. Add `--links` to open every 
 2. If it belongs on the timeline, add it to `data/achievements.json`. `status` has to be one of `Participant`, `Project submitted`, `Milestone completed`, `Finalist`, `Winner` or `Award recipient`, and only what you can prove.
 3. Run `python3 scripts/build_assets.py`, `python3 scripts/build_readme.py` and `python3 scripts/validate.py`.
 
-A featured project also needs a cover: a function in `scripts/draw_projects.py`, listed in `COVERS`.
+A featured project also needs a cover: a function in `scripts/draw_projects.py`, listed in `COVERS`. `scripts/draw_sea.py` hangs it on a wanted poster.
+
+## The pirate theme
+
+The ship, the sea, the rope, the posters and the paper are in `scripts/draw_sea.py`, and the map is in `scripts/draw_timeline.py`. It is inspired by One Piece, but every drawing is original. Keep it that way: no official logos, characters or stills.
+
+The poster lettering is DejaVu Serif Bold, stored as outlines under `slab` in `scripts/glyphs.json`. Bitstream Vera is Copyright (c) 2003 Bitstream, Inc., DejaVu changes are in the public domain, and the [licence](https://dejavu-fonts.github.io/License.html) allows this use.
 
 ## The activity panel
 
