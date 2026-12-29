@@ -1,6 +1,5 @@
 // The companion site. Text, projects and activity come from data/, which the README is built from too.
 import { land, crowd, stars } from './canvas.js'
-import { mark } from './mark.js'
 
 const load = f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : Promise.reject(f))
 const [projects, achievements, principles, studies, saved] = await Promise.all(['projects', 'achievements', 'principles', 'studies', 'activity'].map(load))
@@ -393,8 +392,58 @@ setInterval(() => { if (!document.hidden) refresh() }, EVERY)
 
 // ---- theme, sections, command palette ---------------------------------------------------------------
 
-themed.push(() => { $('#drawn').src = `assets/hero/mark-${light() ? 'light' : 'dark'}.webp` })
-mark($('#live-mark'), $('#drawn'), still, light).then(redraw => redraw && themed.push(redraw)).catch(() => {})  // the picture stays if anything fails
+themed.push(() => { $('#drawn').src = `assets/hero/world-${light() ? 'light' : 'dark'}.webp` })
+tour().catch(() => {})  // the picture and its plain links stay if anything fails
+
+/** Swaps the still for the live world, and turns the links under it into flights. */
+async function tour() {
+  const canvas = $('#live'), hero = $('#hero'), card = $('#place'), first = [...card.childNodes], links = [...document.querySelectorAll('.tour a')]
+  if (!document.createElement('canvas').getContext('webgl2') || navigator.connection?.saveData) return
+  await new Promise(go => (window.requestIdleCallback ?? setTimeout)(go))
+  const { start } = await import('./world.js')
+  const names = { machine: 'How I build' }, tags = {}
+  for (const p of projects.featured) names[p.id] = p.name
+  for (const [id, name] of Object.entries(names)) $('#marks').append(tags[id] = h('span', {}, h('b', {}, name)))
+  let hot, here = 'world'
+  const world = await start(canvas, {
+    still, light,
+    frame() { const a = $('#frame').getBoundingClientRect(), b = canvas.getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, w: a.width, h: a.height } },
+    tell(spots, place) {
+      for (const [id, tag] of Object.entries(tags)) {
+        const p = spots[id], on = p.seen && place === 'world' && (id === hot || !hot && ['yonder', 'levee', 'vantage'].includes(id))
+        tag.className = on ? id === hot ? 'on hot' : 'on' : ''
+        if (on) tag.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`
+      }
+    },
+  })
+  themed.push(world.theme)
+  hero.classList.add('ready')
+  canvas.addEventListener('gone', () => { hero.classList.remove('ready'); fly('world') })
+
+  function fly(id) {
+    if (id === here) return
+    const p = projects.featured.find(p => p.id === id), inside = card.contains(document.activeElement)
+    here = id; hot = undefined; world.visit(id); hero.classList.toggle('away', id !== 'world')
+    links.forEach(a => a.dataset.place === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))
+    const back = h('button', { type: 'button', class: 'plain', onclick: () => fly('world') }, 'Back to the whole world')
+    if (id === 'world') card.replaceChildren(...first)
+    else if (p) card.replaceChildren(h('h2', {}, p.name), h('p', { class: 'claim' }, `${p.headline}.`), h('p', { class: 'actions' }, h('a', { class: 'button', href: `#${id}` }, 'Try the model'), link([p.action, p.url]), back))
+    else card.replaceChildren(h('h2', {}, 'How I build'), h('p', { class: 'claim' }, 'Three gates, and each one opens only when its condition is met. AI may read and propose. A rule you can check makes the call.'), h('p', { class: 'actions' }, h('a', { class: 'button', href: '#principles' }, 'See the principles'), back))
+    if (inside && id === 'world') $(`.tour a`).focus({ preventScroll: true })
+  }
+  card.setAttribute('aria-live', 'polite')
+  links.forEach(a => {
+    a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || !hero.classList.contains('ready')) return; e.preventDefault(); fly(a.dataset.place === here ? 'world' : a.dataset.place) })
+    for (const [on, off] of [['pointerenter', 'pointerleave'], ['focus', 'blur']]) { a.addEventListener(on, () => { hot = a.dataset.place }); a.addEventListener(off, () => { hot = undefined }) }
+  })
+  const find = e => { const r = canvas.getBoundingClientRect(); return here === 'world' ? world.under(e.clientX - r.x, e.clientY - r.y) : undefined }
+  let press
+  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) { hot = find(e); canvas.style.cursor = hot ? 'pointer' : '' } })
+  canvas.addEventListener('pointerleave', () => { hot = undefined })
+  canvas.addEventListener('pointerdown', e => { press = [e.clientX, e.clientY] })
+  canvas.addEventListener('pointerup', e => { if (press && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 6) { const id = find(e); if (id) fly(id) } press = undefined })
+  addEventListener('keydown', e => { if (e.key === 'Escape' && here !== 'world' && !palette.open) fly('world') })
+}
 const retheme = () => themed.forEach(f => f())
 function toggle() { const t = light() ? 'dark' : 'light'; smoothly(() => { document.documentElement.dataset.theme = t; retheme() }); try { localStorage.setItem('theme', t) } catch {} }
 $('#theme').addEventListener('click', toggle)

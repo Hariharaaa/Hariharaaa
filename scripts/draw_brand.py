@@ -1,4 +1,4 @@
-"""Engineered Intelligence: the palette, the plate everything sits on, the principles and the toolkit.
+"""A living world: the palette, the plate everything sits on, the principles and the toolkit.
 
 One accent, one meaning. Everything is graphite and platinum except the exact point where a rule you can check makes the call.
 """
@@ -9,10 +9,10 @@ from pathlib import Path
 from svgkit import Story, motion, n, noise, smooth, svg, text
 
 THEMES = {
-    "dark": dict(plate="#08090B", lift="#171A20", ink="#F5F5F7", mid="#A1A1AA", faint="#5D6068", line="#292C33", accent="#FF6846", glow="#FFFFFF", dark=True),
+    "dark": dict(plate="#070809", lift="#15171B", ink="#F5F5F7", mid="#A8ADB5", faint="#5D6068", line="#292C33", accent="#FF5733", glow="#FFFFFF", dark=True),
     "light": dict(plate="#F5F5F7", lift="#FFFFFF", ink="#111216", mid="#55565E", faint="#9A9BA3", line="#DADBE0", accent="#C93A14", glow="#FFFFFF", dark=False),
 }
-CLAIM = ("AI reads and explains.", "Code you can check makes the call.")
+CLAIM = "I build systems that turn complex information into decisions people can verify."
 
 
 def surface(t, w, h, r=10):
@@ -35,7 +35,8 @@ def fade(name, x1, x2, color, a=0, b=1, y1=0, y2=0):
             f'<stop offset="1" stop-color="{color}" stop-opacity="{b}"/></linearGradient>')
 
 
-HERO = "Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer, Founder. AI reads and explains. Code you can check makes the call."
+HERO = (f"Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer and Founder. {CLAIM} Beside the name floats a miniature world with four levels: a spacecraft in orbit, a coastal city "
+        "with mountains and a hurricane offshore, a machine with three gates, and a network of glass sheets. One orange line runs through all of them.")
 
 
 # ---- the principles, shown with the projects that keep them ---------------------------------------

@@ -36,7 +36,7 @@ function fit(canvas) {
 }
 
 export const INK = {
-  dark: { plate: '#08090b', ink: '#f5f5f7', mid: '#a1a1aa', faint: '#5d6068', accent: '#ff6846' },
+  dark: { plate: '#070809', ink: '#f5f5f7', mid: '#a8adb5', faint: '#5d6068', accent: '#ff5733' },
   light: { plate: '#f5f5f7', ink: '#111216', mid: '#55565e', faint: '#9a9ba3', accent: '#c93a14' },
 }
 const ink = light => INK[light() ? 'light' : 'dark']

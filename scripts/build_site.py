@@ -24,7 +24,7 @@ def build():
     shutil.copytree(ROOT / "site", OUT)
     shutil.copytree(ROOT / "data", OUT / "data", ignore=shutil.ignore_patterns("walkthroughs"))
     for theme in ("dark", "light"):
-        for name in ("projects/kavrix", "projects/finotch", "projects/dusk", "projects/dropwise", "hero/mark"):
+        for name in ("projects/kavrix", "projects/finotch", "projects/dusk", "projects/dropwise", "hero/world"):
             file = f"assets/{name}-{theme}.{'svg' if name.endswith('dropwise') else 'webp'}"
             (OUT / file).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / file, OUT / file)

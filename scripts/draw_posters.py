@@ -5,10 +5,10 @@ Each function returns the jobs for one project: which render, where it goes, and
 import json
 from pathlib import Path
 
-from draw_brand import CLAIM, THEMES
+from draw_brand import THEMES
 from svgkit import svg, text
 
-RATE, SECONDS = 15, 7  # the same as in blender/hero.py
+RATE, SECONDS = 12, 10  # the same as in blender/build_world.py
 
 
 def job(name, theme, cut, size, body, renders, quality=88, **more):
@@ -28,18 +28,22 @@ def moving(name, theme, cut, renders):
 
 def hero(theme, renders):
     t = THEMES[theme]
-    lift = .022 if t["dark"] else 0
-    wide = (text("Harihara", 60, 172, 124, t["ink"], "light", track=-3.8) + text("Srinivas T", 60, 292, 124, t["ink"], "light", track=-3.8)
-            + text("AI Systems Engineer", 67, 368, 32, t["ink"]) + text("Full-Stack Developer · Founder", 67, 412, 32, t["mid"])
-            + text(CLAIM[0], 67, 536, 32, t["mid"]) + text(CLAIM[1], 67, 580, 32, t["ink"]))
-    calm = (f'<linearGradient id="calm" x2="0" y2="1"><stop stop-color="{t["plate"]}" stop-opacity="0"/><stop offset=".55" stop-color="{t["plate"]}" stop-opacity=".9"/><stop offset="1" stop-color="{t["plate"]}"/></linearGradient>'
-            '<path fill="url(#calm)" d="M0 960H880V1180H0z"/>')  # quiets the reflections under the last two lines
-    tall = (calm + text("Harihara", 44, 184, 174, t["ink"], "light", track=-5.4) + text("Srinivas T", 44, 348, 174, t["ink"], "light", track=-5.4)
-            + text("AI Systems Engineer", 54, 432, 44, t["ink"]) + text("Full-Stack Developer · Founder", 54, 490, 44, t["mid"])
-            + text(CLAIM[0], 54, 1078, 44, t["mid"]) + text(CLAIM[1], 54, 1136, 44, t["ink"]))
-    both = dict(folder="hero", ms=round(1000 / RATE), feather=26, film_quality=50)
-    return [job("hero", theme, "wide", (1440, 648), wide, renders, halo=(1050, 300, 430, 330, lift), moves=(620, 12, 806, 624), **both, **moving("hero", theme, "wide", renders)),
-            job("hero", theme, "tall", (880, 1180), tall, renders, halo=(440, 720, 420, 330, lift), moves=(12, 506, 856, 528), **both, **moving("hero", theme, "tall", renders))]
+    lift = .020 if t["dark"] else 0
+    size = (1440, 800)
+    at = spots("hero", "wide", theme, size, renders)
+    wide = (text("Harihara", 58, 214, 138, t["ink"], "light", track=-4.2) + text("Srinivas T", 58, 346, 138, t["ink"], "light", track=-4.2)
+            + text("AI Systems Engineer", 67, 426, 33, t["ink"]) + text("Full-Stack Developer & Founder", 67, 471, 33, t["mid"])
+            + lines(t, 67, 612, 33, 46, ("I build systems that turn", "mid", "text"), ("complex information into", "mid", "text"), ("decisions people can verify.", "ink", "text")))
+    for key, words, (dx, dy) in (("land", "LEVee", (-62, 92)), ("orbit", "Yonder", (26, 58)), ("machine", "AI systems", (28, 64)), ("network", "Vantage", (70, 72))):  # the levels, tied to the picture like parts on a drawing
+        x, y = at[key]
+        wide += (f'<path d="M{x:.0f} {y:.0f}L{x + dx:.0f} {y + dy:.0f}" stroke="{t["mid"]}" stroke-width="1.6" opacity=".7"/><circle cx="{x:.0f}" cy="{y:.0f}" r="3.4" fill="{t["mid"]}"/>'
+                 + text(words, x + dx - dict(orbit=18, land=52).get(key, 6), y + dy + 28, 25, t["mid"]))
+    tall = (text("Harihara", 44, 872, 158, t["ink"], "light", track=-5) + text("Srinivas T", 44, 1016, 158, t["ink"], "light", track=-5)
+            + text("AI Systems Engineer", 54, 1084, 42, t["ink"]) + text("Full-Stack Developer & Founder", 54, 1138, 42, t["mid"])
+            + lines(t, 54, 1202, 34, 44, ("I build systems that turn complex information", "mid", "text"), ("into decisions people can verify.", "ink", "text")))
+    both = dict(folder="hero", ms=round(1000 / RATE), feather=20, film_quality=34, bloom=.7)
+    return [job("hero", theme, "wide", size, wide, renders, halo=(1010, 380, 470, 380, lift), moves=(560, 0, 880, 800), **both, **moving("hero", theme, "wide", renders)),
+            job("hero", theme, "tall", (880, 1280), tall, renders, halo=(440, 380, 470, 400, lift), moves=(0, 0, 880, 764), **both, **moving("hero", theme, "tall", renders))]
 
 
 def heading(t, word, x, y, size):
@@ -59,6 +63,12 @@ def spots(name, cut, theme, size, renders):
 WIDE, TALL = (1600, 760), (880, 1180)
 
 
+def veil(t, top, foot):
+    """On a phone the words stand above and below the picture, so it fades out before it reaches them. Each pair: solid up to here, clear from there."""
+    side = lambda name, a, b: f'<linearGradient id="{name}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{a}" y2="{b}"><stop stop-color="{t["plate"]}"/><stop offset=".5" stop-color="{t["plate"]}" stop-opacity=".62"/><stop offset="1" stop-color="{t["plate"]}" stop-opacity="0"/></linearGradient>'
+    return side("top", *top) + side("foot", *foot) + f'<path fill="url(#top)" d="M0 0H880V{top[1]}H0z"/><path fill="url(#foot)" d="M0 {foot[1]}H880V1180H0z"/>'
+
+
 def vantage(theme, renders):
     t, out = THEMES[theme], []
     for cut, size in (("wide", WIDE), ("tall", TALL)):
@@ -68,7 +78,7 @@ def vantage(theme, renders):
                     + text("12%", 68, 540, 128, t["accent"], "light", track=-3) + lines(t, 74, 600, 31, 43, ("in one bank, held three ways", "ink", "text"), ("100 wires, ₹1,000 each", "mid", "text"), ("Made-up portfolio", "mid", "text")))
             body += "".join(text(f"Fund {'ABC'[f]}", at[f"fund{f}"][0] - 26, at[f"fund{f}"][1] - 2, 28, t["ink"], anchor="end") + text(("₹50,000", "₹30,000", "₹20,000")[f], at[f"fund{f}"][0] - 26, at[f"fund{f}"][1] + 32, 26, t["mid"], anchor="end") for f in range(3))
         else:
-            body = (heading(t, "Vantage", 46, 178, 164) + lines(t, 56, 250, 42, 56, ("SEBI Jury Award", "accent", "strong"), ("Global Fintech Fest 2026", "mid", "text"))
+            body = (veil(t, (300, 440), (960, 880)) + heading(t, "Vantage", 46, 178, 164) + lines(t, 56, 250, 42, 56, ("SEBI Jury Award", "accent", "strong"), ("Global Fintech Fest 2026", "mid", "text"))
                     + text("12%", 48, 1072, 150, t["accent"], "light", track=-4) + lines(t, 352, 1022, 42, 54, ("in one bank,", "ink", "text"), ("held three ways", "ink", "text")) + text("Made-up portfolio of ₹1,00,000", 56, 1134, 36, t["mid"]))
         out.append(job("vantage", theme, cut, size, body, renders, quality=86, halo=(size[0] * (.68 if cut == "wide" else .5), size[1] * .5, size[0] * .3, size[1] * .42, .016 if t["dark"] else 0)))
     return out
@@ -96,11 +106,12 @@ def levee(theme, renders):
         at = spots("levee", cut, theme, size, renders)
         numbers = "".join(text(str(i + 1), at[f"check{i}"][0], at[f"check{i}"][1] - 14, 28 if cut == "wide" else 34, t["ink"], "strong", "middle") for i in range(3))
         if cut == "wide":
-            body = (heading(t, "LEVee", 66, 168, 122) + lines(t, 74, 236, 31, 44, ("Hurricane Helene, replayed.", "mid", "text"), ("Paid 53 hours before landfall.", "ink", "text"))
+            body = (f'<linearGradient id="calm"><stop offset=".34" stop-color="{t["plate"]}" stop-opacity=".96"/><stop offset="1" stop-color="{t["plate"]}" stop-opacity="0"/></linearGradient><path fill="url(#calm)" d="M0 0H700V760H0z"/>'  # quiets the land under the words
+                    + heading(t, "LEVee", 66, 168, 122) + lines(t, 74, 236, 31, 44, ("Hurricane Helene, replayed.", "mid", "text"), ("Paid 53 hours before landfall.", "ink", "text"))
                     + "".join(text(str(i + 1), 74, 510 + i * 44, 30, t["accent"], "strong") + text(c, 108, 510 + i * 44, 30, t["ink"]) for i, c in enumerate(CHECKS))
                     + text("Simulated payouts, PayPal sandbox", 74, 688, 28, t["mid"]) + numbers)
         else:
-            body = (heading(t, "LEVee", 46, 178, 164) + lines(t, 56, 250, 42, 56, ("Hurricane Helene, replayed.", "mid", "text"), ("Paid 53 hours before landfall.", "ink", "text"))
+            body = (veil(t, (296, 430), (890, 760)) + heading(t, "LEVee", 46, 178, 164) + lines(t, 56, 250, 42, 56, ("Hurricane Helene, replayed.", "mid", "text"), ("Paid 53 hours before landfall.", "ink", "text"))
                     + "".join(text(str(i + 1), 56, 946 + i * 56, 41, t["accent"], "strong") + text(c, 102, 946 + i * 56, 41, t["ink"]) for i, c in enumerate(CHECKS))
                     + text("Simulated payouts, PayPal sandbox", 56, 1134, 36, t["mid"]) + numbers)
         out.append(job("levee", theme, cut, size, body, renders, quality=86, halo=(size[0] * .66, size[1] * .5, size[0] * .36, size[1] * .5, .014 if t["dark"] else 0)))
@@ -155,17 +166,19 @@ CLOSING = ("Building something", "where the details matter?")
 
 def closing(theme, renders):
     t = THEMES[theme]
-    wide = heading(t, CLOSING[0], 67, 210, 58) + heading(t, CLOSING[1], 67, 282, 58)
+    wide = heading(t, CLOSING[0], 67, 226, 62) + heading(t, CLOSING[1], 67, 304, 62)
     tall = heading(t, CLOSING[0], 48, 122, 74) + heading(t, CLOSING[1], 48, 208, 74)
-    return [job("closing", theme, "wide", (1600, 440), wide, renders, quality=86, folder="hero"), job("closing", theme, "tall", (880, 760), tall, renders, quality=86, folder="hero")]
+    return [job("closing", theme, "wide", (1600, 560), wide, renders, quality=86, folder="hero", bloom=.7), job("closing", theme, "tall", (880, 900), tall, renders, quality=86, folder="hero", bloom=.7)]
 
 
-COMPACT_WORDS = ("Three more. Kavrix: a drone over a crowd of small figures, where the most tightly packed ones glow orange. Finotch: a laptop whose notch has opened into a panel with sound bars and a focus timer. "
+COMPACT_WORDS = ("Three more. Kavrix: a drone over a crowded square, where the most tightly packed figures glow orange. Finotch: a laptop whose notch has opened into a panel with sound bars and a focus timer. "
                  "Dusk: test results sit unreadable under a smoked glass dome, and only a tick and a fingerprint are out in the open.")
-def mark(theme, renders):
-    """The sculpture on its own, for the site: what stands there until the live one starts, and stays without WebGL 2.
-    The size and place match the camera in site/mark.js, so the change from one to the other can't be seen."""
-    return [{**job("mark", theme, "wide", (1051, 695), "", renders, quality=88, folder="hero"), "clear": True, "melt": .03, "layers": [(job("hero", theme, "tall", (880, 1180), "", renders)["layers"][0][0], (86, -442, 880, 1180))]}]
 
 
-COVERS = {"hero": hero, "vantage": vantage, "yonder": yonder, "levee": levee, "compact": compact, "award": award, "closing": closing, "mark": mark}
+def world(theme, renders):
+    """The world on its own, for the site: what stands there until the live one starts, and stays without WebGL.
+    It is the right side of the desktop hero, so its size and place are known to site/world.js."""
+    return [{**job("world", theme, "wide", (1720, 1600), "", renders, quality=84, folder="hero"), "clear": True, "layers": [(job("hero", theme, "wide", (1440, 800), "", renders)["layers"][0][0], (-1160, 0, 2880, 1600))]}]
+
+
+COVERS = {"hero": hero, "vantage": vantage, "yonder": yonder, "levee": levee, "compact": compact, "award": award, "closing": closing, "world": world}

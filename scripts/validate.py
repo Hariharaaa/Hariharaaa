@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 problems = []
-SITE_ONLY = ("kavrix-", "finotch-", "dusk-", "mark-")  # pictures the README has no use for
+SITE_ONLY = ("kavrix-", "finotch-", "dusk-", "world-", "storm")  # pictures the README has no use for
 
 
 def slug(heading):

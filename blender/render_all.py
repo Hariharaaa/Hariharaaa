@@ -47,7 +47,7 @@ def main():
                     (folder / "labels.json").write_text(json.dumps(module.labels(cut)))
                 if moment:
                     moment(want.at)
-                shoot(folder / ("draft.png" if want.draft else "still.png"), 48 if want.draft else 384, .6 if want.draft else getattr(module, "STILL", 1.25))
+                shoot(folder / ("draft.png" if want.draft else "still.png"), 48 if want.draft else 384, .85 if want.draft else getattr(module, "STILL", 1.25))
                 if moment and not (want.still or want.draft):
                     for i in range(module.SECONDS * module.RATE):
                         moment(i / (module.SECONDS * module.RATE))

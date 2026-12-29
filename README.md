@@ -15,9 +15,11 @@ More in docs/MAINTAINING.md
   <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/hero/hero-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-mobile-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero/hero-mobile-light.webp">
-  <img src="assets/hero/hero-dark.webp" width="100%" alt="Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer, Founder. AI reads and explains. Code you can check makes the call.">
+  <img src="assets/hero/hero-dark.webp" width="100%" alt="Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer and Founder. I build systems that turn complex information into decisions people can verify. Beside the name floats a miniature world with four levels: a spacecraft in orbit, a coastal city with mountains and a hurricane offshore, a machine with three gates, and a network of glass sheets. One orange line runs through all of them.">
 </picture></p>
 <!-- hero:end -->
+
+## About me
 
 I design and build AI systems end to end, from the model behind them to the screen someone relies on. I'm a computer science student in Chennai, and the founder of WebReel Studio and Valter.ai.
 
@@ -33,7 +35,7 @@ Most of my work is in fintech, climate and privacy, where a wrong answer costs s
   <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/vantage-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/vantage-mobile-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/vantage-mobile-light.webp">
-  <img src="assets/projects/vantage-dark.webp" width="100%" alt="Vantage, SEBI Jury Award at Global Fintech Fest 2026. Three sheets of glass stand for three funds. A hundred wires run down from them to thirteen companies, and twelve glowing ones end in the same bank: 12 percent of the money, held three ways.">
+  <img src="assets/projects/vantage-dark.webp" width="100%" alt="Vantage, SEBI Jury Award at Global Fintech Fest 2026. A close look at the financial network under the world. Three glass rings stand for three funds. A hundred wires run down from them to thirteen companies, and twelve glowing ones end in the same bank: 12 percent of the money, held three ways. The portfolio is made up.">
 </picture></a></p>
 
 **Vantage won the SEBI Jury Award at Global Fintech Fest 2026.** Own three mutual funds and you may own the same bank three times without seeing it. Vantage opens each fund, lists the companies inside, and adds up every route your money takes to the same one.
@@ -119,7 +121,7 @@ flowchart LR
   <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/yonder-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/yonder-mobile-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/yonder-mobile-light.webp">
-  <img src="assets/projects/yonder-dark.webp" width="100%" alt="Yonder, a space game in the browser. An orange line crosses a planet: on one side there are mountains and sea, on the other the bare grid they are worked out from. A small lander is in orbit. 640 billion stars, none of them stored.">
+  <img src="assets/projects/yonder-dark.webp" width="100%" alt="Yonder, a space game that runs in the browser. A small lander has left the miniature world on an orange trail and is heading for a planet. Half of the planet is mountains and sea, and the other half is the bare grid they are worked out from. 640 billion stars, none of them stored.">
 </picture></a></p>
 
 **Yonder holds 640 billion stars and stores none of them.** A space game that runs in the browser: fly a lander between planets, dock with a spinning station, plant your flag on a star. Every star, planet and orbit is worked out from its coordinates.
@@ -195,7 +197,7 @@ Find the star for your name, then ask the chain about it. Your browser and a nod
   <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/levee-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/levee-mobile-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/levee-mobile-light.webp">
-  <img src="assets/projects/levee-dark.webp" width="100%" alt="LEVee, Hurricane Helene replayed over a model of a coast. The forecast track passes three lit rings, one for each rule: an orange or red alert, landfall within 72 hours, confidence of 70 or more. Money then reaches four responders, 53 hours before landfall. The payouts are simulated on PayPal&#x27;s sandbox.">
+  <img src="assets/projects/levee-dark.webp" width="100%" alt="LEVee, Hurricane Helene replayed over the miniature coast. The storm&#x27;s forecast track passes three numbered rings on its way to the city, one for each rule: an orange or red alert, landfall within 72 hours, confidence of 70 or more. Orange lines then carry money to the responders, 53 hours before landfall. The payouts are simulated on PayPal&#x27;s sandbox.">
 </picture></a></p>
 
 **LEVee pays responders up to 72 hours before landfall.** Relief money usually arrives after the storm. LEVee collects pledges once, watches the forecast, and pays vetted local groups while there is still time to use the money.
@@ -279,7 +281,7 @@ flowchart TB
   <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/compact-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/compact-mobile-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/compact-mobile-light.webp">
-  <img src="assets/projects/compact-dark.webp" width="100%" alt="Three more. Kavrix: a drone over a crowd of small figures, where the most tightly packed ones glow orange. Finotch: a laptop whose notch has opened into a panel with sound bars and a focus timer. Dusk: test results sit unreadable under a smoked glass dome, and only a tick and a fingerprint are out in the open.">
+  <img src="assets/projects/compact-dark.webp" width="100%" alt="Three more. Kavrix: a drone over a crowded square, where the most tightly packed figures glow orange. Finotch: a laptop whose notch has opened into a panel with sound bars and a focus timer. Dusk: test results sit unreadable under a smoked glass dome, and only a tick and a fingerprint are out in the open.">
 </picture></a></p>
 
 **Kavrix warns officers as a crowd turns dangerous.** It counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100. Built by a team of four for CipherCop 2026, on recorded footage with simulated drones. Everyone who isn't on a consented watchlist is pixelated, and each run is signed so tampering shows.
@@ -432,7 +434,7 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 </details>
 <!-- more:end -->
 
-## How I build
+## Engineering philosophy
 
 One rule runs through all of it: a model may read, summarise and propose, but it never gets the last word on money or people. The rest follows from that. Private data stays private and the result can still be verified. Limits are stated where you'll read them, including when data is synthetic, a drone is simulated or money is on a test network.
 

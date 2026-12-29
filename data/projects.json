@@ -13,7 +13,7 @@
       "links": [
         ["Code", "https://github.com/Hariharaaa/Vantage"]
       ],
-      "alt": "Vantage, SEBI Jury Award at Global Fintech Fest 2026. Three sheets of glass stand for three funds. A hundred wires run down from them to thirteen companies, and twelve glowing ones end in the same bank: 12 percent of the money, held three ways.",
+      "alt": "Vantage, SEBI Jury Award at Global Fintech Fest 2026. A close look at the financial network under the world. Three glass rings stand for three funds. A hundred wires run down from them to thirteen companies, and twelve glowing ones end in the same bank: 12 percent of the money, held three ways. The portfolio is made up.",
       "inside": "look-through, step by step",
       "play": "Spot the hidden overlap",
       "flow": {
@@ -46,7 +46,7 @@
       "action": "Play Yonder",
       "url": "https://yonder-the-space.vercel.app",
       "links": [],
-      "alt": "Yonder, a space game in the browser. An orange line crosses a planet: on one side there are mountains and sea, on the other the bare grid they are worked out from. A small lander is in orbit. 640 billion stars, none of them stored.",
+      "alt": "Yonder, a space game that runs in the browser. A small lander has left the miniature world on an orange trail and is heading for a planet. Half of the planet is mountains and sea, and the other half is the bare grid they are worked out from. 640 billion stars, none of them stored.",
       "inside": "a universe you can recompute",
       "play": "Take on three missions",
       "flow": {
@@ -81,7 +81,7 @@
         ["Website", "https://levee-pi.vercel.app/"],
         ["Code", "https://github.com/Hariharaaa/LEVee"]
       ],
-      "alt": "LEVee, Hurricane Helene replayed over a model of a coast. The forecast track passes three lit rings, one for each rule: an orange or red alert, landfall within 72 hours, confidence of 70 or more. Money then reaches four responders, 53 hours before landfall. The payouts are simulated on PayPal's sandbox.",
+      "alt": "LEVee, Hurricane Helene replayed over the miniature coast. The storm's forecast track passes three numbered rings on its way to the city, one for each rule: an orange or red alert, landfall within 72 hours, confidence of 70 or more. Orange lines then carry money to the responders, 53 hours before landfall. The payouts are simulated on PayPal's sandbox.",
       "inside": "from forecast to payment",
       "play": "Explore the decision",
       "flow": {

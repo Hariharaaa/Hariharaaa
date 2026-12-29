@@ -20,7 +20,9 @@ In `README.md`, only the text between markers like `<!-- projects:start -->` and
 
 ## The design
 
-- The HST mark starts in `tubes()` in [`scripts/draw_mark.py`](../scripts/draw_mark.py). One bundle of cable makes the S and the bar of the T, and the crossbar of the H carries the accent. [`blender/hero.py`](../blender/hero.py) turns it into a sculpture, and the README hero, the closing picture and the live version on the site all come from that.
+- Everything is one miniature world. [`blender/build_world.py`](../blender/build_world.py) puts it together from four levels: orbit, land, machine and network. Each poster is a camera inside that world, the closing picture is the same world from far away, and the site shows it live.
+- One clock drives the light. Every lit point knows when the orange signal reaches it, from 0 at the bottom of the network to 1 in orbit. The film and the site read the same number.
+- Each place stands for something real: the network for Vantage, the lander and its planet for Yonder, the coast and storm for LEVee, the square for Kavrix, the laptop for Finotch, the dome for Dusk. Don't add a landmark that stands for nothing.
 - One accent colour, for the point where a rule you can check makes the call, and for the award. `THEMES` in `scripts/draw_brand.py`, the top of `site/styles.css` and `INK` in `site/canvas.js` hold the same colours for dark and light.
 - Three projects get a poster each. Three more share one panel. Everything else goes in the longer list, so the page stays short.
 - The 3D pictures are WebP files, already lit and lettered. The toolkit, principles, timeline and activity panels are SVG, so the hourly update can redraw them without Blender.
@@ -49,7 +51,7 @@ These are made on your own computer, never by GitHub Actions. You need [Blender]
    blender -b --factory-startup --python blender/render_all.py -- vantage --draft
    ```
 
-2. Render it properly. Leave out the names to render everything, and add `--theme dark` or `--cut tall` for part of it. The hero also renders the 105 frames of its loop, which takes about 20 minutes on an Apple M5. `--still` skips them.
+2. Render it properly. Leave out the names to render everything, and add `--theme dark` or `--cut tall` for part of it. The hero also renders the 120 frames of its loop, four times over (dark, light, wide and tall), which takes about an hour on an Apple M5. `--still` skips them.
 
    ```bash
    blender -b --factory-startup --python blender/render_all.py -- vantage --still
@@ -65,18 +67,20 @@ Run one render at a time, because two don't fit in the memory of most graphics c
 
 | File | What it makes |
 | --- | --- |
-| `blender/hero.py`, `closing.py` | The sculpture, its loop, and the close-up of its crossbar |
+| `blender/build_world.py` | The whole world, and the clock that moves it |
+| `blender/terrain.py`, `ocean.py`, `architecture.py`, `intelligence_layer.py`, `financial_network.py`, `spacecraft.py`, `atmosphere.py` | Its parts |
+| `blender/hero.py`, `closing.py` | The hero and its loop, and the world from far away |
 | `blender/vantage.py`, `yonder.py`, `levee.py` | The three posters |
 | `blender/kavrix.py`, `finotch.py`, `dusk.py` | The shared panel, and the site's three tabs |
 | `blender/award.py` | The seal in Recognition |
-| `blender/model.py` | `assets/models/` for the site: the sculpture as a light GLB, and the studio it reflects |
+| `blender/export_web.py` | `assets/models/` for the site: the world as a light GLB, and the storm as a sheet of slices |
 | `blender/materials.py`, `shapes.py`, `lighting.py` | The metals and glass, the modelling tools, and the studio they all share |
 | `blender/finish.py` | The darkroom `scripts/compose.py` runs: glow, type, corners, WebP |
 
-`python3 scripts/compose.py` with no names redoes every picture from what is in `renders/`. To make the site's model again:
+`python3 scripts/compose.py` with no names redoes every picture from what is in `renders/`. To make the site's model again, after any change to the world (about half a minute):
 
 ```bash
-blender -b --factory-startup --python blender/model.py
+blender -b --factory-startup --python blender/export_web.py
 ```
 
 ## The activity panel
@@ -108,7 +112,13 @@ It's plain HTML, CSS and JavaScript in `site/`. To preview it:
 python3 scripts/build_site.py && python3 -m http.server 4173 -d _site
 ```
 
-The sculpture in the hero is drawn by `site/mark.js`, with no library. It loads the GLB and the studio pictures from `assets/models/`, about 600 KB together, and needs WebGL 2. Until it starts, and if it can't, visitors see a still of the same object from the same angle.
+The world in the hero is drawn by `site/world.js` with [Three.js](https://threejs.org). It loads after the page, and is about 2.2 MB on the way in: the GLB, the storm and the library. It needs WebGL 2. Until it starts, and if it can't, visitors see a still of the same world from the same angle, and the links under it work as plain links. It draws nothing while it's off screen, and lowers its resolution if a machine can't keep up. `VIEWS` at the top of the file says where the camera goes for each place.
+
+`site/three.js` is Three.js 0.187.0, cut down to the parts `world.js` uses. Its MIT licence is in `site/three.LICENSE.txt`. To update it, write an `entry.js` that exports the same names (they are on the last line of `site/three.js`) and run:
+
+```bash
+npm install three rolldown && npx rolldown entry.js --format esm --minify --file site/three.js
+```
 
 [`deploy-site.yml`](../.github/workflows/deploy-site.yml) publishes it to `https://hariharaaa.github.io/Hariharaaa/` when the site, its data or its drawings change, and after each activity commit. **Settings → Pages → Source** has to stay on **GitHub Actions**.
 

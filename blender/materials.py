@@ -1,7 +1,8 @@
 """Everything in the pictures is made of these few materials."""
 import bpy
 
-VERMILION = "#FF6846"
+ORANGE = "#FF5733"  # the signal
+AMBER = "#FFB86B"  # lit windows
 
 
 def rgb(code, alpha=1.0):
@@ -93,7 +94,7 @@ def cable(name="cable", color="#C9C9CB", rough=.24):
     return finish(material, n, end, (along, .06, .003), Base_Color=tint, Metallic=1.0, Roughness=roughness, Anisotropic=.5)
 
 
-def ember(name="ember", strength=3.0, color="#FF5A2E", body=.7):
+def ember(name="ember", strength=3.0, color=ORANGE, body=.7):
     """The one lit thing in every picture. Brightest where it faces us, so it still has a shape."""
     material, n, end = blank(name)
     facing = n("ShaderNodeLayerWeight", .35, out=1)
@@ -124,8 +125,53 @@ def matte(name, color, rough=.6, grain=0.0):
 def pane(name, tint=.80, shine=.9, rough=.035, color="#FFFFFF"):
     """Thin plate glass. Light goes straight through, so what is behind it stays exactly where it is."""
     material, n, end = blank(name)
-    fresnel = n("ShaderNodeFresnel", 1.5)
+    away = n("ShaderNodeNewGeometry", out=6)  # leaving the glass at a flat angle would be a perfect mirror, which hides what is behind it
+    fresnel = n.math("MULTIPLY", n("ShaderNodeFresnel", 1.5), n.math("SUBTRACT", 1.0, away))
     clear = n("ShaderNodeBsdfTransparent", tuple(c * tint for c in rgb(color)[:3]) + (1,))
     gloss = n("ShaderNodeBsdfGlossy", named={"Color": (shine, shine, shine, 1), "Roughness": rough})
     n.plug(end.inputs[0], n("ShaderNodeMixShader", fresnel, clear, gloss))
     return material
+
+
+def clock(n):
+    """The moment of the loop, 0 to 1. build_world.py turns it in every material at once."""
+    now = n("ShaderNodeValue")
+    now.node.name = "now"
+    return now
+
+
+def lit_up(n, now, arrive, ease=.035):
+    """0 before the signal reaches this point, 1 after, and back to 0 before the loop closes."""
+    since = n.math("SUBTRACT", now, arrive)
+    rise = n("ShaderNodeMapRange", named={"Value": since, "From Min": 0.0, "From Max": ease}, interpolation_type="SMOOTHSTEP")
+    rest = n("ShaderNodeMapRange", named={"Value": now, "From Min": .84, "From Max": .985, "To Min": 1.0, "To Max": 0.0}, interpolation_type="SMOOTHSTEP")
+    head = n("ShaderNodeMapRange", named={"Value": since, "From Min": .0, "From Max": .09, "To Min": 1.0, "To Max": 0.0}, interpolation_type="SMOOTHSTEP")
+    return n.math("MULTIPLY", rise, rest), n.math("MULTIPLY", rise, head)
+
+
+def signal(name="signal", base=.5, peak=1.0, head=1.6, color=ORANGE):
+    """The orange thread. Each point's `strand` is the moment the signal gets there."""
+    material, n, end = blank(name)
+    on, front = lit_up(n, clock(n), n("ShaderNodeAttribute", attribute_name="strand", out=2), .02)
+    power = n.math("ADD", n.math("MULTIPLY_ADD", on, peak, base), n.math("MULTIPLY", front, head))
+    facing = n("ShaderNodeLayerWeight", .35, out=1)
+    power = n.math("MULTIPLY", power, n.ramp(facing, (0.0, 1.0), (.5, .62), (1.0, .22)))
+    return finish(material, n, end, Base_Color=tuple(c * .5 for c in rgb(color)[:3]) + (1,), Roughness=.35, Emission_Color=rgb(color), Emission_Strength=power)
+
+
+def facade(dark):
+    """Walls with windows. A window is on or off by its own number, and the block brightens when the signal arrives."""
+    material, n, end = blank("city")
+    split = n("ShaderNodeSeparateXYZ", n("ShaderNodeAttribute", attribute_name="UVMap", out=1))
+    u, v = split, split.node.outputs[1]
+    arrive = n("ShaderNodeAttribute", attribute_name="strand", out=2)
+    cell = n("ShaderNodeCombineXYZ", n.math("FLOOR", u), n.math("FLOOR", v), 0.0)
+    chance = n("ShaderNodeTexWhiteNoise", named={"Vector": cell}, out=0, noise_dimensions="2D")
+    inside = n.math("MULTIPLY", n.math("LESS_THAN", n.math("ABSOLUTE", n.math("SUBTRACT", n.math("FRACT", u), .5)), .33), n.math("LESS_THAN", n.math("ABSOLUTE", n.math("SUBTRACT", n.math("FRACT", v), .5)), .30))
+    inside = n.math("MULTIPLY", inside, n.math("GREATER_THAN", v, 0.0))  # roofs have none
+    on, _ = lit_up(n, clock(n), arrive, .05)
+    share = n.math("MULTIPLY_ADD", on, .24, .17 if dark else .13)
+    glow = n.math("MULTIPLY", inside, n.math("LESS_THAN", chance, share))
+    power = n.math("MULTIPLY", glow, n.math("MULTIPLY_ADD", chance, 3.2, .8 if dark else .7))
+    wall = n("ShaderNodeMix", named={0: inside, 6: rgb("#7D8189" if dark else "#DADBDF"), 7: rgb("#20242B" if dark else "#7C828D")}, out=2, data_type="RGBA")
+    return finish(material, n, end, Base_Color=wall, Metallic=n.math("MULTIPLY_ADD", inside, .1, .25), Roughness=n.math("MULTIPLY_ADD", inside, -.32, .46), Emission_Color=rgb(AMBER), Emission_Strength=power)

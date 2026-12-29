@@ -3,6 +3,8 @@ import math
 
 import bpy
 
+import architecture
+import build_world
 import lighting
 import materials
 import shapes
@@ -14,7 +16,14 @@ def scene(theme, cut="square"):
     middle = (0, 0, 1.0)
     lights = lighting.three_lights(theme, middle, 2.9, .40 if dark else .46)
     lights["top"].visible_glossy = dark
-    lighting.floor(theme, (0, -.3), 0, 2.0, 3.6, (1, 1.05), .18 if dark else .32)
+    lighting.floor(theme, (0, -.4), -.25, 2.6, 4.3, (1, 1.05), .18 if dark else .32)
+    ground = shapes.turned("ground", [(-.10, 2.36), (-.02, 2.36), (0, 2.34), (0, .01)], materials.matte("ground", "#1B1E1C" if dark else "#DADCD8", .7, .1), (0, -.40, 0), sides=180)
+    before = set(bpy.data.objects)
+    build_world.bezel(dark, 2.36, .06, -.005, .24)
+    for part in set(bpy.data.objects) - before:
+        part.location.y = ground.location.y
+    ring = [(2.02 * math.cos(math.radians(a)), 2.02 * math.sin(math.radians(a)) - .40) for a in (12, 24, 33, 47, 62, 80, 97, 118, 134, 146, 158, 171)]
+    architecture.grove(dark, ring + [(x * .93, y * .96 + .08) for x, y in ring[1::3]], 8.5)
     metal = materials.brushed("aluminium", "#B9BABE" if dark else "#B2B3B8", .30, (120, 120, 120), .05, .2)
     bright = materials.brushed("bar", "#E8E8EA", .24, (90, 90, 90), .03, .1)
     screen = materials.principled("screen", Base_Color=materials.rgb("#08090B"), Roughness=.16, Coat_Weight=.5, Coat_Roughness=.05)
@@ -60,4 +69,4 @@ def scene(theme, cut="square"):
         up(shapes.slab("bar", .044, h, .045, .021, bright, bevel=.008, steps=6), -.80 + i * .088, top - .47, .135)
     up(shapes.slab("lyric", .62, .042, .02, .02, materials.matte("lyric", "#8C8F97", .5), bevel=.005), -.52, top - .80, .125)
     s.render.resolution_x = s.render.resolution_y = 720
-    lighting.camera(-25, 16, 14, (0, -.12, .92), 95, (0, 0), 7, (0, .2, 1.6))
+    lighting.camera(-25, 16, 14, (0, -.26, .80), 82, (0, 0), 7, (0, .2, 1.6))

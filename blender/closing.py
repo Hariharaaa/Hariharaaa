@@ -1,28 +1,35 @@
-"""The last picture: the hero's crossbar from close up. The same sculpture, so there is nothing new to keep in step."""
-import bpy
+"""The last picture: the same world from far away, and the lander on its way home."""
+from mathutils import Vector
 
-import hero
+import atmosphere
+import build_world
 import lighting
 import materials
+import shapes
+import spacecraft
 
 
 def scene(theme, cut="wide"):
-    dark = theme == "dark"
-    s = lighting.studio(theme)
-    lit = hero.sculpture(theme)
-    lit.node_tree.nodes["level"].outputs[0].default_value = .95 if dark else .8
-    bar = hero.world(-179, 0, 0)
-    lighting.three_lights(theme, bar, 2.6, .34 if dark else .55)
-    lighting.softbox("strip", (bar[0] + 1.6, -3.4, 2.6), bar, (.16, 3), 60 if dark else 40)
-    lighting.floor(theme, (0, .1), 0, 1.6, 4.6, (.8, 1.25), .17 if dark else .3)
-    glow = bpy.data.lights.new("glow", "POINT")
-    glow.color, glow.shadow_soft_size, glow.energy = materials.rgb(materials.VERMILION)[:3], .2, 16 if dark else 6
-    spill = bpy.data.objects.new("glow", glow)
-    spill.location, spill.visible_glossy = hero.world(-179, 0, 44), False
-    s.collection.objects.link(spill)
-    if cut == "wide":
-        s.render.resolution_x, s.render.resolution_y = 1600, 440
-        lighting.camera(31, 11, 6.2, bar, 80, (-.235, 0), 1.4, hero.world(-150, 0, 20))
+    dark, wide = theme == "dark", cut == "wide"
+    s = lighting.studio(theme, .1 if dark else 0)
+    if dark:
+        s.world.node_tree.nodes["Background"].inputs[1].default_value = 1.6
+    build_world.world(theme)(.80)
+    build_world.hide("craft", "uplink")
+    lighting.world_lights(theme).data.energy = 0
+    if wide:
+        s.render.resolution_x, s.render.resolution_y = 1600, 560
+        lighting.camera(6, 10, 34, (0, 0, -.42), 70, (-.245, 0))
+        here = Vector((-4.3, -9, -.72))
     else:
-        s.render.resolution_x, s.render.resolution_y = 880, 760
-        lighting.camera(31, 11, 6.2, bar, 66, (.03, .28), 1.4, hero.world(-150, 0, 20))
+        s.render.resolution_x, s.render.resolution_y = 880, 900
+        lighting.camera(6, 10, 34, (0, 0, -.42), 118, (0, .13))
+        here = Vector((-1.75, -9, -1.45))
+    lander = spacecraft.craft(dark, 1.25)
+    lander.location, lander.rotation_euler = here, (.5, .55, .35)
+    away = here + Vector((-6, -5, -1.2))
+    shapes.tubes("trail", [shapes.curve(away, away + Vector((2, 2, -.2)), here + Vector((-1.6, -.4, -.45)), here, 120)[:-4]], .0085, materials.ember("trail", 1.6 if dark else 1.0), 8)
+    goal = spacecraft.orbit(spacecraft.ORBIT, .66)
+    way = shapes.curve(here, here + Vector((1.6, .6, .45)), goal + Vector((-.9, -2.6, -.5)), goal, 200)[8:]
+    shapes.tubes("way", [way[i:i + 3] for i in range(0, len(way) - 3, 6)], .0050, materials.lamp("way", "#C7CEDA", .6) if dark else materials.matte("way", "#8B8E96", .5), 6)
+    atmosphere.stars(dark, (lambda x, y: x < .42 and .22 < y < .75) if wide else (lambda x, y: y < .28), 700 if dark else 220, 60, (26, 11) if wide else (16, 16))

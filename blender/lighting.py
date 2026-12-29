@@ -85,6 +85,22 @@ def three_lights(theme, middle, size, power=1.0):
         rim=softbox("rim", (x + 1.2 * size, y + 1.15 * size, z + .7 * size), middle, (.35 * size, 1.6 * size), (75 if dark else 30) * k, "#EAF0FF"))
 
 
+def world_lights(theme, strength=1.0):
+    """For the miniature world: a low sun from the left for the mountains, tall strips for the metal rims, and light inside the machine. Returns the strip that travels."""
+    dark, k = theme == "dark", strength * (1 if theme == "dark" else .62)
+    softbox("key", (-6.2, -2.6, 4.6), (0, .2, .2), (1.6, 1.6), 560 * k, "#FFF1E2")
+    softbox("top", (.6, 1.6, 6.2), (0, 0, 0), (5.5, 2.4), 170 * k, "#E6EEFF")
+    softbox("rim", (5.6, 5.0, 1.8), (.4, 0, -.2), (1.1, 4.2), 620 * k, "#CFE0FF")
+    softbox("horizon", (1.5, 10, 2.5), (.5, 0, 0), (17, 2.6), (190 if dark else 300) * k, "#C9DAF5")  # what the sea and the glass mirror
+    softbox("back", (-5.4, 5.2, .6), (0, 0, -.6), (.8, 4.4), 420 * k, "#DCE6FF")
+    softbox("left", (-4.6, -5.4, -.9), (0, 0, -1.0), (.55, 4.4), 150 * k, "#F3F6FF")
+    softbox("right", (5.6, -4.0, -.8), (0, 0, -1.0), (.40, 4.4), 190 * k, "#E8F0FF")
+    softbox("machine", (0, 0, -.375), (0, 0, -2), (2.4, 2.4), 13 * k, "#DCE8FF", 175, False)
+    for z, r in ((-.94, 1.9), (-2.75, 1.0)):
+        softbox("network", (0, 0, z), (0, 0, -1.6), (r, r), (15 if z > -2 else 8) * k, "#E3ECFF", 170, False)
+    return softbox("sweep", (0, -6, 2.2), (0, 0, -.4), (.30, 5.0), 0, "#FFFFFF")
+
+
 def floor(theme, middle=(0, 0), z=0.0, solid=1.0, fade=4.0, squash=(1, 1), rough=.2, color=None):
     """A polished floor that is only there near the object. `solid` and `fade` are where it starts and stops fading."""
     material, n, end = blank("floor")

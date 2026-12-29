@@ -166,7 +166,9 @@ def main():
             with tempfile.TemporaryDirectory() as folder:
                 parts = []
                 yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-                edge = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / job["feather"], 0, 1)[..., None]
+                W, H = job["size"]  # blended into the still around it, except along the picture's own edge
+                sides = [d for d, inside in ((xx, x > 0), (w - 1 - xx, x + w < W), (yy, y > 0), (h - 1 - yy, y + h < H)) if inside]
+                edge = np.clip(np.minimum.reduce(sides) / job["feather"], 0, 1)[..., None]
                 edge = edge * edge * (3 - 2 * edge)
                 begin = None
                 for i, p in enumerate(job["frames"]):

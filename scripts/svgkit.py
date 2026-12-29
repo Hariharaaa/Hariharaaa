@@ -234,3 +234,35 @@ def svg(w, h, title, body):
     title = escape(title, {'"': "&quot;"})
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
             f'aria-label="{title}"><title>{title}</title>{body}</svg>\n')
+
+
+def split(track, groups, tone_of):
+    """Cuts one line into runs of equal tone. Stretches that face away are left out."""
+    run, tone = [], None
+    for here, v in track:
+        now = tone_of(v) if v[2] > .02 else None
+        if run:
+            run.append(here)
+        if now != tone:
+            if tone is not None:
+                groups.setdefault(tone, []).append(run)
+            run, tone = [here], now
+    if tone is not None and len(run) > 1:
+        groups.setdefault(tone, []).append(run)
+
+
+def trace(points):
+    """Relative coordinates, dropping points that lie on a straight run."""
+    keep = [points[0]]
+    for p, q in zip(points[1:], points[2:]):
+        a = keep[-1]
+        if abs((p[0] - a[0]) * (q[1] - a[1]) - (p[1] - a[1]) * (q[0] - a[0])) > .6:
+            keep.append(p)
+    keep.append(points[-1])
+    x, y = (round(v, 1) for v in keep[0])
+    d = f"M{n(x)} {n(y)}"
+    for px, py in keep[1:]:
+        px, py = round(px, 1), round(py, 1)
+        d += f"l{n(px - x)} {n(py - y)}"
+        x, y = px, py
+    return d.replace(" -", "-")

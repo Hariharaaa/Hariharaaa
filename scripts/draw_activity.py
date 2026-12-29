@@ -6,8 +6,7 @@ import datetime as dt
 import math
 
 from draw_brand import THEMES, fade, plate
-from draw_mark import split, trace
-from svgkit import Story, measure, mix, n, text
+from svgkit import Story, measure, mix, n, split, text, trace
 
 FINE = 6  # ridge lines drawn for each weekday
 TONES = 8

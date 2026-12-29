@@ -29,6 +29,22 @@ class Build(unittest.TestCase):
         self.assertEqual([file for media, file in rows if "no-preference" not in media][0], "assets/hero/hero-dark.webp")
         self.assertTrue(all("min-width" in rows[i][0] for i in (0, 1, 4, 5)))
 
+    def test_world_has_every_place(self):
+        """Every featured project has a camera, a landmark and a link on the site, and the model has the points they sit on."""
+        import json
+        import re
+        from build_readme import PROJECTS, ROOT
+        code, page, model = (ROOT / "site/world.js").read_text(), (ROOT / "site/index.html").read_text(), (ROOT / "assets/models/world.glb").read_bytes()
+        views, marks = code.split("const VIEWS")[1].split("\n}")[0], code.split("const marks")[1].split("\n")[0]
+        for p in PROJECTS["featured"]:
+            self.assertIn(f"  {p['id']}: {{", views)
+            self.assertIn(f"{p['id']}: [", marks)
+            self.assertIn(f'href="#{p["id"]}" data-place="{p["id"]}"', page)
+        exports = set(re.findall(r"\bas (\w+)[,}]", (ROOT / "site/three.js").read_text()[-3000:]))
+        self.assertLessEqual(set(re.findall(r"\bT\.([A-Z]\w+)", code)), exports)
+        about = json.loads(model[20:20 + int.from_bytes(model[12:16], "little")])["scenes"][0]["extras"]
+        self.assertLessEqual(set(re.findall(r"place: '(\w+)'", views) + re.findall(r"places\.(\w+)", code)), set(about["places"]))
+
     def test_case_study_markup(self):
         self.assertEqual(to_html("**Bold** & <i>\n\nList:\n- one\n- two"),
                          "<p><strong>Bold</strong> &amp; &lt;i&gt;</p><p>List:</p><ul><li>one</li><li>two</li></ul>")
