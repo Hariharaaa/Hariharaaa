@@ -1,6 +1,6 @@
 {
- "refreshed": "2026-12-28T22:31Z",
- "total": 301,
+ "refreshed": "2026-12-29T03:50Z",
+ "total": 302,
  "days": [
   [
    "2026-07-05",
@@ -709,13 +709,50 @@
   [
    "2026-12-28",
    6
+  ],
+  [
+   "2026-12-29",
+   1
   ]
  ],
- "commit": {
-  "repo": "pre-portfolio",
-  "message": "Restore Arial Bold for the hero heading and nav",
-  "date": "2026-12-23"
- },
+ "commits": [
+  {
+   "repo": "pre-portfolio",
+   "message": "Restore Arial Bold for the hero heading and nav",
+   "date": "2026-12-23T05:49:46Z",
+   "url": "https://github.com/Hariharaaa/pre-portfolio/commit/20fa780f3d1871454c2fbe9e421d822eb6d63aa7"
+  },
+  {
+   "repo": "Kavrix",
+   "message": "Add Kavrix project files",
+   "date": "2026-12-05T07:09:33Z",
+   "url": "https://github.com/Hariharaaa/Kavrix/commit/5b0afb4e5a03708e2386149c014cbf8daca359b2"
+  },
+  {
+   "repo": "Sakshyam",
+   "message": "Add Sakshyam prototype, README with screenshots, and demo video",
+   "date": "2026-12-03T06:15:45Z",
+   "url": "https://github.com/Hariharaaa/Sakshyam/commit/2cb9633b3896e234b1de304bfb361f6e553572db"
+  },
+  {
+   "repo": "dryRun",
+   "message": "Redesign, real NIFTY data, and friend leagues",
+   "date": "2026-11-24T05:00:48Z",
+   "url": "https://github.com/Hariharaaa/dryRun/commit/ad84632389ce6cdd3b0724b3138195a49e35399c"
+  },
+  {
+   "repo": "dryRun",
+   "message": "Match reference typography and add frontend detail",
+   "date": "2026-11-23T07:31:58Z",
+   "url": "https://github.com/Hariharaaa/dryRun/commit/6c66b77a1735c20e09af8807aa4139fae8e24fb2"
+  },
+  {
+   "repo": "LEVee",
+   "message": "Add live site link to README",
+   "date": "2026-11-16T07:47:05Z",
+   "url": "https://github.com/Hariharaaa/LEVee/commit/ad90ae56d1d8da2ec1fb838f5568065651bf4c15"
+  }
+ ],
  "recent": [
   {
    "repo": "pre-portfolio",
@@ -732,6 +769,10 @@
   {
    "repo": "dryRun",
    "date": "2026-11-24"
+  },
+  {
+   "repo": "LEVee",
+   "date": "2026-11-16"
   }
  ],
  "repos": 19,
@@ -754,5 +795,5 @@
    14
   ]
  ],
- "release": null
+ "releases": []
 }

@@ -53,6 +53,8 @@ def check_page(path):
                 problems.append(f"{path.name}: nothing is called {link}")
         elif not re.match(r"https?:|mailto:", link) and not (path.parent / link.split("#")[0]).exists():
             problems.append(f"{path.name}: {link} does not exist")
+    if re.search(r"^<a [^>]*><picture>", text, re.M):  # Markdown puts a <p> inside, and the browser then ignores every <source>
+        problems.append(f"{path.name}: start linked pictures with <p>, or the theme and phone versions never load")
     for tag in re.findall(r"<img\b[^>]*>", text):
         if "alt=" not in tag:  # alt="" is fine for pure decoration
             problems.append(f"{path.name}: an image has no alt text: {tag[:80]}")
@@ -67,8 +69,8 @@ def check_projects():
         for a, b, *_ in p["flow"]["edges"]:
             if not {a, b} <= ids:
                 problems.append(f"{p['name']}: the diagram joins {a} to {b}, and one of them is missing")
-        if not (ROOT / f"assets/projects/{p['id']}.svg").exists():
-            problems.append(f"{p['name']}: no cover at assets/projects/{p['id']}.svg")
+        if not (ROOT / f"assets/projects/{p['id']}-dark.svg").exists():
+            problems.append(f"{p['name']}: no cover at assets/projects/{p['id']}-dark.svg")
     return urls | {url for p in data["featured"] + data["more"] for _, url in p["links"]}
 
 

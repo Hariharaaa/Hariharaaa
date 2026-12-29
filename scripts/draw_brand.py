@@ -1,248 +1,207 @@
-"""The H mark, the hero, the footer, the buttons and the stack panels."""
+"""Quiet Futurism: the palette, the mark, the hero, the principles and the toolkit.
+
+One accent, one meaning. Everything is graphite and platinum except the exact point where a rule you can check makes the call.
+"""
 import json
 import math
 from pathlib import Path
 
-from svgkit import MOTION, Story, contours, measure, mix, motion, n, node, noise, signal, smooth, svg, text
+from svgkit import Story, measure, motion, n, noise, smooth, svg, text
 
 THEMES = {
-    "dark": dict(bg="#0D1117", ink="#F0F6FC", dim="#8B949E", line="#30363D", violet="#8B5CF6",
-                 soft="#A78BFA", sky="#38BDF8", head="#FFFFFF", far="#4A5568", glow=.20),
-    "light": dict(bg="#FFFFFF", ink="#1F2328", dim="#59636E", line="#D1D9E0", violet="#7C3AED",
-                  soft="#8B5CF6", sky="#0284C7", head="#4C1D95", far="#C3CCD6", glow=.10),
+    "dark": dict(plate="#0A0B0D", lift="#14161A", ink="#ECEEF0", mid="#9CA2AA", faint="#5B616A", line="#25292F", accent="#FF5A3C", glow="#FFFFFF", dark=True),
+    "light": dict(plate="#F4F5F6", lift="#FFFFFF", ink="#14161A", mid="#565C65", faint="#9AA0A8", line="#D8DBDF", accent="#CC3812", glow="#FFFFFF", dark=False),
 }
+CLAIM = ("AI reads and explains.", "Code you can check makes the call.")
 
 
-# ---- the mark: an H, read as terrain ---------------------------------------------
-
-STEM, SPAN, TALL, BAR = 25, 74, 108, 21  # half sizes
-
-
-def h_distance(x, y):
-    def box(cx, cy, hw, hh, r=9):
-        qx, qy = abs(x - cx) - hw + r, abs(y - cy) - hh + r
-        return math.hypot(max(qx, 0), max(qy, 0)) + min(max(qx, qy), 0) - r
-    parts = (box(-SPAN, 0, STEM, TALL), box(SPAN, 0, STEM, TALL), box(0, 0, SPAN, BAR))
-    d = parts[0]
-    for p in parts[1:]:  # smooth union, so the joints flow
-        m = max(16 - abs(d - p), 0) / 16
-        d = min(d, p) - m * m * 4
-    return d
+def plate(t, w, h, title, body, defs="", *stories, extra=""):
+    """Every drawing sits on the same plate, so the page reads as one set."""
+    style = motion(*stories).replace("<style>", "<style>" + extra, 1)
+    return svg(w, h, title, f'{style}<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="10"/></clipPath>{defs}</defs><g clip-path="url(#c)">'
+               f'<path fill="{t["plate"]}" d="M0 0H{w}V{h}H0z"/>{body}</g><rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="9.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>')
 
 
-def h_terrain(cx, cy, scale=1.0, drift=1.0):
-    def f(x, y):
-        u, v = (x - cx) / scale, (y - cy) / scale
-        d = h_distance(u, v)
-        far = max(0, min(1, (d - 2) / 90)) ** 1.15
-        return d + drift * far * (64 * noise(u / 128 + 9, v / 104 + 4, 3) + 26 * noise(u / 55 + 2, v / 55, 8))
-    return f
+def fade(name, x1, x2, color, a=0, b=1, y1=0, y2=0):
+    return (f'<linearGradient id="{name}" gradientUnits="userSpaceOnUse" x1="{n(x1)}" x2="{n(x2)}" y1="{n(y1)}" y2="{n(y2)}"><stop stop-color="{color}" stop-opacity="{a}"/>'
+            f'<stop offset="1" stop-color="{color}" stop-opacity="{b}"/></linearGradient>')
 
 
-H_LEVELS = [-13, 0, 10, 23, 38, 54, 71, 89, 108, 128, 149, 171, 194, 218, 243, 269, 296, 324, 353, 383, 414]
+def light(t, cx, cy, r, strength=.10):
+    """Soft light from one place. On the pale plate it is white, so it lifts instead of tinting."""
+    return f'<radialGradient id="lt" gradientUnits="userSpaceOnUse" cx="{n(cx)}" cy="{n(cy)}" r="{n(r)}"><stop stop-color="{t["glow"]}" stop-opacity="{strength if t["dark"] else .95}"/><stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/></radialGradient>'
 
 
-def h_defs(t):
-    return (f'<linearGradient id="hf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{t["violet"]}" stop-opacity=".30"/>'
-            f'<stop offset="1" stop-color="{t["sky"]}" stop-opacity=".10"/></linearGradient>'
-            f'<linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{t["soft"]}"/>'
-            f'<stop offset="1" stop-color="{t["sky"]}"/></linearGradient>'
-            f'<radialGradient id="gl"><stop stop-color="{t["violet"]}" stop-opacity="{t["glow"]}"/>'
-            f'<stop offset="1" stop-color="{t["violet"]}" stop-opacity="0"/></radialGradient>'
-            f'<pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse">'
-            f'<path d="M40 0H0V40" fill="none" stroke="{t["line"]}" stroke-width="1" opacity=".55"/></pattern>')
+def name(theme, word):
+    """A project's name. README headings can't be set this large or this light."""
+    return svg(300, 64, word, text(word, 0, 48, 56, THEMES[theme]["ink"], "light", track=-1))
 
 
-def awake(t, s, cx, cy, scale, box, route, spurs, seed_lines):
-    """The mark, coming alive: the ground breathes, light walks its edge, then the nodes answer in turn."""
-    lines = contours(h_terrain(cx, cy, scale), box, 5 * min(scale, 1.2), H_LEVELS)
-    breathe = [s.at({(0, 100): "transform:none", 50: f"transform:scale({1.012 + .006 * g:.3f})"}, dur=16, delay=g * 1.1 - 16) for g in range(4)]
-    glow = [s.at({(0, 100): "opacity:1", 50: "opacity:.62"}, dur=16, delay=g * 1.1 - 16) for g in range(4)]
-    width, groups, letter, inner, flows = 1.3, [""] * 4, "", "", ""
-    for i, lv in enumerate(H_LEVELS):
-        d = "".join(smooth(p) for p in lines[lv] if len(p) > 8)
-        if not d:
-            continue
-        if lv < 0:
-            inner = f'<path d="{d}" stroke="{t["soft"]}" stroke-width="{width}" opacity=".45"/>'
-        elif lv == 0:
-            sweep = s.at({0: "stroke-dashoffset:0", 100: "stroke-dashoffset:-100px"}, dur=16, ease="linear")
-            letter = (f'<path d="{d}" fill="url(#hf)" stroke="url(#hs)" stroke-width="{width * 2}"/>'
-                      f'<path d="{d}" pathLength="100" stroke="{t["sky"]}" stroke-width="{width * 4.6:.1f}" stroke-dasharray="15 85" stroke-linecap="round" opacity=".30"{sweep}/>'
-                      f'<path d="{d}" pathLength="100" stroke="{t["head"]}" stroke-width="{width * 2.2:.1f}" stroke-dasharray="7 93" stroke-dashoffset="-5" stroke-linecap="round" opacity=".9"{s.at({0: "stroke-dashoffset:-5px", 100: "stroke-dashoffset:-105px"}, dur=16, ease="linear")}/>')
-        else:
-            k = (i - 2) / (len(H_LEVELS) - 3)
-            groups[min(3, (i - 2) // 5)] += (f'<path d="{d}" stroke="{mix(t["violet"], t["far"], k * 2.1)}" '
-                                            f'stroke-width="{n(width) if i % 5 else n(width * 1.5)}" opacity="{.9 - .35 * k:.2f}"/>')
-        if lv in seed_lines:  # a few sparks drift along the ground itself
-            longest = smooth(max(lines[lv], key=len))
-            drift = s.at({0: "stroke-dashoffset:0", 100: "stroke-dashoffset:-100px"}, dur=seed_lines[lv], ease="linear")
-            flows += (f'<path d="{longest}" pathLength="100" stroke="{t["soft"]}" stroke-width="{width * 3.4:.1f}" stroke-dasharray="0 33.33" '
-                      f'stroke-linecap="round"{drift}/>')
-    land = "".join(f'<g transform="translate({cx} {cy})"><g{breathe[g]}><g transform="translate({-cx} {-cy})"{glow[g]}>{groups[g]}</g></g></g>'
-                   for g in range(3, -1, -1))
-    out = f'<g fill="none" stroke-linejoin="round">{land}{flows}{letter}{inner}</g>'
-    # the signal, and the nodes it wakes
-    lx, rx, top, bot = cx - SPAN * scale, cx + SPAN * scale, cy - 74 * scale, cy + 74 * scale
-    r = 6 * max(scale, .85)
-    for d, x, y, a in spurs:
-        out += (f'<path d="{d}" fill="none" stroke="{t["soft"]}" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/>'
-                + s.run(d, t["soft"], a, a + 12, t["head"], 2, 20) + node(x, y, 4 * scale, t["soft"], t["bg"], False) + s.ring(x, y, 5, t["soft"], a + 12, a + 22, 3.4, 1.6))
-    out += f'<path d="{route}" fill="none" stroke="{t["ink"]}" stroke-width="{n(1.8 * scale)}" opacity=".45"/>'
-    out += s.run(route, t["sky"], 2, 46, t["head"], 2.8 * scale, 12) + s.run(route, t["soft"], 30, 88, t["head"], 2 * scale, 8)
-    for i, (x, y, c) in enumerate(((lx, bot, "soft"), (lx, cy, "soft"), (rx, cy, "sky"), (rx, top, "sky"))):
-        a = 17 + i * 5
-        halo = s.at({(0, a): "transform:none;opacity:.16", a + 3: "transform:scale(1.5);opacity:.5", (a + 18, 100): "transform:none;opacity:.16"})
-        core = s.at({(0, a): f"fill:{t['bg']}", a + 3: f"fill:{t[c]}", (a + 18, 100): f"fill:{t['bg']}"})
-        out += (f'<g transform="translate({n(x)} {n(y)})"><circle r="{n(r * 2.4)}" fill="{t[c]}" opacity=".16"{halo}/>'
-                f'<circle r="{n(r)}" fill="{t["bg"]}" stroke="{t[c]}" stroke-width="{n(r * .45)}"{core}/></g>')
-    return out
+# ---- the hero: scattered lines reach the first stem of the H, order leaves the second ---------
+
+ENTER = ("@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes strike{from{transform:scaleX(0)}}@keyframes in{from{opacity:0}}"
+         ".r1{animation:rise 1.1s .1s cubic-bezier(.2,.7,.2,1) backwards}.r2{animation:rise 1.1s .25s cubic-bezier(.2,.7,.2,1) backwards}.r3{animation:rise 1.1s .5s cubic-bezier(.2,.7,.2,1) backwards}"
+         ".r4{animation:rise 1.2s 2.1s cubic-bezier(.2,.7,.2,1) backwards}.g1{animation:grow 1.3s .2s cubic-bezier(.7,0,.2,1) backwards}.g2{animation:grow 1.3s .45s cubic-bezier(.7,0,.2,1) backwards}"
+         ".f1{animation:in 1.6s .7s ease-out backwards}.f2{animation:in 1.6s 2s ease-out backwards}.st{animation:strike .8s 1.6s cubic-bezier(.7,0,.2,1) backwards}")
 
 
-def living_defs(t, s):
-    """h_defs, with the outline's colours trading places very slowly."""
-    a = s.at({(0, 100): f"stop-color:{t['soft']}", 50: f"stop-color:{t['sky']}"}, dur=16)
-    b = s.at({(0, 100): f"stop-color:{t['sky']}", 50: f"stop-color:{t['violet']}"}, dur=16)
-    d = h_defs(t)
-    old = f'<stop stop-color="{t["soft"]}"/><stop offset="1" stop-color="{t["sky"]}"/>'
-    assert old in d
-    return d.replace(old, f'<stop stop-color="{t["soft"]}"{a}/><stop offset="1" stop-color="{t["sky"]}"{b}/>')
+def gate(t, s, x0, xl, xr, x1, cy, half, count=35, sway=78):
+    """The mark in its setting. x0 to xl is the reading, the crossbar is the call, xr to x1 is what follows from it."""
+    ys = [cy - half + 2 * half * i / (count - 1) for i in range(count)]
+    reading, lit = "", ""
+    for i, y in enumerate(ys):
+        pts = []
+        for k in range(29):
+            x = x0 + (xl - x0) * k / 28
+            loose = ((xl - x) / (xl - x0)) ** 1.25
+            pts.append((x, y + loose * sway * (noise(x / 170, i * .21, 5) * 1.25 + .55 * noise(x / 62, i * .33, 9))))
+        d = smooth(pts, 4)
+        reading += f'<path d="{d}" opacity="{.35 + .5 * abs(math.sin(i * 1.7)):.2f}"/>'
+        if i in (3, 9, 14, 20, 26, 31):
+            at = 4 + [3, 20, 9, 31, 14, 26].index(i) * 6
+            lit += s.run(d, "url(#rl)", at, at + 26, "url(#rl)", 1.6, 7)
+    breathe = s.at({(0, 100): "transform:none", 50: "transform:scaleY(1.045)"}, dur=14, delay=0)
+    order = "".join(f'<path d="M{n(xr)} {n(y)}H{n(x1)}"/>' for y in ys if abs(y - cy) > 6)
+    stem = lambda x: "".join(f'<path d="M{n(x + k * 6.5)} {n(-half - 22)}V{n(half + 22)}"/>' for k in (-2, -1, 0, 1, 2))
+    call = f"M{n(xl - 13)} {n(cy)}H{n(x1)}"
+    r = half + 74
+    orbit = s.at({0: "transform:rotate(-64deg)", 100: "transform:rotate(296deg)"}, dur=48, ease="linear", delay=0)
+    cx = (xl + xr) / 2
+    ticks = "".join(f'<path d="M{n(cx + r * math.cos(a))} {n(cy + r * math.sin(a))}L{n(cx + (r + (11 if k % 15 == 0 else 5)) * math.cos(a))} {n(cy + (r + (11 if k % 15 == 0 else 5)) * math.sin(a))}"/>'
+                    for k in range(180) for a in [k * math.pi / 90])
+    return (f'<g class="f1"><g stroke="{t["faint"]}" stroke-width="1" opacity=".55">{ticks}</g><g transform="translate({n(cx)} {n(cy)})"><g{orbit}><circle cx="{n(r + 3)}" r="4" fill="{t["ink"]}"/></g></g></g>'
+            f'<g class="f1"><g transform="translate({n(xl)} {n(cy)})"><g{breathe}><g transform="translate({n(-xl)} {n(-cy)})" fill="none" stroke="url(#rd)" stroke-width="1.15">{reading}</g></g></g>{lit}</g>'
+            f'<g class="f2" stroke="url(#od)" stroke-width="1.15">{order}</g>'
+            f'<g stroke="{t["ink"]}" stroke-width="1.7" transform="translate(0 {n(cy)})"><g class="g1">{stem(xl)}</g><g class="g2">{stem(xr)}</g></g>'
+            f'<g transform="translate({n(xl - 13)} 0)"><g class="st"><path transform="translate({n(13 - xl)} 0)" d="{call}" stroke="url(#ca)" stroke-width="5"/></g></g>'
+            + s.run(call, t["accent"], 52, 84, t["glow"] if t["dark"] else t["accent"], 5, 9))
 
 
-NAME = "Harihara Srinivas T. Full Stack Engineer, AI Systems, Founder."
+def gate_defs(t, x0, xl, xr, x1, cy, half):
+    return (fade("rd", x0, xl, t["mid"], 0, 1) + fade("rl", x0 + 30, xl, t["ink"], 0, 1) + fade("od", xr, x1, t["mid"], .95, .12) + light(t, (xl + xr) / 2, cy, half * 2.1)
+            + f'<linearGradient id="ca" gradientUnits="userSpaceOnUse" x1="{n(xr)}" x2="{n(x1)}" y1="0" y2="0"><stop stop-color="{t["accent"]}"/><stop offset="1" stop-color="{t["accent"]}" stop-opacity=".25"/></linearGradient>')
+
+
+HERO = "Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer, Founder. AI reads and explains. Code you can check makes the call."
 
 
 def hero(theme):
-    t, w, h, cx, cy = THEMES[theme], 1200, 300, 880, 150
-    s = Story(16, 0)
-    lx, rx = cx - SPAN, cx + SPAN
-    route = (f"M440 262C600 262 {lx} 340 {lx} 262V{cy + 16}Q{lx} {cy} {lx + 16} {cy}"
-             f"H{rx - 16}Q{rx} {cy} {rx} {cy - 16}V64C{rx} -8 {rx + 70} 30 {rx + 134} 34S1140 14 1200 18")
-    spurs = [(f"M{cx} {cy}C{cx} 214 {cx + 54} 222 {cx + 44} 272", cx + 44, 272, 34),
-             (f"M{rx} {cy}C{rx + 70} {cy} {rx + 70} 214 {rx + 140} 220", rx + 140, 220, 40),
-             (f"M{lx} {cy}C{lx - 60} {cy} {lx - 70} 70 {lx - 130} 60", lx - 130, 60, 28)]
-    defs = (living_defs(t, s) + '<linearGradient id="fx"><stop offset=".39" stop-color="#fff" stop-opacity="0"/>'
-            '<stop offset=".58" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/>'
-            '<stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>'
-            '<linearGradient id="fy" x2="0" y2="1"><stop stop-color="#000"/><stop offset=".12" stop-color="#000" stop-opacity="0"/>'
-            '<stop offset=".88" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>'
-            f'<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
-            f'<path fill="url(#fx)" d="M0 0H{w}V{h}H0z"/><path fill="url(#fy)" d="M0 0H{w}V{h}H0z"/></mask>')
-    slide = s.at({0: "transform:none", 100: "transform:translate(-40px,40px)"}, dur=16, ease="linear")
-    art = (f'<g mask="url(#m)"><path fill="url(#gr)" d="M400-60H{w + 60}V{h + 20}H400z"{slide}/>'
-           f'<ellipse cx="{cx}" cy="{cy}" rx="330" ry="200" fill="url(#gl)"/>'
-           + awake(t, s, cx, cy, 1, (440, -20, 1210, 320), route, spurs, {23: 48, 71: 64}) + "</g>")
-    copy = (text("Harihara", 0, 122, 96, t["ink"], "display") + text("Srinivas T", 0, 216, 96, t["ink"], "display")
-            + text("Full Stack Engineer · AI Systems · Founder", 3, 268, 24, t["dim"]))
-    return svg(w, h, NAME, f"{motion(s)}<defs>{defs}</defs>{art}{copy}")
+    t, w, h, s = THEMES[theme], 1200, 580, Story(10, 0)
+    x0, xl, xr, cy, half = 560, 838, 1010, 290, 168
+    copy = (f'<g class="r1">{text("HARIHARA", 58, 164, 108, t["ink"], "light", track=-2.5)}</g><g class="r2">{text("SRINIVAS T", 58, 270, 108, t["ink"], "light", track=-2.5)}</g>'
+            f'<g class="r3">{text("AI Systems Engineer / Full-Stack Developer / Founder", 63, 318, 21, t["mid"])}</g>'
+            f'<g class="r4">{text(CLAIM[0], 63, 482, 27, t["mid"])}{text(CLAIM[1], 63, 520, 27, t["ink"])}</g>')
+    return plate(t, w, h, HERO, f'<path fill="url(#lt)" d="M0 0H{w}V{h}H0z"/>{gate(t, s, x0, xl, xr, w, cy, half)}{copy}', gate_defs(t, x0, xl, xr, w, cy, half), s, extra=ENTER)
 
 
 def hero_mobile(theme):
-    t, w, h, cx, cy, z = THEMES[theme], 640, 330, 508, 124, .8
-    s = Story(16, 0)
-    lx, rx = n(cx - SPAN * z), n(cx + SPAN * z)
-    route = (f"M300 250C400 250 {lx} 290 {lx} 210V{cy + 14}Q{lx} {cy} {float(lx) + 14:g} {cy}"
-             f"H{float(rx) - 14:g}Q{rx} {cy} {rx} {cy - 14}V60C{rx} 4 {rx} 20 640 14")
-    defs = (living_defs(t, s) + '<radialGradient id="rm" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" '
-            f'gradientTransform="translate({cx} {cy}) scale(262 140)"><stop offset=".5" stop-color="#fff"/>'
-            '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
-            f'<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><path fill="url(#rm)" d="M0 0H{w}V{h}H0z"/></mask>')
-    slide = s.at({0: "transform:none", 100: "transform:translate(-40px,40px)"}, dur=16, ease="linear")
-    art = (f'<g mask="url(#m)"><path fill="url(#gr)" d="M200-60H{w + 60}V{h}H200z"{slide}/><ellipse cx="{cx}" cy="{cy}" rx="230" ry="150" fill="url(#gl)"/>'
-           + awake(t, s, cx, cy, z, (210, -20, 660, 290), route, [], {23: 48}) + "</g>")
-    copy = (text("Harihara", 0, 134, 86, t["ink"], "display") + text("Srinivas T", 0, 220, 86, t["ink"], "display")
-            + text("Full Stack Engineer · AI Systems · Founder", 2, 296, 30, t["dim"]))
-    return svg(w, h, NAME, f"{motion(s)}<defs>{defs}</defs>{art}{copy}")
+    t, w, h, s = THEMES[theme], 640, 960, Story(10, 0)
+    x0, xl, xr, cy, half = -20, 250, 390, 600, 132
+    copy = (f'<g class="r1">{text("HARIHARA", 34, 140, 112, t["ink"], "light", track=-2.5)}</g><g class="r2">{text("SRINIVAS T", 34, 248, 112, t["ink"], "light", track=-2.5)}</g>'
+            f'<g class="r3">{text("AI Systems Engineer", 40, 304, 29, t["mid"])}{text("Full-Stack Developer / Founder", 40, 342, 29, t["mid"])}</g>'
+            f'<g class="r4">{text(CLAIM[0], 40, 862, 33, t["mid"])}{text(CLAIM[1], 40, 908, 33, t["ink"])}</g>')
+    return plate(t, w, h, HERO, f'<path fill="url(#lt)" d="M0 0H{w}V{h}H0z"/>{gate(t, s, x0, xl, xr, w, cy, half, 27, 60)}{copy}', gate_defs(t, x0, xl, xr, w, cy, half), s, extra=ENTER)
 
 
-# ---- buttons ---------------------------------------------------------------------------
+# ---- the principles, shown with the projects that keep them ---------------------------------------
 
-GLYPH = {  # 24x24 line icons, drawn for this page
-    "orbit": '<circle cx="12" cy="12" r="4.5"/><path d="M5.5 16.500c-2.300 2.600-3.200 4.600-2.300 5.400 1.500 1.500 7.200-1.900 12.200-6.900S23.800 4.200 22.300 2.700c-.9-.8-3 .1-5.600 2.400"/>',
-    "overlap": '<circle cx="9" cy="12" r="6.500"/><circle cx="15" cy="12" r="6.500"/>',
-    "frame": '<rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M3 9.500h18M7 7h.01M10 7h.01"/>',
-    "mail": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500l8 6 8-6"/>',
-}
-BUTTONS = {"yonder": ("orbit", "Play Yonder", "#D97706", "#FBBF24"), "vantage": ("overlap", "Explore Vantage", "#059669", "#34D399"),
-           "portfolio": ("frame", "View Portfolio", "#7C3AED", "#A78BFA"), "contact": ("mail", "Contact Me", "#0284C7", "#38BDF8")}
+CALLS = [(c["project"], c["ai"], c["call"], c["check"]) for c in json.loads((Path(__file__).parent.parent / "data/principles.json").read_text())]
+NO_AI = "No part in the numbers"  # shown where data/principles.json has null
+HEADS = ("What AI does", "What makes the call", "How you check it")
 
 
-def button(theme, icon, words, on_light, on_dark):
-    t, w, h = THEMES[theme], 296, 76
-    c = on_dark if theme == "dark" else on_light
-    x = 62
-    body = (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="{c}" fill-opacity=".09" stroke="{c}" stroke-opacity=".45" stroke-width="2"/>'
-            f'<g transform="translate(20 22) scale(1.33)" fill="none" stroke="{c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{GLYPH[icon]}</g>'
-            + text(words, x, 47, 25, t["ink"], "strong"))
-    ax = x + measure(words, 25, "strong") + 11
-    body += f'<path d="M{n(ax)} 45l11-11m-9 0h9v9" fill="none" stroke="{c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
-    return svg(w, h, words, body)
+def principles_words():
+    return "Who makes the call. " + " ".join(f"{p}. What AI does: {a or NO_AI}. What makes the call: {b}. How you check it: {c}." for p, a, b, c in CALLS)
 
 
-# ---- footer ---------------------------------------------------------------------------
-
-def footer(theme):
-    """The hero's terrain, seen from further away and settling flat."""
-    t, w, h = THEMES[theme], 1200, 112
-    s, cx, cy = .26, 600, 56
-
-    def land(x, y):
-        calm = max(0, 1 - abs(x - cx) / 620)
-        return h_distance((x - cx) / s, (y - cy) / s) * s + 13 * min(1, abs(x - cx) / 90) * (noise(x / 95, y / 60, 14) * (.35 + calm))
-
-    levels = [0, 6, 13, 21, 30, 40, 51, 64, 80, 100, 124, 152, 184, 220, 260, 304, 352, 404, 460, 520, 584]
-    lines, art = contours(land, (0, -6, 1200, 138), 3, levels), ""
-    for i, lv in enumerate(levels):
-        d = "".join(smooth(p, 4) for p in lines[lv])
-        if i == 0:
-            art += f'<path d="{d}" fill="url(#hf)" stroke="url(#hs)" stroke-width="1.8"/>'
-        else:
-            art += f'<path d="{d}" stroke="{mix(t["violet"], t["far"], i / 9)}" stroke-width="1.1" opacity="{.85 - .025 * i:.2f}"/>'
-    defs = (h_defs(t) + '<linearGradient id="fx"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/>'
-            '<stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-            '<linearGradient id="fy" x2="0" y2="1"><stop stop-color="#000"/><stop offset=".25" stop-color="#000" stop-opacity="0"/>'
-            '<stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>'
-            f'<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
-            f'<path fill="url(#fx)" d="M0 0H{w}V{h}H0z"/><path fill="url(#fy)" d="M0 0H{w}V{h}H0z"/></mask>')
-    return svg(w, h, "Contour lines settling around the letter H",
-               f'{MOTION}<defs>{defs}</defs><g mask="url(#m)"><g fill="none">{art}</g>'
-               + signal(f"M0 {cy}H1200", t["sky"], t["head"], 1.6, 9) + "</g>")
+def wander(x1, x2, y, k, amp=9):
+    pts = [(x1 + (x2 - x1) * i / 16, y + amp * (1 - (i / 16) ** 2) * math.sin(i * 1.25 + k * 2) * (noise(i * .4, k, 3) + .6)) for i in range(17)]
+    return smooth(pts, 3)
 
 
-# ---- technology stack -------------------------------------------------------------------
+def principles(theme):
+    t, w, row, s = THEMES[theme], 1200, 92, Story(12, 0)
+    h, gx, end = 116 + row * len(CALLS) + 14, 580, 1156
+    out = "".join(text(head, x, 62, 18, t["mid"]) for head, x in zip(HEADS, (232, gx + 26, 900)))
+    top, bottom = 92, h - 34
+    out += "".join(f'<path d="M{gx + k * 5} {top}V{bottom}" stroke="{t["ink"]}" stroke-width="1.4"/>' for k in (-1, 0, 1))
+    for i, (project, ai, call, check) in enumerate(CALLS):
+        y = 150 + i * row
+        out += text(project, 44, y + 9, 30, t["ink"], "light")
+        read = wander(232, gx - 6, y + 24, i)
+        quiet = not ai
+        out += text(ai or NO_AI, 232, y + 5, 21, t["mid"] if quiet else t["ink"])
+        if not quiet:
+            out += f'<path d="{read}" fill="none" stroke="{t["mid"]}" stroke-width="1.4" opacity=".75"/>' + s.run(read, t["ink"], 6 + i * 9, 26 + i * 9, t["ink"], 1.6, 9)
+        line = f"M{gx - 6} {y + 24}H{end}"
+        out += (f'<path d="{line}" stroke="{t["line"]}" stroke-width="1.4"/><path d="M{gx - 6} {y + 24}H{gx + 276}" stroke="{t["accent"]}" stroke-width="3"/>' + s.run(line, t["accent"], 26 + i * 9, 44 + i * 9, t["ink"], 3, 7)
+                + text(call, gx + 26, y + 5, 21, t["ink"], "strong") + text(check, 900, y + 5, 21, t["ink"]))
+    return plate(t, w, h, principles_words(), out, "", s)
+
+
+def principles_mobile(theme):
+    t, w, row, s = THEMES[theme], 640, 222, Story(12, 0)
+    h = 44 + row * len(CALLS)
+    out = ""
+    for i, (project, ai, call, check) in enumerate(CALLS):
+        y = 74 + i * row
+        if i:
+            out += f'<path d="M36 {y - 50}H{w - 36}" stroke="{t["line"]}" stroke-width="1.5"/>'
+        out += text(project, 36, y + 4, 40, t["ink"], "light")
+        for k, (head, words) in enumerate(zip(("AI", "The call", "The check"), (ai or NO_AI, call, check))):
+            yy = y + 52 + k * 42
+            out += text(head, 36, yy, 26, t["mid"]) + text(words, 190, yy, 27, t["mid"] if words == NO_AI else t["ink"], "strong" if k == 1 else "text")
+        line = f"M170 {y + 72}V{y + 104}"
+        out += f'<path d="M170 {y + 30}V{y + 144}" stroke="{t["line"]}" stroke-width="2"/><path d="{line}" stroke="{t["accent"]}" stroke-width="5"/>'
+    return plate(t, w, h, principles_words(), out, "", s)
+
+
+# ---- the toolkit ----------------------------------------------------------------------------------
 
 ICONS = json.loads((Path(__file__).parent / "icons.json").read_text())  # Simple Icons, CC0
-STACK = {
-    "languages": ("Languages", [("python", "Python"), ("typescript", "TypeScript"), ("swift", "Swift"),
-                                ("javascript", "JavaScript"), ("dart", "Dart"), ("rust", "Rust")]),
-    "frontend": ("Frontend & Mobile", [("nextdotjs", "Next.js"), ("react", "React"), ("tailwindcss", "Tailwind"),
-                                       ("flutter", "Flutter"), ("figma", "Figma")]),
-    "backend": ("Backend & Databases", [("fastapi", "FastAPI"), ("flask", "Flask"), ("nodedotjs", "Node.js"),
-                                        ("postgresql", "Postgres"), ("supabase", "Supabase")]),
-    "ai": ("AI & Machine Learning", [("claude", "Claude"), ("googlegemini", "Gemini"), ("huggingface", "Hugging Face"),
-                                     ("mediapipe", "MediaPipe"), ("streamlit", "Streamlit")]),
-    "cloud": ("Cloud & Infrastructure", [("amazonwebservices", "AWS"), ("vercel", "Vercel"), ("docker", "Docker"),
-                                         ("firebase", "Firebase"), ("githubactions", "Actions")]),
-    "chain": ("Blockchain & Payments", [("stellar", "Stellar"), (None, "Midnight"), ("ethereum", "Ethereum"),
-                                        ("ipfs", "IPFS"), ("paypal", "PayPal")]),
-}
+STACK = [
+    ("Languages", [("python", "Python"), ("typescript", "TypeScript"), ("swift", "Swift"), ("javascript", "JavaScript"), ("dart", "Dart"), ("rust", "Rust")]),
+    ("Frontend and mobile", [("nextdotjs", "Next.js"), ("react", "React"), ("tailwindcss", "Tailwind"), ("flutter", "Flutter"), ("figma", "Figma")]),
+    ("Backend and databases", [("fastapi", "FastAPI"), ("flask", "Flask"), ("nodedotjs", "Node.js"), ("postgresql", "PostgreSQL"), ("supabase", "Supabase")]),
+    ("Artificial intelligence", [("claude", "Claude"), ("googlegemini", "Gemini"), ("huggingface", "Hugging Face"), ("mediapipe", "MediaPipe"), ("streamlit", "Streamlit")]),
+    ("Cloud and infrastructure", [("amazonwebservices", "AWS"), ("vercel", "Vercel"), ("docker", "Docker"), ("firebase", "Firebase"), ("githubactions", "GitHub Actions")]),
+    ("Blockchain and payments", [("stellar", "Stellar"), (None, "Midnight"), ("ethereum", "Ethereum"), ("ipfs", "IPFS"), ("paypal", "PayPal")]),
+]
 
 
-def stack(theme, title, items):
-    t, w, h = THEMES[theme], 416, 108
-    fill = "#0F141B" if theme == "dark" else "#F9FAFB"
-    body = (f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{fill}" stroke="{t["line"]}"/>'
-            + text(title, 18, 27, 14, t["ink"], "strong"))
-    slot = (w - 24) / len(items)
-    for i, (icon, name) in enumerate(items):
-        x = 12 + slot * (i + .5)
-        if icon:
-            body += f'<path transform="translate({n(x - 13)} 41) scale(1.083)" fill="{t["ink"]}" d="{ICONS[icon]}"/>'
-        else:  # Midnight has no public-domain icon, so its name is set as a monogram
-            body += (f'<rect x="{n(x - 12)}" y="42" width="24" height="24" rx="6" fill="none" stroke="{t["ink"]}" stroke-width="1.8"/>'
-                     + text("M", x, 59.5, 15, t["ink"], "strong", "middle"))
-        body += text(name, x, 90, 12, t["dim"], "text", "middle")
-    names = ", ".join(name for _, name in items)
-    return svg(w, h, f"{title.replace('&', 'and')}: {names}", body)
+def toolkit_words():
+    return "Toolkit. " + " ".join(f"{group}: {', '.join(name for _, name in items)}." for group, items in STACK)
 
 
+def tool(t, icon, word, x, y, size):
+    k = size * 1.05 / 24
+    if icon:
+        art = f'<path transform="translate({n(x)} {n(y - size * .87)}) scale({k:.3f})" fill="{t["mid"]}" d="{ICONS[icon]}"/>'
+    else:  # Midnight has no public-domain icon, so it gets a plain initial
+        art = f'<circle cx="{n(x + 12 * k)}" cy="{n(y - size * .87 + 12 * k)}" r="{n(11 * k)}" fill="none" stroke="{t["mid"]}" stroke-width="1.6"/>' + text("M", x + 12 * k, y - size * .87 + 16.2 * k, size * .6, t["mid"], "strong", "middle")
+    return art + text(word, x + size * 1.55, y, size, t["ink"])
+
+
+def toolkit(theme):
+    t, w, h = THEMES[theme], 1200, 420
+    out = ""
+    for i, (group, items) in enumerate(STACK):
+        x, y = 44 + (i % 3) * 382, 62 + (i // 3) * 190
+        out += f'<path d="M{x} {y - 34}H{x + 350}" stroke="{t["line"]}" stroke-width="1.4"/>' + text(group, x, y, 19, t["mid"])
+        for j, (icon, word) in enumerate(items):
+            out += tool(t, icon, word, x + (j % 2) * 178, y + 42 + (j // 2) * 38, 20)
+    return svg(w, h, toolkit_words(), f'<rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="9.5" fill="{t["plate"]}" stroke="{t["line"]}" stroke-width="1.5"/>{out}')
+
+
+def toolkit_mobile(theme):
+    t, w = THEMES[theme], 640
+    out, y = "", 64
+    for i, (group, items) in enumerate(STACK):
+        if i:
+            out += f'<path d="M36 {y - 46}H{w - 36}" stroke="{t["line"]}" stroke-width="1.5"/>'
+        out += text(group, 36, y, 27, t["mid"])
+        for j, (icon, word) in enumerate(items):
+            out += tool(t, icon, word, 36 + (j % 2) * 292, y + 56 + (j // 2) * 50, 28)
+        y += 56 + 50 * math.ceil(len(items) / 2) + 58
+    h = y - 58
+    return svg(w, h, toolkit_words(), f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{t["plate"]}" stroke="{t["line"]}" stroke-width="2"/>{out}')

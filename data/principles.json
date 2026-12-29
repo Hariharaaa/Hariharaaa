@@ -1,0 +1,7 @@
+[
+  {"project": "Vantage", "ai": "Gemini explains the result", "call": "Published arithmetic", "check": "Redo any score by hand"},
+  {"project": "LEVee", "ai": "Claude agents read forecasts", "call": "Three fixed rules", "check": "Receipts release the rest"},
+  {"project": "Kavrix", "ai": "Vision models score the crowd", "call": "An officer confirms", "check": "Every run is signed"},
+  {"project": "Dusk", "ai": "Claude writes the briefing", "call": "An average of 60 or more", "check": "A public fingerprint"},
+  {"project": "Yonder", "ai": null, "call": "One set of code", "check": "Ask the blockchain"}
+]

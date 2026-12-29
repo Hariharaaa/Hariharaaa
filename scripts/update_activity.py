@@ -3,8 +3,8 @@
     GITHUB_TOKEN=$(gh auth token) python3 scripts/update_activity.py   fetch, then redraw if something changed
     python3 scripts/update_activity.py --draw                          redraw from data/activity.json, no network
 
-Writes data/activity.json and assets/generated/, nothing else. If GitHub can't be reached or sends something
-odd, it exits with an error before writing, so the last good panel stays up.
+Writes data/activity.json, assets/generated/ and the text between the activity markers in README.md, nothing else.
+If GitHub can't be reached or sends something odd, it exits with an error before writing, so the last good panel stays up.
 """
 import datetime as dt
 import json
@@ -16,18 +16,18 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-DATA, OUT = ROOT / "data/activity.json", ROOT / "assets/generated"
+DATA, OUT, README = ROOT / "data/activity.json", ROOT / "assets/generated", ROOT / "README.md"
 LOGIN = "Hariharaaa"
 WEEKS = 26
-RESTAMP_DAYS = 7  # with nothing new, refresh the date this often
+RESTAMP_HOURS = 24  # with nothing new, save the sync time this often, so a quiet week is 7 commits and not 168
 ROUTINE = re.compile(r"^(initial commit|merge\b|bump\b|chore\(deps|update (readme|license)|update copyright|revert\b)", re.I)
 
 QUERY = """query($login:String!){user(login:$login){
  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
  repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false,orderBy:{field:PUSHED_AT,direction:DESC}){totalCount nodes{
   name isPrivate pushedAt stargazerCount languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}
-  releases(first:3,orderBy:{field:CREATED_AT,direction:DESC}){nodes{tagName publishedAt isDraft isPrerelease}}
-  defaultBranchRef{target{... on Commit{history(first:30){nodes{messageHeadline committedDate parents{totalCount} author{user{login}}}}}}}}}}}"""
+  releases(first:3,orderBy:{field:CREATED_AT,direction:DESC}){nodes{tagName url publishedAt isDraft isPrerelease}}
+  defaultBranchRef{target{... on Commit{history(first:30){nodes{messageHeadline url committedDate parents{totalCount} author{user{login}}}}}}}}}}}"""
 
 
 def fetch(token):
@@ -56,10 +56,14 @@ def summarize(user, now):
     if len(days) < WEEKS * 7 - 6 or not repos:
         raise ValueError("incomplete answer from GitHub")
     work = [r for r in repos if r["name"] != LOGIN]  # this profile is not a project
-    commits = [dict(repo=r["name"], message=c["messageHeadline"], date=c["committedDate"][:10], at=c["committedDate"])
-               for r in work if r["defaultBranchRef"] for c in r["defaultBranchRef"]["target"]["history"]["nodes"]
-               if ((c["author"] or {}).get("user") or {}).get("login") == LOGIN  # leaves out bots
-               and c["parents"]["totalCount"] < 2 and not ROUTINE.match(c["messageHeadline"])]
+    commits = sorted((dict(repo=r["name"], message=c["messageHeadline"], date=c["committedDate"], url=c["url"])
+                      for r in work if r["defaultBranchRef"] for c in r["defaultBranchRef"]["target"]["history"]["nodes"]
+                      if ((c["author"] or {}).get("user") or {}).get("login") == LOGIN  # leaves out bots
+                      and c["parents"]["totalCount"] < 2 and not ROUTINE.match(c["messageHeadline"])), key=lambda c: c["date"], reverse=True)
+    timeline = []
+    for c in commits:  # two per repository, so one busy afternoon doesn't fill the list
+        if len(timeline) < 6 and sum(x["repo"] == c["repo"] for x in timeline) < 2:
+            timeline.append(c)
     sizes = {}
     for r in work:
         for e in r["languages"]["edges"]:
@@ -67,14 +71,13 @@ def summarize(user, now):
     whole = sum(sizes.values()) or 1
     top = sorted(sizes.items(), key=lambda kv: -kv[1])[:3]
     languages = [[name, round(100 * size / whole)] for name, size in top]
-    releases = [dict(repo=r["name"], tag=x["tagName"], date=x["publishedAt"][:10]) for r in work
+    releases = [dict(repo=r["name"], tag=x["tagName"], date=x["publishedAt"][:10], url=x["url"]) for r in work
                 for x in r["releases"]["nodes"] if not x["isDraft"] and x["publishedAt"]]
-    commit = max(commits, key=lambda c: c.pop("at"), default=None)
-    return dict(refreshed=now.strftime("%Y-%m-%dT%H:%MZ"), total=calendar["totalContributions"], days=days, commit=commit,
-                recent=[dict(repo=r["name"], date=r["pushedAt"][:10]) for r in work[:4]],
+    return dict(refreshed=now.strftime("%Y-%m-%dT%H:%MZ"), total=calendar["totalContributions"], days=days, commits=timeline,
+                recent=[dict(repo=r["name"], date=r["pushedAt"][:10]) for r in work[:5]],
                 repos=user["repositories"]["totalCount"], stars=sum(r["stargazerCount"] for r in repos),
                 languages=languages + [["Other", 100 - sum(v for _, v in languages)]],
-                release=max(releases, key=lambda x: x["date"], default=None))
+                releases=sorted(releases, key=lambda x: x["date"], reverse=True)[:3])
 
 
 def worth_saving(new, old):
@@ -83,13 +86,16 @@ def worth_saving(new, old):
         return True
     gist = lambda d: [[x for x in d["days"] if x[1]], *(d[k] for k in d if k not in ("days", "refreshed"))]
     stamp = lambda d: dt.datetime.strptime(d["refreshed"], "%Y-%m-%dT%H:%MZ")
-    return gist(new) != gist(old) or (stamp(new) - stamp(old)).days >= RESTAMP_DAYS
+    return gist(new) != gist(old) or stamp(new) - stamp(old) >= dt.timedelta(hours=RESTAMP_HOURS)
 
 
-def draw(data):
+def save(data):
+    from build_readme import fill
     from draw_activity import PANELS
+    files = {OUT / name: panel(data) for name, panel in PANELS.items()}  # make everything before writing anything
+    files[README] = fill(README.read_text(), data)
+    files[DATA] = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
     OUT.mkdir(parents=True, exist_ok=True)
-    files = {OUT / name: panel(data) for name, panel in PANELS.items()}  # draw everything before writing anything
     for path, body in files.items():
         path.write_text(body)
 
@@ -97,12 +103,11 @@ def draw(data):
 def main():
     old = json.loads(DATA.read_text()) if DATA.exists() else None
     if "--draw" in sys.argv:
-        return draw(old)
+        return save(old)
     new = summarize(fetch(os.environ["GITHUB_TOKEN"]), dt.datetime.now(dt.timezone.utc))
     if not worth_saving(new, old):
         return print("Nothing new since the last refresh")
-    draw(new)
-    DATA.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n")
+    save(new)
     print(f"Refreshed: {new['total']} contributions, {new['repos']} public repositories")
 
 

@@ -1,10 +1,10 @@
 name: Update profile activity
 
-# Refreshes data/activity.json and assets/generated/. It never touches README.md or anything written by hand.
+# Every hour: refreshes data/activity.json, assets/generated/ and the text between the activity markers in README.md.
 # Pushes made with the built-in token don't start other workflows, so this can't set itself off.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,12 +31,29 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      - run: python3 scripts/validate.py
+
       - name: Commit only if something changed
+        id: commit
         run: |
-          git add data/activity.json assets/generated
+          git add data/activity.json assets/generated README.md
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh activity panel"
           git pull --rebase
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  # The site is rebuilt only after a commit, not every hour
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run deploy-site.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

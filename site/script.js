@@ -1,8 +1,9 @@
 // The companion site. Text, projects and activity come from data/, which the README is built from too.
-import { terrain, crowd, stars, contourPaths } from './canvas.js'
+import { gate, land, crowd, stars } from './canvas.js'
 
-const [projects, achievements, activity] = await Promise.all(
-  ['projects', 'achievements', 'activity'].map(f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : Promise.reject(f))))
+const load = f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : Promise.reject(f))
+const [projects, achievements, principles, studies, saved] = await Promise.all(['projects', 'achievements', 'principles', 'studies', 'activity'].map(load))
+const LOGIN = 'Hariharaaa', PROFILE = `https://github.com/${LOGIN}`
 
 const $ = s => document.querySelector(s)
 const SVG = 'http://www.w3.org/2000/svg'
@@ -21,7 +22,7 @@ const link = ([words, url]) => h('a', { href: url }, words)
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 const light = () => (document.documentElement.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')) === 'light'
 const themed = []  // redraws to run when the theme changes
-const smoothly = change => document.startViewTransition && !still.matches ? document.startViewTransition(change) : change()
+const smoothly = change => document.startViewTransition && !still.matches ? document.startViewTransition(change).ready.catch(() => {}) : change()
 const day = (d, opts = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(d.slice(0, 10) + 'T12:00Z').toLocaleDateString('en-GB', { ...opts, timeZone: 'UTC' }).replace('Sept', 'Sep')
 
 const hours = n => `${n} hour${n === 1 ? '' : 's'}`
@@ -37,34 +38,46 @@ function slider(label, { min, max, step = 1, value, show, input, wide }) {
 
 const labs = {
   vantage(box) {
-    const funds = [['Fund A', 50, 12, '#10b981'], ['Fund B', 30, 10, '#34d399'], ['Fund C', 20, 15, '#6ee7b7']]
-    const stage = s('svg', { viewBox: '0 0 560 250', class: 'stage', role: 'img' })
+    const funds = [['Fund A', 50, 12], ['Fund B', 30, 10], ['Fund C', 20, 15]]
+    const stage = s('svg', { viewBox: '0 0 1000 420', class: 'stage', role: 'img' })
     const big = h('strong'), small = h('span', { class: 'note' })
     const rupees = v => '₹' + Math.round(v * 1000).toLocaleString('en-IN')
+    const TALL = 380, GAP = 22, SLOTS = 13, BANK = 4
     function draw() {
-      const total = funds.reduce((t, f) => t + f[1], 0), through = funds.map(f => f[1] * f[2] / 100), sum = through.reduce((a, b) => a + b, 0)
+      const total = funds.reduce((t, f) => t + f[1], 0), sum = funds.reduce((t, f) => t + f[1] * f[2] / 100, 0), narrow = stage.clientWidth < 560
+      const xl = narrow ? 104 : 130, xr = narrow ? 508 : 860, unit = (TALL - 2 * GAP) / Math.max(total, 1)
+      const lines = funds.map(f => Math.round(f[1])), hot = funds.map(f => Math.round(f[1] * f[2] / 100)), shared = hot.reduce((a, b) => a + b, 0), rest = total - shared
+      const sizes = Array.from({ length: SLOTS }, (_, i) => i === BANK ? shared : Math.floor(rest / 12) + ((i > BANK ? i - 1 : i) < rest % 12)), step = (TALL - 9 * (SLOTS - 1)) / Math.max(total, 1)
+      stage.setAttribute('viewBox', `0 0 ${narrow ? 520 : 1000} 420`)
+      let y = 20
+      const slots = sizes.map(n => { const a = Array.from({ length: n }, (_, k) => y + (k + .5) * step); a.top = y; y += n * step + 9; return a })
+      const others = []
+      for (let k = 0; others.length < rest; k++) slots.forEach((slot, i) => { if (i !== BANK && k < slot.length) others.push(slot[k]) })
+      let quiet = '', loud = '', bank = 0, at = 0
       stage.replaceChildren()
-      const scale = 190 / Math.max(total, 1), thick = 100 / Math.max(sum, 1) * Math.min(sum / Math.max(total, 1) * 5, 1)
-      let y = 16, to = 125 - sum * thick / 2
-      funds.forEach(([name, money, , color], i) => {
-        const tall = money * scale, band = through[i] * thick, from = y + (tall - Math.min(band, tall)) / 2, end = from + Math.min(band, tall)
-        if (money) stage.append(
-          s('rect', { x: 92, y, width: 12, height: Math.max(tall, 1), rx: Math.min(4, tall / 2), fill: color }),
-          s('path', { d: `M108 ${from}C264 ${from} 254 ${to} 412 ${to}V${to + band}C254 ${to + band} 264 ${end} 108 ${end}z`, fill: color, opacity: .62 }))
-        stage.append(s('text', { x: 80, y: y + tall / 2, dy: '.35em', 'text-anchor': 'end', fill: 'currentColor', opacity: money ? 1 : .4 }, name))
-        y += tall + 14; to += band
+      y = 20
+      funds.forEach(([name], f) => {
+        const chosen = new Set(Array.from({ length: hot[f] }, (_, k) => Math.round((k + 1) * lines[f] / (hot[f] + 1))))
+        for (let k = 0; k < lines[f]; k++) {
+          const a = y + (k + .5) * unit, isHot = chosen.has(k), b = isHot ? slots[BANK][bank++] : others[at++], d = `M${xl} ${a.toFixed(1)}C${(xl + xr) / 2} ${a.toFixed(1)} ${(xl + xr) / 2} ${b.toFixed(1)} ${xr} ${b.toFixed(1)}`
+          isHot ? loud += d : quiet += d
+        }
+        const tall = lines[f] * unit
+        stage.append(s('path', { d: `M${xl - 4} ${y}v${Math.max(tall, 1)}`, stroke: 'currentColor', 'stroke-width': 3 }), s('text', { x: xl - 22, y: y + tall / 2, dy: '.35em', 'text-anchor': 'end', fill: 'currentColor', opacity: lines[f] ? 1 : .4 }, name))
+        y += tall + GAP
       })
-      stage.append(s('rect', { x: 416, y: 125 - sum * thick / 2, width: 14, height: Math.max(sum * thick, 2), rx: 4, fill: 'currentColor' }),
-        s('text', { x: 440, y: 125, dy: '-.2em', fill: 'currentColor' }, 'Northwind'), s('text', { x: 440, y: 125, dy: '1em', fill: 'currentColor' }, 'Bank'))
+      stage.prepend(s('path', { d: quiet, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1, opacity: .45 }), s('path', { d: loud, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.9 }))
+      slots.forEach((slot, i) => slot.length && stage.append(s('path', { d: `M${xr + 5} ${slot.top}v${slot.length * step}`, stroke: i === BANK ? 'var(--accent)' : 'var(--dim)', 'stroke-width': i === BANK ? 5 : 2.5 })))
+      if (!narrow && shared) stage.append(s('text', { x: xr + 22, y: (slots[BANK][0] + slots[BANK].at(-1)) / 2, dy: '.35em', fill: 'currentColor' }, 'One bank'))
       const routes = funds.filter(f => f[1]).length, share = total ? (sum / total * 100).toFixed(1) : '0.0'
       big.textContent = `${share}% in one bank`
       small.textContent = total ? `${rupees(sum)} of ${rupees(total)}, through ${routes} fund${routes === 1 ? '' : 's'}` : 'Put some money in a fund'
-      stage.setAttribute('aria-label', `${share}% of the money reaches Northwind Bank through ${routes} funds`)
+      stage.setAttribute('aria-label', `${share}% of the money reaches one bank through ${routes} funds`)
     }
     box.append(stage, h('div', { class: 'reading', role: 'status' }, big, small),
-      ...funds.map(f => slider(f[0], { min: 0, max: 100, step: 5, value: f[1], show: rupees, input: v => { f[1] = v; draw() } })),
-      h('figcaption', {}, 'Move your money between three made-up funds. Each keeps 10 to 15% of itself in the same made-up bank.'))
-    draw()
+      h('div', { class: 'controls' }, funds.map(f => slider(f[0], { min: 0, max: 100, step: 5, value: f[1], show: rupees, input: v => { f[1] = v; draw() } }))),
+      h('figcaption', {}, 'Move your money between three made-up funds. One line is ₹1,000. Each fund keeps 10 to 15% of itself in the same made-up bank.'))
+    new ResizeObserver(draw).observe(stage)
   },
 
   yonder(box) {
@@ -83,12 +96,12 @@ const labs = {
     const confidence = t => { for (let i = 1; i < forecast.length; i++) { const [a, x] = forecast[i - 1], [b, y] = forecast[i]; if (t >= b) return Math.round(x + (y - x) * (a - t) / (a - b)) } }
     const sites = [[96, 48], [48, 104], [56, 178], [112, 214]], hub = [128, 130]
     const track = s('path', { d: 'M520 172C420 190 330 96 196 120', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-dasharray': '1 9', 'stroke-linecap': 'round', opacity: .6 })
-    const cone = s('path', { fill: 'var(--accent)', opacity: .16 })
-    const storm = s('g', {}, ...[0, 1, 2, 3].map(i => s('path', { d: 'M0 -10C26 -24 44 2 30 30', fill: 'none', stroke: 'var(--accent)', 'stroke-width': 4.5, 'stroke-linecap': 'round', transform: `rotate(${i * 90})` })), s('circle', { r: 8, fill: 'var(--panel)', stroke: 'currentColor', 'stroke-width': 3 }))
+    const cone = s('path', { fill: 'currentColor', opacity: .1 })
+    const storm = s('g', {}, ...Array.from({ length: 22 }, (_, i) => s('path', { d: 'M0 -9C15 -14 34 -4 36 18', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.2, 'stroke-linecap': 'round', transform: `rotate(${i * 360 / 22})` })), s('circle', { r: 8, fill: 'var(--panel)', stroke: 'currentColor', 'stroke-width': 1.6 }))
     const wires = sites.map(([x, y]) => s('path', { d: `M${hub}Q${hub[0] - 20} ${y} ${x} ${y}`, fill: 'none', stroke: 'var(--line)', 'stroke-width': 2.5 }))
     const dots = sites.map(([cx, cy]) => s('circle', { cx, cy, r: 10, fill: 'var(--panel)', stroke: 'var(--dim)', 'stroke-width': 3 }))
     const stage = s('svg', { viewBox: '0 0 560 260', class: 'stage', role: 'img', 'aria-label': 'A storm crossing the sea toward four responders on the coast' },
-      s('path', { d: 'M0 0H190C168 40 214 78 190 122S216 200 186 260H0z', fill: 'var(--bg)' }), s('path', { d: 'M190 0C168 40 214 78 190 122S216 200 186 260', fill: 'none', stroke: 'var(--sky)', 'stroke-width': 2.5 }),
+      s('path', { d: 'M0 0H190C168 40 214 78 190 122S216 200 186 260H0z', fill: 'var(--bg)' }), s('path', { d: 'M190 0C168 40 214 78 190 122S216 200 186 260', fill: 'none', stroke: 'currentColor', 'stroke-width': 2 }),
       cone, track, wires, dots, s('circle', { cx: hub[0], cy: hub[1], r: 11, fill: 'var(--panel)', stroke: 'var(--accent)', 'stroke-width': 4 }), storm)
     const big = h('strong'), small = h('span', { class: 'note' })
     const rules = ['Orange or Red alert', 'Landfall within 72 hours', 'Confidence of 70 or more'].map(r => h('li', {}, r))
@@ -113,7 +126,7 @@ const labs = {
   kavrix(box) {
     const canvas = h('canvas', { class: 'crowd', role: 'img', 'aria-label': 'Simulated crowd seen from above, with density contours' })
     const big = h('strong'), small = h('span', { class: 'note' })
-    const view = crowd(canvas)
+    const view = crowd(canvas, light)
     function draw(d) {
       const risk = Math.round(100 / (1 + Math.exp(-(d - 4.6) * 1.05)))
       view.draw(d)
@@ -154,33 +167,34 @@ const labs = {
     lid.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse' })
     lid.addEventListener('click', () => { if (!mouse) open(!notch.classList.contains('open')); mouse = false })
     notch.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); lid.focus() } })
-    show(tab); sync()
+    show(tab); sync(); open(true)
     box.append(h('div', { class: 'mac' }, notch, h('p', { class: 'hint' }, matchMedia('(hover: hover)').matches ? 'Hover the notch' : 'Tap the notch')),
-      h('figcaption', {}, 'Start the timer, then move away. The countdown stays beside the notch.'))
+      h('figcaption', {}, 'Start the timer, then move the pointer away or press Escape. The countdown stays beside the notch.'))
   },
 
   dusk(box) {
     const scores = { Hands: 82, Reaction: 74, Memory: 68, Speech: 80 }
-    const night = s('circle', { cy: 74, r: 78, fill: 'var(--panel)' })
-    const moon = s('svg', { viewBox: '0 0 160 160', 'aria-hidden': 'true' }, s('clipPath', { id: 'moon' }, s('circle', { cx: 80, cy: 80, r: 70 })),
-      s('g', { 'clip-path': 'url(#moon)' }, s('circle', { cx: 80, cy: 80, r: 70, fill: 'var(--accent)' }),
-        [[52, 58, 15], [98, 44, 9], [108, 92, 19], [66, 112, 12]].map(([cx, cy, r]) => s('circle', { cx, cy, r, fill: 'var(--panel)', opacity: .28 })), night),
-      s('circle', { cx: 80, cy: 80, r: 70, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }))
-    const big = h('strong'), small = h('span', { class: 'note' }), result = h('dd'), print = h('dd', { class: 'print' })
+    const HORIZON = 150, R = 118
+    const disc = s('g', {}, Array.from({ length: 30 }, (_, i) => { const y = -R + 8 + i * (2 * R - 16) / 29, half = Math.sqrt(R * R - y * y), wave = i % 3 + 1; let d = ''; for (let x = -half; x <= half; x += 4) d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${(y + 1.7 * Math.sin(x / (5 + wave * 3) + i) * Math.min(1, (half - Math.abs(x)) / 22)).toFixed(1)}`; return s('path', { d }) }))
+    const print = s('g', { fill: 'currentColor' })
+    const sky = s('svg', { viewBox: '0 0 560 300', class: 'stage', role: 'img', 'aria-label': 'The average as a disc against a horizon at 60, with a fingerprint of the record below' },
+      s('clipPath', { id: 'above' }, s('path', { d: `M0 0H560V${HORIZON}H0z` })), s('g', { 'clip-path': 'url(#above)', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.2 }, disc),
+      s('path', { d: `M0 ${HORIZON}H560`, stroke: 'var(--accent)', 'stroke-width': 3 }), print,
+      s('text', { x: 0, y: 24, fill: 'currentColor' }, 'Stays private'), s('text', { x: 0, y: 290, fill: 'currentColor' }, 'Goes public'))
+    const big = h('strong'), small = h('span', { class: 'note' }), verdict = s('text', { x: 0, y: 212, class: 'verdict', fill: 'currentColor' })
     async function draw() {
       const all = Object.values(scores), average = Math.round(all.reduce((a, b) => a + b, 0) / all.length), fit = average >= 60, record = JSON.stringify(scores)
-      night.setAttribute('cx', 80 - average * 1.5)
-      big.textContent = fit ? 'Fit for duty' : 'Not fit for duty'
-      small.textContent = `Average ${average}, and 60 is enough`
-      result.textContent = fit ? 'Fit' : 'Not fit'
+      disc.setAttribute('transform', `translate(280 ${HORIZON - (average - 60) * 1.6 + 30})`)
+      big.textContent = `Average ${average}`
+      small.textContent = 'Fit for duty needs 60 or more'
+      verdict.textContent = fit ? 'Fit for duty' : 'Not fit for duty'
       const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record))
-      if (record === JSON.stringify(scores)) print.textContent = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('')
+      if (record === JSON.stringify(scores)) print.replaceChildren(...[...new Uint8Array(hash)].flatMap((b, i) => Array.from({ length: 8 }, (_, k) => b >> 7 - k & 1 ? s('rect', { x: 432 + (i % 2 * 8 + k) * 8, y: 168 + (i >> 1) * 8, width: 6, height: 6 }) : undefined)).filter(Boolean))
     }
-    box.append(h('div', { class: 'passport' }, moon, h('div', {}, h('h4', {}, 'On the blockchain'),
-      h('dl', {}, h('dt', {}, 'Employee'), h('dd', {}, 'E-1042'), h('dt', {}, 'Result'), result, h('dt', {}, 'Fingerprint'), print))),
-      h('div', { class: 'reading', role: 'status' }, big, small),
+    sky.append(verdict)
+    box.append(sky, h('div', { class: 'reading', role: 'status' }, big, small),
       ...Object.keys(scores).map(k => slider(k, { min: 0, max: 100, value: scores[k], show: String, input: v => { scores[k] = v; draw() } })),
-      h('figcaption', {}, 'A made-up worker. Move a score: the fingerprint changes completely, but the score itself is never published.'))
+      h('figcaption', {}, 'A made-up worker. Move a score and the fingerprint changes completely, but the score itself is never published.'))
     draw()
   },
 }
@@ -220,28 +234,35 @@ function flow({ nodes, edges }) {
   return [box, words]
 }
 
+// The case studies are built from data/walkthroughs/ by scripts/build_site.py, which escapes them, so this is our own markup
+const prose = html => { const el = h('div', { class: 'prose' }); el.innerHTML = html; return el }
+const WIDE = ['vantage', 'yonder', 'finotch']
+
 $('#featured').replaceChildren()
 for (const p of projects.featured) {
-  const lab = h('figure', { class: 'lab', '--accent': p.accent })
-  lab.style.margin = 0
-  const el = h('article', { class: 'project', id: p.id },
-    h('div', { class: 'about' }, h('h3', {}, p.headline), h('p', {}, p.description), h('p', { class: 'proof' }, p.proof), h('p', { class: 'stack' }, p.stack.join(' · ')),
-      h('div', { class: 'actions' }, h('a', { class: 'button', href: p.url }, p.action), p.links.map(link))),
-    lab, h('details', { class: 'how' }, h('summary', {}, `How ${p.name} fits together`), flow(p.flow)))
-  const tint = () => [el, lab].forEach(x => x.style.setProperty('--accent', light() ? p.accentLight : p.accent))
-  tint(); themed.push(tint)
-  $('#featured').append(el)
+  const lab = h('figure', { class: 'lab' }), [before, after] = studies[p.id], claim = p.headline.replace(p.name, '').trim()
+  $('#featured').append(h('article', { class: WIDE.includes(p.id) ? 'project wide' : 'project', id: p.id },
+    h('header', {}, h('h3', {}, p.name), h('p', { class: 'line' }, `${claim[0].toUpperCase()}${claim.slice(1)}.`)),
+    lab,
+    h('div', { class: 'about' }, h('p', { class: 'proof' }, p.problem), h('p', {}, p.description), h('p', {}, p.proof),
+      h('p', { class: 'stack' }, p.stack.join(' · ')), h('p', { class: 'actions' }, h('a', { class: 'button', href: p.url }, p.action), p.links.map(link))),
+    h('details', { class: 'how' }, h('summary', {}, `Case study: ${p.inside}`), h('div', { class: 'study' }, prose(before), h('div', {}, flow(p.flow)), prose(after)))))
   labs[p.id](lab)
 }
 
 // ---- all work, filtered ---------------------------------------------------------------------
 
 const everything = [...projects.featured.map(p => ({ ...p, text: p.description, art: p.id })), ...projects.more.map(p => ({ ...p, art: p.cover, links: p.url ? [[p.url.includes('github.com') ? 'Code' : 'Website', p.url], ...p.links] : [] }))]
+function art(p) {
+  const img = h('img', { alt: p.alt, loading: 'lazy', width: 1200, height: 420 }), paint = () => { img.src = `assets/projects/${p.art}-${light() ? 'light' : 'dark'}.svg` }
+  paint(); themed.push(paint)
+  return img
+}
 const cards = everything.map(p => {
   const links = p.headline ? [[p.action, p.url], ...p.links] : p.links
-  const card = h('details', { class: 'card' }, h('summary', {}, h('b', {}, p.name.replace(/([a-z])(?=[A-Z])/g, '$1\u200b')), h('span', {}, [p.category, p.note].filter(Boolean).join(' · '))),
-    h('div', { class: 'more' }, p.art ? h('img', { src: `assets/projects/${p.art}.svg`, alt: p.alt, loading: 'lazy' }) : undefined, h('p', {}, p.text[0].toUpperCase() + p.text.slice(1) + (p.text.endsWith('.') ? '' : '.')),
-      p.stack.length ? h('p', { class: 'note' }, p.stack.join(' · ')) : undefined, links.length ? h('div', { class: 'links' }, links.map(link)) : undefined))
+  const card = h('details', { class: 'card' }, h('summary', {}, h('b', {}, p.name.replace(/([a-z])(?=[A-Z])/g, '$1\u200b')), h('span', {}, [p.category, p.note].filter(Boolean).join(', ')), h('span', {}, p.stack.join(', '))),
+    h('div', { class: 'more' }, p.art && !p.headline ? art(p) : undefined, h('p', {}, p.text[0].toUpperCase() + p.text.slice(1) + (p.text.endsWith('.') ? '' : '.')),
+      links.length ? h('div', { class: 'links' }, links.map(link)) : undefined))
   return { p, card }
 })
 let category = ''
@@ -257,46 +278,94 @@ function filter() {
 }
 filter()
 
-// ---- achievements ------------------------------------------------------------------------------
+// ---- principles and recognition ---------------------------------------------------------------------
 
-const deep = { '#34D399': '#047857', '#38BDF8': '#0369a1', '#A78BFA': '#6d28d9', '#FB7185': '#be123c', '#FBBF24': '#b45309' }
-$('#timeline').append(...[...achievements].sort((a, b) => !!b.top - !!a.top).map(a => {
-  const li = h('li', { class: a.top && 'top' }, h('span', { class: 'status' }, a.status), h('b', {}, a.event), a.top ? `${a.host}. ` : '', link([a.project, a.link]), `, ${a.date}`)
-  const tint = () => li.style.setProperty('--accent', light() ? deep[a.color] : a.color)
-  tint(); themed.push(tint)
-  return li
-}))
+$('#calls').append(...principles.map(c => h('div', { class: 'call' }, h('b', {}, c.project), h('p', { class: 'ai' }, h('span', {}, 'What AI does'), c.ai ?? 'No part in the numbers'), h('p', { class: 'rule' }, h('span', {}, 'What makes the call'), c.call), h('p', {}, h('span', {}, 'How you check it'), c.check))))
 
-// ---- activity: the same terrain as the README, but you can read each day ---------------------------
+$('#timeline').append(...[...achievements].reverse().sort((a, b) => !!b.top - !!a.top).map(a =>
+  h('li', { class: a.top && 'top' }, h('span', { class: 'status' }, a.status), h('b', {}, a.event), h('span', {}, a.top ? `${a.host}, for ` : '', link([a.project, a.link])), h('time', {}, a.date))))
 
-function map() {
-  const W = 1120, dx = 41.5, dy = 28, x0 = 40, y0 = 30, first = new Date(activity.days[0][0] + 'T12:00Z')
-  const spots = activity.days.map(([date, n]) => { const i = Math.round((new Date(date + 'T12:00Z') - first) / 864e5); return { x: x0 + Math.floor(i / 7) * dx, y: y0 + i % 7 * dy, n, date } })
-  const live = spots.filter(d => d.n), most = Math.max(1, ...live.map(d => d.n)), tip = h('div', { class: 'tip', role: 'status' })
-  const field = (x, y) => live.reduce((t, d) => t + Math.sqrt(d.n) * Math.exp(-(((x - d.x) / 52) ** 2) - ((y - d.y) / 38) ** 2), 0)
-  const top = Math.max(1, ...live.map(d => field(d.x, d.y)))
-  const svg = s('svg', { viewBox: `0 0 ${W} 262`, role: 'img', 'aria-label': `${activity.total} contributions in the past year. The busiest recent day had ${most}.` },
-    s('defs', {}, s('linearGradient', { id: 'age', gradientUnits: 'userSpaceOnUse', x1: x0, x2: x0 + 25 * dx, y1: 0, y2: 0 }, s('stop', { 'stop-color': 'var(--violet)' }), s('stop', { offset: 1, 'stop-color': 'var(--sky)' }))),
-    contourPaths(field, W, 236, 8, Array.from({ length: 13 }, (_, i) => top * .05 * 1.27 ** i)).map((d, i) => s('path', { d, fill: 'none', stroke: 'url(#age)', 'stroke-width': 1.4, opacity: .25 + .05 * i })))
-  const show = d => { tip.textContent = `${d.n} on ${day(d.date)}`; tip.style.left = `clamp(80px, ${d.x / W * 100}%, calc(100% - 80px))`; tip.style.top = `${d.y / 262 * 100}%`; tip.style.opacity = 1 }
-  for (const d of spots) svg.append(s('circle', d.n ? { class: 'day', cx: d.x, cy: d.y, r: 4 + 9 * Math.sqrt(d.n / most), fill: 'url(#age)', stroke: 'transparent', 'stroke-width': 12, onpointerenter: () => show(d), onpointerleave: () => { tip.style.opacity = 0 } } : { cx: d.x, cy: d.y, r: 1.8, fill: 'var(--line)' }))
-  let month = first.getUTCDate() > 7 ? first.getUTCMonth() : -1
-  for (const d of spots) { const m = new Date(d.date + 'T12:00Z').getUTCMonth(); if (m !== month && d.y === y0) { month = m; svg.append(s('text', { x: d.x, y: 254, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--dim)' }, day(d.date, { month: 'short' }))) } }
-  $('#map').append(h('div', {}, svg, tip))
-  $('#map').scrollLeft = 1e4  // on a phone, start at the latest weeks
-  $('#activity-words').textContent = `${activity.total} contributions in the past year, and the last six months as terrain. Every dot is a day. Last refreshed ${day(activity.refreshed)}.`
-  const box = (title, ...kids) => h('div', {}, h('h3', {}, title), kids), row = (a, b) => h('li', {}, h('span', {}, a), h('span', {}, b)), c = activity.commit
-  $('#facts').append(...[c && box('Latest commit', h('b', {}, c.repo), h('p', {}, c.message), h('p', {}, day(c.date))), box('Recently updated', h('ul', {}, activity.recent.map(r => row(r.repo, day(r.date, { day: 'numeric', month: 'short' }))))),
-    box('Languages', h('ul', {}, activity.languages.map(([n, v]) => row(n, `${v}%`)))), box('In public', h('ul', {}, row('Repositories', activity.repos), row('Stars', activity.stars)))].filter(Boolean))
-  const table = h('details', { class: 'how' }, h('summary', {}, 'Read it as a list'), h('ul', {}, [...live].reverse().map(d => h('li', {}, `${day(d.date)}: ${d.n}`))))
-  $('#facts').after(table)
+// ---- activity: saved half-years as land, and GitHub's own public feed on top ------------------------------
+
+const short = { day: 'numeric', month: 'short' }
+let ground, view = .62
+function map(data) {
+  ground?.stop()
+  const canvas = h('canvas', { tabindex: 0, role: 'img', 'aria-label': `${data.total} contributions in the past year. Left and right arrow keys step through the days, and the full list is below.` })
+  const tip = h('div', { class: 'tip', role: 'status' }), months = h('div', { class: 'months', 'aria-hidden': 'true' }), live = data.days.filter(d => d[1])
+  let month = +data.days[0][0].slice(8) > 7 ? data.days[0][0].slice(0, 7) : ''
+  const weeks = Math.ceil(data.days.length / 7)
+  data.days.forEach(([date], i) => { if (i % 7 === 0 && date.slice(0, 7) !== month) { month = date.slice(0, 7); const at = 50 + (i / 7 - (weeks - 1) / 2) * 102 / weeks; if (at > 3 && at < 97) months.append(h('span', { style: `left:${at}%` }, day(date, { month: 'short' }))) } })
+  ground = land(canvas, data.days, light, (d, x) => { tip.hidden = !d; if (d) { tip.textContent = `${d.n} on ${day(d.date, short)}`; tip.style.left = `clamp(0px, ${x + 8}px, calc(100% - 7rem))` } })
+  ground.look(view)
+  $('#map').replaceChildren(h('div', { class: 'land' }, canvas, tip), months,
+    h('div', { class: 'reading' }, slider('From above to ground level', { min: 0, max: 1, step: .01, value: view, wide: true, input: v => ground.look(view = v) }), h('span', { class: 'note' }, 'Drag to change where you stand')),
+    h('details', { class: 'how' }, h('summary', {}, 'Read it as a list'), h('ul', { class: 'days' }, [...live].reverse().map(([date, n]) => h('li', {}, `${day(date)}: ${n}`)))))
+  $('#activity-words').textContent = `${data.total} public contributions in the past year. This is the last six months: weeks run left to right, weekdays back to front, and every dot is a real day.`
 }
-map()
+themed.push(() => ground.draw())
+
+/** GitHub's event feed as plain sentences. Anything it doesn't recognise is left out. */
+function sentence(e) {
+  const repo = e.repo.name, at = `https://github.com/${repo}`, what = e.payload
+  const known = {
+    PushEvent: () => ['Pushed to', `${at}/commit/${what.head}`],
+    ReleaseEvent: () => [`Released ${what.release.tag_name} of`, what.release.html_url],
+    PullRequestEvent: () => [`${what.action === 'opened' ? 'Opened' : what.pull_request?.merged ? 'Merged' : 'Updated'} a pull request in`, `${at}/pull/${what.number}`],
+    IssuesEvent: () => [`${what.action === 'opened' ? 'Opened' : 'Updated'} an issue in`, `${at}/issues/${what.issue.number}`],
+    CreateEvent: () => what.ref_type === 'repository' ? ['Created', at] : undefined,
+    PublicEvent: () => ['Made public:', at],
+    ForkEvent: () => ['Forked', at],
+    WatchEvent: () => ['Starred', at],
+  }[e.type]?.()
+  return known && { words: known[0], url: known[1], repo: repo.replace(`${LOGIN}/`, ''), date: e.created_at }
+}
+function ago(date) {
+  const m = Math.max(0, Math.round((Date.now() - new Date(date)) / 6e4))
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${hours(Math.round(m / 60))} ago` : day(date, short)
+}
+
+const own = url => url.startsWith('https://github.com/')  // text and links here come from outside, so links may only go to GitHub
+function facts(data, live) {
+  const box = (title, ...kids) => h('div', {}, h('h3', {}, title), kids), row = (a, b) => h('li', {}, h('span', {}, a), h('span', {}, b)), c = data.commits[0]
+  const list = (live?.events ?? data.commits.map(x => ({ words: x.message, url: x.url, repo: x.repo, date: x.date }))).filter(x => own(x.url))
+  $('#facts').replaceChildren(
+    h('div', { class: 'figures' }, [[data.total, 'contributions in a year'], [live?.repos ?? data.repos, 'public repositories'], [live?.stars ?? data.stars, 'stars']].map(([n, w]) => h('p', {}, h('b', {}, String(n)), w))),
+    h('div', { class: 'columns' },
+      box(live ? 'Latest on GitHub' : 'Recent work', h('ol', { class: 'feed' }, list.slice(0, 7).map(x => h('li', {}, h('time', { datetime: x.date }, ago(x.date)), h('span', {}, live ? [x.words, ' '] : [`${x.repo}: `], link([live ? x.repo : x.words, x.url]), x.times > 1 ? `, ${x.times} times` : ''))))),
+      h('div', {},
+        c && own(c.url) ? box('Latest commit', h('p', {}, link([c.message, c.url])), h('p', { class: 'note' }, `${c.repo}, ${day(c.date)}`)) : [],
+        box('Languages', h('div', { class: 'shares', 'aria-hidden': 'true' }, data.languages.map(([, v]) => h('i', { style: `flex:${v}` }))), h('ul', {}, data.languages.map(([n, v]) => row(n, `${v}%`)))),
+        box('Releases', data.releases.length ? h('ul', {}, data.releases.map(r => row(link([`${r.repo} ${r.tag}`, r.url]), day(r.date)))) : h('p', { class: 'note' }, 'None published on GitHub yet.')))),
+    h('p', { class: 'note', role: 'status' }, live ? `Read from GitHub at ${new Date(live.time).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}. It checks again every five minutes while this page is open. ` : "GitHub's live feed isn't answering, so this is the last saved copy. ",
+      `Contributions, commits and languages were synced ${day(data.refreshed)}, ${data.refreshed.slice(11, 16)} UTC.`))
+}
+
+const EVERY = 5 * 6e4  // GitHub allows 60 anonymous requests an hour, and each check uses two
+async function fresh() {
+  try { const kept = JSON.parse(sessionStorage.getItem('live')); if (Date.now() - kept.time < EVERY - 5e3) return kept } catch {}
+  const get = path => fetch(`https://api.github.com/users/${LOGIN}/${path}`, { headers: { Accept: 'application/vnd.github+json' } }).then(r => r.ok ? r.json() : Promise.reject(r.status))
+  const [events, repos] = await Promise.all([get('events/public?per_page=60'), get('repos?per_page=100&type=owner')])
+  const mine = repos.filter(r => !r.fork && !r.private), told = []
+  for (const x of events.sort((a, b) => b.created_at.localeCompare(a.created_at)).map(sentence).filter(Boolean)) { const last = told.at(-1); last && last.words === x.words && last.repo === x.repo ? last.times++ : told.push({ ...x, times: 1 }) }  // ten pushes in a row read as one line
+  const live = { time: Date.now(), events: told, repos: mine.length, stars: mine.reduce((t, r) => t + r.stargazers_count, 0) }
+  try { sessionStorage.setItem('live', JSON.stringify(live)) } catch {}
+  return live
+}
+let data = saved, live
+map(data); facts(data)
+async function refresh() {
+  const [feed, newer] = await Promise.allSettled([fresh(), fetch(`https://raw.githubusercontent.com/${LOGIN}/${LOGIN}/main/data/activity.json`).then(r => r.ok ? r.json() : Promise.reject(r.status))])
+  if (feed.value) live = feed.value
+  if (newer.value?.commits && newer.value.refreshed > data.refreshed) { data = newer.value; map(data) }
+  facts(data, live)
+}
+refresh()
+setInterval(() => { if (!document.hidden) refresh() }, EVERY)
 
 // ---- theme, sections, command palette ---------------------------------------------------------------
 
-const ground = terrain($('#terrain'), still, light)
-themed.push(ground.paint)
+themed.push(gate($('#gate'), still, light).paint)
 const retheme = () => themed.forEach(f => f())
 function toggle() { const t = light() ? 'dark' : 'light'; smoothly(() => { document.documentElement.dataset.theme = t; retheme() }); try { localStorage.setItem('theme', t) } catch {} }
 $('#theme').addEventListener('click', toggle)
@@ -306,7 +375,7 @@ const watcher = new IntersectionObserver(seen => { for (const e of seen) if (e.i
 document.querySelectorAll('main > section[id]').forEach(x => watcher.observe(x))
 
 const go = url => () => { if (url[0] === '#') { location.hash = url; document.querySelector(url)?.scrollIntoView() } else location.href = url }
-const commands = [...[...document.querySelectorAll('.bar nav a')].map(a => [a.textContent, 'Section', go(a.hash)]), ...projects.featured.flatMap(p => [[p.name, 'Try it here', go(`#${p.id}`)], [p.action, 'Opens the real thing', go(p.url)]]),
+const commands = [...[...document.querySelectorAll('.bar nav a')].map(a => [a.textContent, 'Section', go(a.hash)]), ...projects.featured.flatMap(p => [[p.name, 'Try the model', go(`#${p.id}`)], [p.action, 'Opens the real thing', go(p.url)]]),
   ...projects.more.filter(p => p.url).map(p => [p.name, p.category, go(p.url)]), ['Switch theme', 'Light or dark', toggle], ['View portfolio', 'Link', go('https://pre-portfolio-plum.vercel.app/')], ['GitHub', 'Link', go('https://github.com/Hariharaaa')], ['Email me', 'Link', go('mailto:harihara0328@gmail.com')]]
 const palette = $('#palette'), query = $('#query'), results = $('#results')
 let found = [], at = 0

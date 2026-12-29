@@ -37,14 +37,29 @@ def fit(s, width, size, style="text"):
     return s.rstrip(" ,.;:-") + "..."
 
 
+def _outline(d, k, x, y):
+    """A glyph in the final size, in relative coordinates: about half the bytes of absolute ones."""
+    out, px, py = "", 0, 0
+    for command, points in re.findall(r"([MLQCZ])([^MLQCZ]*)", d):
+        pts = [(round(int(a) * k + x, 1), round(int(b) * k + y, 1)) for a, b in re.findall(r"(-?\d+) (-?\d+)", points)]
+        if command == "M":
+            out += f"M{n(pts[0][0])} {n(pts[0][1])}"
+            start = pts[0]
+        elif command == "Z":
+            out, pts = out + "z", [start]
+        else:
+            out += command.lower() + " ".join(f"{n(a - px)} {n(b - py)}" for a, b in pts)
+        px, py = pts[-1]
+    return out.replace(" -", "-")
+
+
 def text(s, x, y, size, fill, style="text", anchor="start", track=0, extra=""):
     face, k = GLYPHS[style], size / 1000
     x -= {"start": 0, "middle": 0.5, "end": 1}[anchor] * measure(s, size, style, track)
     out = []
     for i, c in enumerate(s):
         adv, d = face["glyphs"][c]
-        out.append(re.sub(r"(-?\d+) (-?\d+)",
-                          lambda m: f"{n(int(m[1]) * k + x)} {n(int(m[2]) * k + y)}", d))
+        out.append(_outline(d, k, x, y))
         x += (adv + face["kern"].get(s[i:i + 2], 0)) * k + track
     return f'<path fill="{fill}" d="{"".join(out)}"{extra}/>'
 

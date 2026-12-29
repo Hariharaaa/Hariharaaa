@@ -3,10 +3,9 @@
     {
       "id": "vantage",
       "name": "Vantage",
-      "accent": "#34D399",
-      "accentLight": "#047857",
       "category": "Fintech",
       "headline": "Vantage won the SEBI Jury Award at Global Fintech Fest 2026",
+      "problem": "Own three mutual funds and you may own the same bank three times without seeing it.",
       "description": "Portfolio intelligence for Indian retail investors. It looks through every fund to the companies underneath and shows where you hold the same stock more than once.",
       "proof": "Gemini explains the numbers. It is never allowed to calculate them.",
       "stack": ["Next.js", "TypeScript", "Gemini", "Puppeteer"],
@@ -15,7 +14,7 @@
       "links": [
         ["Code", "https://github.com/Hariharaaa/Vantage"]
       ],
-      "alt": "Vantage: money flows from three funds, one after another, into the same stock.",
+      "alt": "Vantage: a hundred lines run from three funds to thirteen companies. Twelve of them, from all three funds, end in the same bank.",
       "inside": "look-through, step by step",
       "play": "Spot the hidden overlap",
       "flow": {
@@ -40,17 +39,16 @@
     {
       "id": "yonder",
       "name": "Yonder",
-      "accent": "#FBBF24",
-      "accentLight": "#B45309",
       "category": "Web3 and games",
       "headline": "Yonder holds 640 billion stars and stores none of them",
+      "problem": "Most game worlds ask you to trust a server. This one you can check.",
       "description": "A space game that runs in the browser. Fly a lander between planets, dock with a spinning station and plant your flag on a star.",
       "proof": "It runs the same code as the blockchain, so any star can be checked against the chain.",
       "stack": ["Three.js", "TypeScript", "Gno", "WebAssembly"],
       "action": "Play Yonder",
       "url": "https://yonder-the-space.vercel.app",
       "links": [],
-      "alt": "Yonder: a lander crosses a turning galaxy, touches down on a planet and plants a flag.",
+      "alt": "Yonder: a slowly turning galaxy. A lander flies from one planet to another, and one star is checked in the browser and on the blockchain.",
       "inside": "a universe you can recompute",
       "play": "Take on three missions",
       "flow": {
@@ -73,10 +71,9 @@
     {
       "id": "levee",
       "name": "LEVee",
-      "accent": "#A78BFA",
-      "accentLight": "#6D28D9",
       "category": "Climate",
       "headline": "LEVee pays responders up to 72 hours before landfall",
+      "problem": "Relief money usually arrives after the storm, when it can no longer help people prepare.",
       "description": "Donors pledge once. When a hurricane is forecast, vetted local groups are paid while there is still time to use the money.",
       "proof": "Claude agents advise. Only published rules can move money, on PayPal's sandbox.",
       "stack": ["Next.js", "TypeScript", "Claude", "PayPal"],
@@ -87,7 +84,7 @@
         ["Website", "https://levee-pi.vercel.app/"],
         ["Code", "https://github.com/Hariharaaa/LEVee"]
       ],
-      "alt": "LEVee: a hurricane 72 hours out. Payments reach four responders on the coast before the 48 and 24 hour marks.",
+      "alt": "LEVee, replayed with sandbox money: three rules pass while a hurricane is still at sea, and four responders on the coast are paid 53 hours before landfall.",
       "inside": "from forecast to payment",
       "play": "Explore the decision",
       "flow": {
@@ -114,11 +111,10 @@
     {
       "id": "kavrix",
       "name": "Kavrix",
-      "accent": "#FB7185",
-      "accentLight": "#BE123C",
       "category": "Public safety",
       "headline": "Kavrix warns officers as a crowd turns dangerous",
-      "description": "It counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100.",
+      "problem": "A crowd crush is hard to see from the ground until it has started.",
+      "description": "Kavrix counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100.",
       "proof": "Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.",
       "stack": ["Python", "YOLOv8", "FastAPI", "React"],
       "action": "Explore Kavrix",
@@ -126,7 +122,7 @@
       "links": [
         ["Code", "https://github.com/Hariharaaa/Kavrix"]
       ],
-      "alt": "Kavrix, simulated view: a drone watches a crowd pack together while the crush risk climbs from moderate to high.",
+      "alt": "Kavrix, simulated: seen from a drone, a crowd packs together. Contour lines show density, and one marks where the crush risk turns high.",
       "inside": "early warnings, private faces, signed evidence",
       "flow": {
         "nodes": [
@@ -150,10 +146,9 @@
     {
       "id": "finotch",
       "name": "Finotch",
-      "accent": "#BEF264",
-      "accentLight": "#4D7C0F",
       "category": "Mac apps",
       "headline": "Finotch turns the MacBook notch into something useful",
+      "problem": "The notch is dead space on a screen you look at all day.",
       "description": "A Mac app that opens when you hover the notch: music with synced lyrics, calendar, tasks, a focus timer and a shelf for files.",
       "proof": "A real product, with a 7-day free trial, a one-time price and its own license server.",
       "stack": ["Swift", "SwiftUI", "Core Animation", "Razorpay"],
@@ -162,7 +157,7 @@
       "links": [
         ["Guide", "https://finotch.vercel.app/guide.html"]
       ],
-      "alt": "Finotch: the MacBook notch opens into a music player, turns into a focus timer, then today's calendar, and closes.",
+      "alt": "Finotch: the MacBook notch opens into music with synced lyrics, a focus timer and today's calendar, then closes with the countdown still showing.",
       "inside": "what lives in the notch",
       "flow": {
         "nodes": [
@@ -181,10 +176,9 @@
     {
       "id": "dusk",
       "name": "Dusk",
-      "accent": "#93C5FD",
-      "accentLight": "#1D4ED8",
       "category": "Web3 and games",
       "headline": "Dusk shows a worker is fit for duty, not their health data",
+      "problem": "Some jobs need proof that a person is fit to work today. Handing over their health data is the wrong way to give it.",
       "description": "A check before the shift, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech.",
       "proof": "Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.",
       "stack": ["Python", "React", "Claude", "Midnight"],
@@ -193,7 +187,7 @@
       "links": [
         ["Code", "https://github.com/Hariharaaa/DUSK"]
       ],
-      "alt": "Dusk: reaction, tremor and speech signals enter a moon as its shadow clears. One answer comes out, fit for duty.",
+      "alt": "Dusk: voice, tremor and reaction signals stay above a horizon line. Below it, only the answer, fit for duty, and a fingerprint of the record go public.",
       "inside": "what stays private, what goes public",
       "flow": {
         "nodes": [
@@ -223,7 +217,7 @@
       "url": "https://github.com/Hariharaaa/Dropwise",
       "cover": "dropwise",
       "coverUrl": "https://dropwise-three.vercel.app/",
-      "alt": "Dropwise: AI requests, measured in water. Of 200 requests, 45 are answered from cache, 72 go to a small model and 83 to a large one.",
+      "alt": "Dropwise: of 200 requests, 45 are answered from cache, 72 go to a small model and 83 to a large one.",
       "text": "measures the water behind AI requests and cuts the waste, with 22.5% fewer model calls and 24.1% fewer tokens in a 200-request test that replayed recorded answers and repeated a quarter of its prompts",
       "links": [
         ["Website", "https://dropwise-three.vercel.app/"],

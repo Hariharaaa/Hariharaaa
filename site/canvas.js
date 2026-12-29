@@ -1,4 +1,4 @@
-// Drawing for the hero terrain, the star field and the crowd, plus the contour lines they share.
+// Everything drawn on a canvas: the mark in the hero, the contribution land, the star field and the crowd.
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const hash = (x, y, k = 0) => { let n = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(k, 1274126177); n = Math.imul(n ^ (n >>> 13), 1103515245); return ((n ^ (n >>> 16)) >>> 0) / 4294967296 }
@@ -28,13 +28,6 @@ function contour(grid, cols, rows, step, levels, line) {
   }
 }
 
-export function contourPaths(field, w, h, step, levels) {
-  const cols = Math.ceil(w / step) + 1, rows = Math.ceil(h / step) + 1, grid = new Float32Array(cols * rows), out = levels.map(() => '')
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) grid[j * cols + i] = field(i * step, j * step)
-  contour(grid, cols, rows, step, levels, (n, a, b, c, d) => { out[n] += `M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}` })
-  return out
-}
-
 function fit(canvas) {
   const r = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight, g = canvas.getContext('2d')
   canvas.width = w * r; canvas.height = h * r
@@ -42,104 +35,124 @@ function fit(canvas) {
   return { g, w, h }
 }
 
-const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * clamp(t, 0, 1)))})`
-
-// ---- the H, as land you can push up --------------------------------------------------------
-
-function mark(x, y) {  // distance to the letter, same shape as the README's hero
-  const box = (cx, cy, hw, hh) => { const qx = Math.abs(x - cx) - hw + 9, qy = Math.abs(y - cy) - hh + 9; return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - 9 }
-  let d = box(-74, 0, 25, 108)
-  for (const p of [box(74, 0, 25, 108), box(0, 0, 74, 21)]) { const m = Math.max(16 - Math.abs(d - p), 0) / 16; d = Math.min(d, p) - m * m * 4 }
-  return d
+export const INK = {
+  dark: { plate: '#0a0b0d', ink: '#eceef0', mid: '#9ca2aa', faint: '#5b616a', accent: '#ff5a3c' },
+  light: { plate: '#f4f5f6', ink: '#14161a', mid: '#565c65', faint: '#9aa0a8', accent: '#cc3812' },
 }
+const ink = light => INK[light() ? 'light' : 'dark']
 
-export function terrain(canvas, still, light) {
-  const levels = [-11, 0, 8, 17, 27, 38, 50, 63, 78, 95, 114, 136, 162, 192, 228, 270, 320, 380], STEP = 6
-  let g, w, h, cx, cy, z, cols, rows, base, grid, seen = true, last = 0
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 }, waves = []
+// ---- the mark: loose lines reach the first stem of the H, order leaves the second ----------------------
+
+export function gate(canvas, still, light) {
+  const COUNT = 46
+  let g, w, h, x0, xl, xr, cy, half, seen = true, last = 0, born = performance.now()
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 }
   function size() {
     ({ g, w, h } = fit(canvas))
-    const phone = w < 861
-    z = phone ? 1.02 : clamp(w / 1050, 1, 1.45); cx = phone ? w / 2 : w / 2 + Math.min(w * .24, 330); cy = h / 2 + (phone ? 8 : 0)
-    cols = Math.ceil(w / STEP) + 2; rows = Math.ceil(h / STEP) + 2
-    base = new Float32Array(cols * rows); grid = new Float32Array(cols * rows)
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const x = (i * STEP - cx) / z, y = (j * STEP - cy) / z, d = mark(x, y)
-      base[j * cols + i] = d + Math.min(Math.max(d, 0) / 60, 1) * (30 * noise(x / 120, y / 100, 3) + 11 * noise(x / 44, y / 44, 5))
-    }
-    paint(performance.now())
+    const phone = w < 861, cx = phone ? w * .52 : w * .755, gap = phone ? w * .21 : clamp(w * .145, 130, 230)
+    xl = cx - gap / 2; xr = cx + gap / 2; x0 = phone ? -10 : w * .4; cy = h * (phone ? .5 : .5); half = Math.min(h * (phone ? .33 : .3), 230)
+    paint()
   }
   function paint(now = performance.now()) {
     if (!g) return
-    const t = now / 1000, pale = light(), violet = pale ? [109, 40, 217] : [139, 92, 246], sky = pale ? [2, 132, 199] : [56, 189, 248], far = pale ? [200, 208, 218] : [52, 61, 76]
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const k = j * cols + i, x = i * STEP, y = j * STEP
-      let v = base[k]
-      const loose = clamp(v / 40, 0, 1)
-      if (!still.matches) v += loose * 5 * Math.sin(x / 130 + t * .5) * Math.cos(y / 110 - t * .4)
-      if (mouse.on > .01) { const r = ((x - mouse.x) ** 2 + (y - mouse.y) ** 2) / 15000; if (r < 5) v -= (loose * 62 + 5) * mouse.on * Math.exp(-r) }
-      for (const q of waves) { const r = Math.hypot(x - q.x, y - q.y) - (t - q.t) * 300; if (Math.abs(r) < 120) v += loose * 26 * Math.sin(r / 17) * Math.exp(-((r / 46) ** 2) - (t - q.t) * 1.3) }
-      grid[k] = v
-    }
+    const c = ink(light), t = still.matches ? 0 : now / 1000, age = still.matches ? 9 : (now - born) / 1000
+    const grow = (from, long) => ease(clamp((age - from) / long, 0, 1))
     g.clearRect(0, 0, w, h)
-    const paths = levels.map(() => new Path2D())
-    contour(grid, cols, rows, STEP, levels, (n, a, b, c, d) => { paths[n].moveTo(a, b); paths[n].lineTo(c, d) })
-    g.lineCap = 'round'
-    levels.forEach((lv, n) => {
-      if (n === 1) return
-      g.strokeStyle = n ? mix(violet, far, (n - 2) / 8) : mix(violet, sky, .3); g.globalAlpha = n ? clamp(1 - n * .043, .2, 1) : .45; g.lineWidth = n % 5 === 2 ? 1.7 : 1.15
-      g.stroke(paths[n])
-    })
-    const shine = g.createLinearGradient(cx - 100 * z, cy - 110 * z, cx + 100 * z, cy + 110 * z)
-    shine.addColorStop(0, mix(violet, sky, .15)); shine.addColorStop(1, mix(sky, sky, 0))
-    g.globalAlpha = 1; g.strokeStyle = shine; g.lineWidth = 3; g.stroke(paths[1])
-    // the signal: in at the lower left, across the bar, out at the upper right
-    const route = [[-74, 74], [-74, 0], [74, 0], [74, -74]].map(([a, b]) => [cx + a * z, cy + b * z])
-    g.lineWidth = 1.8; g.globalAlpha = .5; g.strokeStyle = pale ? '#1f2328' : '#f0f6fc'; g.beginPath(); route.forEach(p => g.lineTo(...p)); g.stroke()
-    const at = still.matches ? -1 : (t * .32) % 1.5
-    route.forEach(([x, y], i) => {
-      const glow = Math.exp(-(((at - [0, .25, .75, 1][i]) / .11) ** 2))
-      g.globalAlpha = .2 + glow * .4; g.fillStyle = mix(violet, sky, i / 3); g.beginPath(); g.arc(x, y, (11 + glow * 6) * z, 0, 7); g.fill()
-      g.globalAlpha = 1; g.lineWidth = 3; g.strokeStyle = mix(violet, sky, i / 3); g.fillStyle = glow > .4 ? g.strokeStyle : pale ? '#fff' : '#0b0e14'; g.beginPath(); g.arc(x, y, 6 * z, 0, 7); g.fill(); g.stroke()
-    })
-    if (at >= 0 && at <= 1) {
-      const [i, f] = at < .25 ? [0, at / .25] : at < .75 ? [1, (at - .25) / .5] : [2, (at - .75) / .25], [a, b] = [route[i], route[i + 1]]
-      g.fillStyle = pale ? '#4c1d95' : '#fff'; g.beginPath(); g.arc(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 4.2, 0, 7); g.fill()
+    const reading = grow(.3, 1.6), order = grow(1.9, 1.2), sway = half * .5
+    const fade = g.createLinearGradient(x0, 0, xl, 0); fade.addColorStop(0, c.mid + '00'); fade.addColorStop(.75, c.mid)
+    g.strokeStyle = fade; g.lineWidth = 1
+    for (let i = 0; i < COUNT; i++) {
+      const y = cy - half + 2 * half * i / (COUNT - 1)
+      g.globalAlpha = (.25 + .55 * Math.abs(Math.sin(i * 1.7))) * reading; g.beginPath()
+      for (let k = 0; k <= 44; k++) {
+        const x = x0 + (xl - x0) * k / 44, loose = (1 - k / 44) ** 1.25
+        let v = y + loose * sway * (noise(x / 170 - t * .11, i * .21, 5) * 1.25 + .55 * noise(x / 62 - t * .16, i * .33, 9))
+        if (mouse.on > .01) { const r = ((x - mouse.x) ** 2 + (v - mouse.y) ** 2) / 9000; if (r < 6) v += (v < mouse.y ? -1 : 1) * 34 * mouse.on * Math.exp(-r) * Math.min(1, loose * 3 + .12) }
+        k ? g.lineTo(x, v) : g.moveTo(x, v)
+      }
+      g.stroke()
     }
-    // fade out under the text and at the edges
-    g.globalCompositeOperation = 'destination-in'
-    const fade = g.createLinearGradient(0, 0, w, 0)
-    if (w < 861) { fade.addColorStop(0, '#0003'); fade.addColorStop(.2, '#000'); fade.addColorStop(.8, '#000'); fade.addColorStop(1, '#0003') } else { const e = (cx - 330 * z) / w; fade.addColorStop(clamp(e, 0, 1), '#0001'); fade.addColorStop(clamp(e + .16, 0, 1), '#000'); fade.addColorStop(1, '#0009') }
-    g.fillStyle = fade; g.fillRect(0, 0, w, h)
-    const up = g.createLinearGradient(0, 0, 0, h); up.addColorStop(0, '#0000'); up.addColorStop(.16, '#000'); up.addColorStop(.84, '#000'); up.addColorStop(1, '#0000')
-    g.fillStyle = up; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'
+    // what follows from the call: straight, evenly spaced, in order
+    const out = g.createLinearGradient(xr, 0, w, 0); out.addColorStop(0, c.mid); out.addColorStop(1, c.mid + '22')
+    g.strokeStyle = out; g.globalAlpha = .75 * order; g.beginPath()
+    for (let i = 0; i < COUNT; i++) { const y = cy - half + 2 * half * i / (COUNT - 1); if (Math.abs(y - cy) > 7) { g.moveTo(xr, y); g.lineTo(xr + (w - xr) * order, y) } }
+    g.stroke()
+    // the dial and what circles it
+    const r = half * 1.42, cx = (xl + xr) / 2
+    g.globalAlpha = .5 * reading; g.strokeStyle = c.faint; g.beginPath()
+    for (let k = 0; k < 180; k++) { const a = k * Math.PI / 90, len = k % 15 ? 5 : 12; g.moveTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); g.lineTo(cx + (r + len) * Math.cos(a), cy + (r + len) * Math.sin(a)) }
+    g.stroke()
+    const a = t * .13 - .9; g.globalAlpha = reading; g.fillStyle = c.ink; g.beginPath(); g.arc(cx + (r + 3) * Math.cos(a), cy + (r + 3) * Math.sin(a), 3.5, 0, 7); g.fill()
+    // the two stems, then the crossbar
+    g.globalAlpha = 1; g.strokeStyle = c.ink; g.lineWidth = 1.6; g.beginPath()
+    for (const [x, s] of [[xl, grow(.1, 1.2)], [xr, grow(.35, 1.2)]]) for (let k = -2; k <= 2; k++) { g.moveTo(x + k * 6.5, cy - (half + 24) * s); g.lineTo(x + k * 6.5, cy + (half + 24) * s) }
+    g.stroke()
+    const bar = grow(1.5, .9)
+    if (bar) {
+      g.strokeStyle = c.accent; g.lineWidth = 5; g.beginPath(); g.moveTo(xl - 14, cy); g.lineTo(xl - 14 + (w - xl + 14) * bar, cy); g.stroke()
+      const p = (t * .22) % 1.6
+      if (!still.matches && p < 1 && age > 3) { const x = xl + (w - xl) * p; g.fillStyle = c.ink; g.globalAlpha = Math.sin(p * Math.PI); g.beginPath(); g.arc(x, cy, 5, 0, 7); g.fill() }
+    }
+    g.globalAlpha = 1
   }
   function loop(now) {
     requestAnimationFrame(loop)
-    if (!seen || document.hidden || still.matches || now - last < 30) return
-    last = now
-    mouse.x += (mouse.tx - mouse.x) * .16; mouse.y += (mouse.ty - mouse.y) * .16; mouse.on += (mouse.want - mouse.on) * .09
-    while (waves[0] && now / 1000 - waves[0].t > 4) waves.shift()
+    if (!seen || document.hidden || still.matches || now - last < 24) return
+    last = now; mouse.x += (mouse.tx - mouse.x) * .16; mouse.y += (mouse.ty - mouse.y) * .16; mouse.on += (mouse.want - mouse.on) * .08
     paint(now)
   }
-  const spot = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] }
-  canvas.addEventListener('pointermove', e => {
-    [mouse.tx, mouse.ty] = spot(e)
+  canvas.parentElement.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect(); mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top
     if (mouse.on < .02) { mouse.x = mouse.tx; mouse.y = mouse.ty }
     mouse.want = 1
-    if (still.matches) { Object.assign(mouse, { x: mouse.tx, y: mouse.ty, on: 1 }); paint() }
   })
-  canvas.addEventListener('pointerleave', () => { mouse.want = 0; if (still.matches) { mouse.on = 0; paint() } })
-  canvas.addEventListener('pointerdown', e => { if (still.matches) return; const [x, y] = spot(e); waves.push({ x, y, t: performance.now() / 1000 }); if (waves.length > 3) waves.shift() })
+  canvas.parentElement.addEventListener('pointerleave', () => { mouse.want = 0 })
   new ResizeObserver(size).observe(canvas)
   new IntersectionObserver(([e]) => { seen = e.isIntersecting }).observe(canvas)
+  still.addEventListener('change', () => paint())
   requestAnimationFrame(loop)
   return { paint: () => paint() }
 }
 
+// ---- half a year of days as ground you can look across or down on ------------------------------------------
+
+/** days: [[date, count], ...] starting on a Sunday. tell(day) gets the day under the pointer, or undefined. */
+export function land(canvas, days, light, tell) {
+  const weeks = Math.ceil(days.length / 7), live = days.map(([date, n], i) => ({ date, n, k: Math.floor(i / 7), r: i % 7, v: Math.sqrt(n) })).filter(d => d.n)
+  const field = (k, r) => { let t = 0; for (const d of live) if (Math.abs(d.k - k) < 2.2 && Math.abs(d.r - r) < 2.6) t += d.v * Math.exp(-(((k - d.k) / .62) ** 2) - ((r - d.r) / .72) ** 2); return t }
+  const top = Math.max(1, ...live.map(d => field(d.k, d.r))), FINE = 5, ROWS = 7 * FINE, COLS = (weeks + 5) * 4
+  const ground = Array.from({ length: ROWS }, (_, i) => Float32Array.from({ length: COLS + 1 }, (_, j) => (field(j / 4 - 3, i / FINE) / top) ** .85))
+  let g, w, h, tilt = .62, hot
+  const spot = (k, r, v) => {
+    const depth = (r + .5) / 7, pinch = 1 - .3 * tilt, back = h * (.1 + .34 * tilt), front = h * .88
+    return [w / 2 + (k - (weeks - 1) / 2) * (w * 1.02 / weeks) * (pinch + (1 - pinch) * depth), back + (front - back) * depth ** (1 + .3 * tilt) - h * .42 * tilt * (.55 + .45 * depth) * v]
+  }
+  const place = d => spot(d.k, d.r, ground[d.r * FINE][(d.k + 3) * 4])
+  function draw() {
+    if (!w) return
+    const c = ink(light); g.clearRect(0, 0, w, h)
+    for (let i = 0; i < ROWS; i++) {
+      const line = new Path2D(), body = new Path2D()
+      for (let j = 0; j <= COLS; j++) { const [x, y] = spot(j / 4 - 3, i / FINE, ground[i][j]); j ? (line.lineTo(x, y), body.lineTo(x, y)) : (line.moveTo(x, y), body.moveTo(x, y)) }
+      body.lineTo(w + 200, h + 40); body.lineTo(-200, h + 40)
+      g.globalAlpha = 1; g.fillStyle = c.plate; g.fill(body); g.strokeStyle = c.mid; g.globalAlpha = .25 + .6 * i / ROWS; g.lineWidth = 1.1; g.stroke(line)
+      if (i % FINE === 0) for (const d of live) if (d.r === i / FINE) { const [x, y] = place(d); g.globalAlpha = 1; g.fillStyle = c.ink; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill() }
+    }
+    if (hot) { const [x, y] = place(hot); g.globalAlpha = 1; g.strokeStyle = g.fillStyle = c.accent; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x, 26); g.stroke(); g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); tell(hot, x) } else tell()
+    g.globalAlpha = 1
+  }
+  const pick = d => { if (d !== hot) { hot = d; draw() } }
+  const near = e => { const b = canvas.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top; let best = 60, hit; for (const d of live) { const [x, y] = place(d), q = Math.hypot((x - px), (y - py) * .7); if (q < best) { best = q; hit = d } } if (hit) pick(hit) }
+  canvas.addEventListener('pointermove', near); canvas.addEventListener('pointerdown', near)
+  canvas.addEventListener('keydown', e => { const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!step) return; e.preventDefault(); pick(live[clamp(live.indexOf(hot) + step, 0, live.length - 1)]) })
+  hot = live.reduce((a, b) => b.n > (a?.n ?? 0) ? b : a, undefined)
+  const watch = new ResizeObserver(() => { ({ g, w, h } = fit(canvas)); draw() }); watch.observe(canvas)
+  return { draw, look(v) { tilt = v; draw() }, stop() { watch.disconnect() } }
+}
+
 // ---- stars, worked out from their coordinates and never stored ---------------------------------
 
-const KINDS = [['Red dwarf', '#fca5a5'], ['Orange star', '#fdba74'], ['Yellow star', '#fde68a'], ['White star', '#fffbeb'], ['Blue giant', '#bfdbfe']]
+const KINDS = [['Red dwarf', '#c9a59d'], ['Orange star', '#d8bfa9'], ['Yellow star', '#e6dcc4'], ['White star', '#ffffff'], ['Blue giant', '#c9d8ea']]
 const PARTS = ['ka', 'ri', 'no', 'ze', 'lu', 'tha', 'mi', 'vo', 'sha', 'en', 'do', 'ya', 'pel', 'ori', 'qua', 'sel']
 
 /** Everything there is to know about the star in one cell, or nothing if the cell is empty. */
@@ -157,7 +170,7 @@ export function stars(canvas, still, tell) {
   function draw() {
     queued = 0
     let count = 0
-    g.fillStyle = '#0b0b10'; g.fillRect(0, 0, w, h)
+    g.fillStyle = INK.dark.plate; g.fillRect(0, 0, w, h)
     const x1 = Math.floor(x - w / 2 / zoom) - 1, x2 = Math.ceil(x + w / 2 / zoom), y1 = Math.floor(y - h / 2 / zoom) - 1, y2 = Math.ceil(y + h / 2 / zoom)
     for (let j = y1; j <= y2; j++) for (let i = x1; i <= x2; i++) {
       const s = starAt(i, j)
@@ -167,7 +180,7 @@ export function stars(canvas, still, tell) {
       g.fillStyle = s.color; g.globalAlpha = .5 + s.size * .2; g.beginPath(); g.arc(a, b, s.size * clamp(zoom / 18, .55, 2), 0, 7); g.fill()
     }
     g.globalAlpha = 1
-    if (picked) { const [a, b] = where(picked); g.strokeStyle = '#fbbf24'; g.lineWidth = 2; g.beginPath(); g.arc(a, b, 13, 0, 7); g.stroke() }
+    if (picked) { const [a, b] = where(picked); g.strokeStyle = INK.dark.accent; g.lineWidth = 2; g.beginPath(); g.arc(a, b, 13, 0, 7); g.stroke() }
     tell(picked, count)
   }
   const later = () => { queued ||= requestAnimationFrame(draw) }
@@ -201,7 +214,7 @@ export function stars(canvas, still, tell) {
 
 // ---- a crowd that packs together -------------------------------------------------------------------
 
-export function crowd(canvas) {
+export function crowd(canvas, light) {
   const people = Array.from({ length: 520 }, (_, i) => ({ a: hash(i, 1) * 6.283, r: Math.sqrt(hash(i, 2)), stray: hash(i, 3) < .22, x: hash(i, 4), y: hash(i, 5) }))
   let g, w, h
   return {
@@ -215,12 +228,12 @@ export function crowd(canvas) {
         for (let j = Math.max(0, cj - 5); j <= Math.min(rows - 1, cj + 5); j++) for (let i = Math.max(0, ci - 5); i <= Math.min(cols - 1, ci + 5); i++) grid[j * cols + i] += Math.exp(-((i * STEP - x) ** 2 + (j * STEP - y) ** 2) / 620)
       }
       const area = w * h / 180000
-      g.fillStyle = '#100b10'; g.fillRect(0, 0, w, h)
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const v = clamp(grid[j * cols + i] * area / 9, 0, 1); if (v > .06) { g.fillStyle = `rgba(${Math.round(120 + 131 * v)}, ${Math.round(30 + 83 * v)}, ${Math.round(60 + 60 * v)}, ${v * .55})`; g.fillRect(i * STEP - STEP / 2, j * STEP - STEP / 2, STEP, STEP) } }
-      const levels = [1.2, 2.1, 3.2, 4.5, 6, 7.6].map(v => v / area), paths = levels.map(() => new Path2D())
+      const c = ink(light)
+      g.fillStyle = c.plate; g.fillRect(0, 0, w, h)
+      const levels = [1.4, 2.6, 4, 5.6, 9.2, 11.5].map(v => v / area), paths = levels.map(() => new Path2D())
       contour(grid, cols, rows, STEP, levels, (k, a, b, c, e) => { paths[k].moveTo(a, b); paths[k].lineTo(c, e) })
-      paths.forEach((p, k) => { g.strokeStyle = '#fb7185'; g.globalAlpha = .3 + k * .13; g.lineWidth = 1.5; g.stroke(p) })
-      g.globalAlpha = .92; g.fillStyle = '#ffe4e6'
+      paths.forEach((p, k) => { const danger = k === 4; g.strokeStyle = danger ? c.accent : c.mid; g.globalAlpha = danger ? 1 : .3 + k * .1; g.lineWidth = danger ? 3.5 : 1.2; g.stroke(p) })
+      g.globalAlpha = .9; g.fillStyle = c.ink
       for (const [x, y] of spots) { g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill() }
       g.globalAlpha = 1
     },

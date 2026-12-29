@@ -1,15 +1,11 @@
 name: Deploy companion site
 
-# Runs only when you press "Run workflow". docs/MAINTAINING.md has the one-time setup.
-# Once the site is live, uncomment these lines and it will redeploy by itself:
+# Runs when the site or its data changes, and when "Update profile activity" has committed something new.
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
-  #   paths: ["site/**", "data/**", "assets/projects/**"]
-  # workflow_run:
-  #   workflows: ["Update profile activity"]
-  #   types: [completed]
+  push:
+    branches: [main]
+    paths: ["site/**", "data/**", "assets/projects/**", "scripts/build_site.py", ".github/workflows/deploy-site.yml"]
 
 permissions:
   contents: read
