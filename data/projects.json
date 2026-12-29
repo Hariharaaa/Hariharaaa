@@ -2,7 +2,6 @@
   "featured": [
     {
       "id": "vantage",
-      "bounty": "SEBI JURY AWARD",
       "name": "Vantage",
       "accent": "#34D399",
       "accentLight": "#047857",
@@ -40,7 +39,6 @@
     },
     {
       "id": "yonder",
-      "bounty": "640 BILLION STARS",
       "name": "Yonder",
       "accent": "#FBBF24",
       "accentLight": "#B45309",
@@ -74,7 +72,6 @@
     },
     {
       "id": "levee",
-      "bounty": "UP TO 72 HOURS EARLY",
       "name": "LEVee",
       "accent": "#A78BFA",
       "accentLight": "#6D28D9",
@@ -116,7 +113,6 @@
     },
     {
       "id": "kavrix",
-      "bounty": "CRUSH RISK 0 TO 100",
       "name": "Kavrix",
       "accent": "#FB7185",
       "accentLight": "#BE123C",
@@ -153,7 +149,6 @@
     },
     {
       "id": "finotch",
-      "bounty": "7 DAYS FREE",
       "name": "Finotch",
       "accent": "#BEF264",
       "accentLight": "#4D7C0F",
@@ -185,7 +180,6 @@
     },
     {
       "id": "dusk",
-      "bounty": "FIT FOR DUTY",
       "name": "Dusk",
       "accent": "#93C5FD",
       "accentLight": "#1D4ED8",

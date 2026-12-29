@@ -5,42 +5,20 @@ Images: desktop sources come first, because GitHub drops the width condition whe
 More in docs/MAINTAINING.md
 -->
 
-<h1 align="center">Harihara Srinivas T</h1>
-<p align="center">Full Stack Engineer · AI Systems · Founder</p>
+<picture>
+  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
+  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/hero/hero-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-mobile-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero/hero-mobile-light.svg">
+  <img src="assets/hero/hero-dark.svg" width="100%" alt="Harihara Srinivas T. Full Stack Engineer, AI Systems, Founder.">
+</picture>
 
-<p align="center">
+[Overview](#user-content-overview) · [Projects](#user-content-projects) · [Achievements](#user-content-achievements) · [Experience](#user-content-experience) · [Activity](#user-content-activity) · [Contact](#user-content-contact)
+
 <a href="https://yonder-the-space.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/yonder-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/yonder-light.svg"><img src="assets/icons/yonder-dark.svg" width="136" alt="Play Yonder"></picture></a>
 <a href="https://vantage-portfolio.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/vantage-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/vantage-light.svg"><img src="assets/icons/vantage-dark.svg" width="136" alt="Explore Vantage"></picture></a>
 <a href="https://pre-portfolio-plum.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/portfolio-light.svg"><img src="assets/icons/portfolio-dark.svg" width="136" alt="View Portfolio"></picture></a>
 <a href="mailto:harihara0328@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/contact-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/contact-light.svg"><img src="assets/icons/contact-dark.svg" width="136" alt="Contact Me"></picture></a>
-</p>
-
-<p align="center">
-  <a href="#user-content-overview">Overview</a> ·
-  <a href="#user-content-projects">Projects</a> ·
-  <a href="#user-content-achievements">Achievements</a> ·
-  <a href="#user-content-experience">Experience</a> ·
-  <a href="#user-content-activity">Activity</a> ·
-  <a href="#user-content-contact">Contact</a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/voyage.svg#still">
-    <img src="assets/one-piece/voyage.svg" width="100%" alt="Sea chart from East Blue through Egghead to Elbaph.">
-  </picture>
-  <br>
-  <a href="https://tenor.com/view/one-piece-pirate-ship-gif-1918174397060914378"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/east-blue.png"><img src="assets/one-piece/east-blue.gif" width="100%" alt="Setting sail on the open sea in One Piece"></picture></a>
-  <br>
-  <a href="https://tenor.com/view/egghead-one-piece-luffy-gear-5-gear-fifth-gif-1564334655161517390"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/egghead.png"><img src="assets/one-piece/egghead.gif" width="49%" alt="Gear Five Luffy in the Egghead arc"></picture></a>
-  <a href="https://tenor.com/view/one-piece-elbaph-elbaf-laugh-laughing-gif-2743943258691431063"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/elbaph.png"><img src="assets/one-piece/elbaph.gif" width="49%" alt="Luffy grinning in his Elbaph helmet"></picture></a>
-  <br>
-  <sub>One Piece GIFs via Tenor · Still artwork via Toei Animation
-    (<a href="https://www.toei-animation.com/the-one-piece-premiere-2027/">East Blue</a>,
-    <a href="https://www.toei-animation.com/one-piece-egghead-will-be-back-april-5-6/">Egghead</a>,
-    <a href="https://www.toei-animation.com/one-piece-elbaph/">Elbaph</a>)
-  </sub>
-</p>
 
 <a name="overview"></a>
 I build AI products for decisions that are expensive to get wrong: when to fund a disaster response before it hits, whether a pilot is fit to fly, what a portfolio really holds. **AI reads and explains. Code you can check makes the call.**
@@ -49,28 +27,18 @@ I'm a third-year computer science student in Chennai, India, and founder of WebR
 
 ## Projects
 
-<p align="center">
-  <a href="https://tenor.com/view/zoro-zoro-one-piece-roronoa-zoro-swordsman-katana-gif-26801487"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/zoro.png"><img src="assets/one-piece/crew/zoro.gif" width="32%" alt="Zoro gripping his sword"></picture></a>
-  <a href="https://tenor.com/view/usopp-one-piece-stampede-one-piece-stampede-movie-gif-5006269540717004997"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/usopp.png"><img src="assets/one-piece/crew/usopp.gif" width="32%" alt="Usopp taking aim with his slingshot"></picture></a>
-  <a href="https://tenor.com/view/one-piece-sanji-cooking-gif-3886833217738828635"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/sanji.png"><img src="assets/one-piece/crew/sanji.gif" width="32%" alt="Sanji cooking in the galley"></picture></a>
-</p>
-
-*Wanted posters from the voyage so far. Each one leads to the real thing.*
-
 <!-- projects:start -->
 <a href="https://vantage-portfolio.netlify.app/"><img align="left" src="assets/projects/vantage.svg" width="420" alt="Vantage: money flows from three funds, one after another, into the same stock."></a>
 
-<h3><img src="assets/names/vantage.svg" height="54" alt="Vantage"></h3>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/vantage-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/vantage-light.svg"><img src="assets/names/vantage-dark.svg" height="54" alt="Vantage"></picture></h3>
 
 **Won the SEBI Jury Award at Global Fintech Fest 2026**
 
 Portfolio intelligence for Indian retail investors. It looks through every fund to the companies underneath and shows where you hold the same stock more than once.
 
-Gemini explains the numbers. It is never allowed to calculate them.
+Gemini explains the numbers. It is never allowed to calculate them.<br clear="all">
 
-**[Explore Vantage →](https://vantage-portfolio.netlify.app/)** · [Code](https://github.com/Hariharaaa/Vantage)
-
-<sub>Next.js · TypeScript · Gemini · Puppeteer</sub><br clear="all">
+**[Explore Vantage →](https://vantage-portfolio.netlify.app/)** · [Code](https://github.com/Hariharaaa/Vantage) &nbsp; <sub>Next.js · TypeScript · Gemini · Puppeteer</sub>
 
 <details>
 <summary><b>Inside Vantage</b>: look-through, step by step</summary>
@@ -142,21 +110,19 @@ flowchart LR
 
 </details>
 
-<img src="assets/rope.svg" width="100%" alt="">
+---
 
 <a href="https://yonder-the-space.vercel.app"><img align="right" src="assets/projects/yonder.svg" width="420" alt="Yonder: a lander crosses a turning galaxy, touches down on a planet and plants a flag."></a>
 
-<h3><img src="assets/names/yonder.svg" height="54" alt="Yonder"></h3>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/yonder-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/yonder-light.svg"><img src="assets/names/yonder-dark.svg" height="54" alt="Yonder"></picture></h3>
 
 **Holds 640 billion stars and stores none of them**
 
 A space game that runs in the browser. Fly a lander between planets, dock with a spinning station and plant your flag on a star.
 
-It runs the same code as the blockchain, so any star can be checked against the chain.
+It runs the same code as the blockchain, so any star can be checked against the chain.<br clear="all">
 
-**[Play Yonder →](https://yonder-the-space.vercel.app)**
-
-<sub>Three.js · TypeScript · Gno · WebAssembly</sub><br clear="all">
+**[Play Yonder →](https://yonder-the-space.vercel.app)** &nbsp; <sub>Three.js · TypeScript · Gno · WebAssembly</sub>
 
 <details>
 <summary><b>Inside Yonder</b>: a universe you can recompute</summary>
@@ -218,21 +184,19 @@ Find the star for your name, then ask the chain about it. Your browser and a nod
 
 </details>
 
-<img src="assets/rope.svg" width="100%" alt="">
+---
 
 <a href="https://levee-pi.vercel.app/"><img align="left" src="assets/projects/levee.svg" width="420" alt="LEVee: a hurricane 72 hours out. Payments reach four responders on the coast before the 48 and 24 hour marks."></a>
 
-<h3><img src="assets/names/levee.svg" height="54" alt="LEVee"></h3>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/levee-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/levee-light.svg"><img src="assets/names/levee-dark.svg" height="54" alt="LEVee"></picture></h3>
 
 **Pays responders up to 72 hours before landfall**
 
 Donors pledge once. When a hurricane is forecast, vetted local groups are paid while there is still time to use the money.
 
-Claude agents advise. Only published rules can move money, on PayPal's sandbox.
+Claude agents advise. Only published rules can move money, on PayPal's sandbox.<br clear="all">
 
-**[Watch LEVee →](https://youtu.be/SCKDH2wnVVg)** · [Website](https://levee-pi.vercel.app/) · [Code](https://github.com/Hariharaaa/LEVee)
-
-<sub>Next.js · TypeScript · Claude · PayPal</sub><br clear="all">
+**[Watch LEVee →](https://youtu.be/SCKDH2wnVVg)** · [Website](https://levee-pi.vercel.app/) · [Code](https://github.com/Hariharaaa/LEVee) &nbsp; <sub>Next.js · TypeScript · Claude · PayPal</sub>
 
 <details>
 <summary><b>Inside LEVee</b>: from forecast to payment</summary>
@@ -302,21 +266,19 @@ flowchart TB
 
 </details>
 
-<img src="assets/rope.svg" width="100%" alt="">
+---
 
 <a href="https://kavrix-blond.vercel.app/"><img align="right" src="assets/projects/kavrix.svg" width="420" alt="Kavrix, simulated view: a drone watches a crowd pack together while the crush risk climbs from moderate to high."></a>
 
-<h3><img src="assets/names/kavrix.svg" height="54" alt="Kavrix"></h3>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/kavrix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/kavrix-light.svg"><img src="assets/names/kavrix-dark.svg" height="54" alt="Kavrix"></picture></h3>
 
 **Warns officers as a crowd turns dangerous**
 
 It counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100.
 
-Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.
+Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.<br clear="all">
 
-**[Explore Kavrix →](https://kavrix-blond.vercel.app/)** · [Code](https://github.com/Hariharaaa/Kavrix)
-
-<sub>Python · YOLOv8 · FastAPI · React</sub><br clear="all">
+**[Explore Kavrix →](https://kavrix-blond.vercel.app/)** · [Code](https://github.com/Hariharaaa/Kavrix) &nbsp; <sub>Python · YOLOv8 · FastAPI · React</sub>
 
 <details>
 <summary><b>Inside Kavrix</b>: early warnings, private faces, signed evidence</summary>
@@ -351,21 +313,19 @@ flowchart TB
 
 </details>
 
-<img src="assets/rope.svg" width="100%" alt="">
+---
 
 <a href="https://finotch.vercel.app/"><img align="left" src="assets/projects/finotch.svg" width="420" alt="Finotch: the MacBook notch opens into a music player, turns into a focus timer, then today's calendar, and closes."></a>
 
-<h3><img src="assets/names/finotch.svg" height="54" alt="Finotch"></h3>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/finotch-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/finotch-light.svg"><img src="assets/names/finotch-dark.svg" height="54" alt="Finotch"></picture></h3>
 
 **Turns the MacBook notch into something useful**
 
 A Mac app that opens when you hover the notch: music with synced lyrics, calendar, tasks, a focus timer and a shelf for files.
 
-A real product, with a 7-day free trial, a one-time price and its own license server.
+A real product, with a 7-day free trial, a one-time price and its own license server.<br clear="all">
 
-**[Try Finotch →](https://finotch.vercel.app/)** · [Guide](https://finotch.vercel.app/guide.html)
-
-<sub>Swift · SwiftUI · Core Animation · Razorpay</sub><br clear="all">
+**[Try Finotch →](https://finotch.vercel.app/)** · [Guide](https://finotch.vercel.app/guide.html) &nbsp; <sub>Swift · SwiftUI · Core Animation · Razorpay</sub>
 
 <details>
 <summary><b>Inside Finotch</b>: what lives in the notch</summary>
@@ -395,21 +355,19 @@ macOS 14 or later, on Apple Silicon and Intel.
 
 </details>
 
-<img src="assets/rope.svg" width="100%" alt="">
+---
 
 <a href="https://dusk-proj.netlify.app/"><img align="right" src="assets/projects/dusk.svg" width="420" alt="Dusk: reaction, tremor and speech signals enter a moon as its shadow clears. One answer comes out, fit for duty."></a>
 
-<h3><img src="assets/names/dusk.svg" height="54" alt="Dusk"></h3>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/names/dusk-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/names/dusk-light.svg"><img src="assets/names/dusk-dark.svg" height="54" alt="Dusk"></picture></h3>
 
 **Shows a worker is fit for duty, not their health data**
 
 A check before the shift, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech.
 
-Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.
+Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.<br clear="all">
 
-**[Explore Dusk →](https://dusk-proj.netlify.app/)** · [Code](https://github.com/Hariharaaa/DUSK)
-
-<sub>Python · React · Claude · Midnight</sub><br clear="all">
+**[Explore Dusk →](https://dusk-proj.netlify.app/)** · [Code](https://github.com/Hariharaaa/DUSK) &nbsp; <sub>Python · React · Claude · Midnight</sub>
 
 <details>
 <summary><b>Inside Dusk</b>: what stays private, what goes public</summary>
@@ -483,24 +441,17 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 
 ## Achievements
 
-<p align="center">
-  <a href="https://tenor.com/view/anime-one-piece-nami-gif-19414840"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/nami.png"><img src="assets/one-piece/crew/nami.gif" width="32%" alt="Nami turning to smile"></picture></a>
-  <a href="https://tenor.com/view/one-piece-robin-nico-robin-gif-708491990164890824"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/robin.png"><img src="assets/one-piece/crew/robin.gif" width="32%" alt="Nico Robin studying her books"></picture></a>
-  <a href="https://tenor.com/view/one-piece-wano-tony-tony-chopper-chopper-chopper-one-piece-gif-7088103027212940095"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/chopper.png"><img src="assets/one-piece/crew/chopper.gif" width="32%" alt="Chopper cheering in Wano"></picture></a>
-</p>
-
-*The route so far. The big X marks the treasure.*
-
 <!-- achievements:start -->
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/timeline/timeline-mobile.svg">
-  <img src="assets/timeline/timeline.svg" width="100%" alt="Timeline. Jul 2026: Codex Nightline, participant, CodexNightline. Sep 2026: Midnight Builder Challenge, milestone completed, FullMoon. Sep 2026: SEBI Jury Award, award recipient, Vantage. Dec 2026: CipherCop 2026, project submitted, Kavrix. Dec 2026: DATANYX&#x27;26, participant, Sakshyam. Dec 2026: Gnome Tavern Hackathon, participant, Yonder.">
+  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/timeline/timeline-dark.svg">
+  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/timeline/timeline-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline/timeline-mobile-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/timeline/timeline-mobile-light.svg">
+  <img src="assets/timeline/timeline-dark.svg" width="100%" alt="Timeline. Jul 2026: Codex Nightline, participant, CodexNightline. Sep 2026: Midnight Builder Challenge, milestone completed, FullMoon. Sep 2026: SEBI Jury Award, award recipient, Vantage. Dec 2026: CipherCop 2026, project submitted, Kavrix. Dec 2026: DATANYX&#x27;26, participant, Sakshyam. Dec 2026: Gnome Tavern Hackathon, participant, Yonder.">
 </picture>
 <!-- achievements:end -->
 
 ## Experience
-
-*Two ships of my own, and two where I joined the crew.*
 
 - **Founder, WebReel Studio**: runs a freelance studio end to end: websites, mobile, branding and delivery
 - **Founder, Valter.ai**: built an AI stock intelligence platform for research and portfolio analytics
@@ -548,8 +499,6 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 
 ## Activity
 
-*The ship's log. It writes itself every few hours.*
-
 <picture>
   <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
   <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/generated/activity-light.svg">
@@ -560,13 +509,7 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 
 ## Contact
 
-<p align="center">
-  <a href="https://tenor.com/view/one-piece-franky-franky-one-piece-cyborg-super-gif-17815663716428955000"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/franky.png"><img src="assets/one-piece/crew/franky.gif" width="32%" alt="Franky striking his Super pose"></picture></a>
-  <a href="https://tenor.com/view/one-piece-brook-brook-one-piece-skeleton-afro-gif-9582094898443622491"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/brook.png"><img src="assets/one-piece/crew/brook.gif" width="32%" alt="Brook laughing in his stage outfit"></picture></a>
-  <a href="https://tenor.com/view/one-piece-jimbei-jinbe-knight-of-the-sea-first-son-of-the-sea-gif-23464785"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/one-piece/crew/jinbe.png"><img src="assets/one-piece/crew/jinbe.gif" width="32%" alt="Jinbe laughing with the crew"></picture></a>
-</p>
-
-Putting together a crew for an AI product, open source, a startup or a hackathon entry where details matter? Let's talk.
+Working on an AI product, open source, a startup or a hackathon entry where details matter? Let's talk.
 
 **[Portfolio](https://pre-portfolio-plum.vercel.app/)**&nbsp;· **[WebReel Studio](https://webreelstudio.vercel.app/)**&nbsp;· **[LinkedIn](https://linkedin.com/in/harihara-srinivas-05798b333)**&nbsp;· **[Email](mailto:harihara0328@gmail.com)**
 
