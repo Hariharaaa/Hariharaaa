@@ -251,7 +251,7 @@ function section(p) {
   return el
 }
 function art(p, name = p.art, alt = p.alt, loading = 'lazy') {
-  const img = h('img', { alt, loading, width: name === 'dropwise' ? 1200 : 760, height: name === 'dropwise' ? 420 : 560 }), paint = () => { img.src = `assets/projects/${name}-${light() ? 'light' : 'dark'}.svg` }
+  const img = h('img', { alt, loading, width: name === 'dropwise' ? 1200 : 760, height: name === 'dropwise' ? 420 : 560 }), paint = () => { img.src = `assets/projects/${name}-${light() ? 'light' : 'dark'}.${name === 'dropwise' ? 'svg' : 'webp'}` }
   paint(); themed.push(paint)
   return img
 }
@@ -393,7 +393,8 @@ setInterval(() => { if (!document.hidden) refresh() }, EVERY)
 
 // ---- theme, sections, command palette ---------------------------------------------------------------
 
-load('mark').then(shape => mark($('#live-mark'), $('#drawn'), still, shape)).catch(() => {})  // the drawing stays if anything fails
+themed.push(() => { $('#drawn').src = `assets/hero/mark-${light() ? 'light' : 'dark'}.webp` })
+mark($('#live-mark'), $('#drawn'), still, light).then(redraw => redraw && themed.push(redraw)).catch(() => {})  // the picture stays if anything fails
 const retheme = () => themed.forEach(f => f())
 function toggle() { const t = light() ? 'dark' : 'light'; smoothly(() => { document.documentElement.dataset.theme = t; retheme() }); try { localStorage.setItem('theme', t) } catch {} }
 $('#theme').addEventListener('click', toggle)

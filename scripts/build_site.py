@@ -5,10 +5,6 @@ import shutil
 from html import escape
 from pathlib import Path
 
-from draw_brand import THEMES
-from draw_mark import R, STRANDS, camera, frames, sculpture, tubes
-from svgkit import svg
-
 ROOT = Path(__file__).parent.parent
 OUT = ROOT / "_site"
 
@@ -27,14 +23,15 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "site", OUT)
     shutil.copytree(ROOT / "data", OUT / "data", ignore=shutil.ignore_patterns("walkthroughs"))
-    shutil.copytree(ROOT / "assets/projects", OUT / "assets/projects")
+    for theme in ("dark", "light"):
+        for name in ("projects/kavrix", "projects/finotch", "projects/dusk", "projects/dropwise", "hero/mark"):
+            file = f"assets/{name}-{theme}.{'svg' if name.endswith('dropwise') else 'webp'}"
+            (OUT / file).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / file, OUT / file)
+    shutil.copytree(ROOT / "assets/models", OUT / "models")
     studies = {p["id"]: [to_html(part) for part in (ROOT / f"data/walkthroughs/{p['id']}.md").read_text().split("{{flow}}")]
                for p in json.loads((ROOT / "data/projects.json").read_text())["featured"]}
     (OUT / "data/studies.json").write_text(json.dumps(studies, ensure_ascii=False))
-    # the mark: its geometry for WebGL, and a drawing of it for everyone else
-    shape = {"radius": R, "strands": STRANDS, "tubes": [{"call": tube["name"] == "call", "points": [[round(v, 3) for v in f[:4]] for f in frames(tube["path"])]} for tube in tubes()]}
-    (OUT / "data/mark.json").write_text(json.dumps(shape, separators=(",", ":")))
-    (OUT / "mark.svg").write_text(svg(640, 430, "HST", sculpture(THEMES["dark"], camera(-27, 13, 1, 315, 215), wire=1.35, lamps=(.1,))))
 
 
 if __name__ == "__main__":

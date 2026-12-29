@@ -40,7 +40,7 @@
 <main id="top">
   <section class="hero">
     <div class="mark-stage">
-      <img id="drawn" src="mark.svg" alt="" width="640" height="430" fetchpriority="high">
+      <img id="drawn" alt="" width="1051" height="695" fetchpriority="high"><script>drawn.src = `assets/hero/mark-${(document.documentElement.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))}.webp`</script><noscript><img src="assets/hero/mark-dark.webp" alt="" width="1051" height="695"></noscript>
       <canvas id="live-mark" role="img" aria-label="HST, three letters bent from bundles of steel wire. The crossbar of the H is orange."></canvas>
     </div>
     <div class="intro">
