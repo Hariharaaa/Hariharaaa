@@ -19,6 +19,8 @@ I'm a computer science student in Chennai, India, and the founder of WebReel Stu
 
 Most of my work sits where a wrong answer costs something: relief money sent before a hurricane lands, a pilot cleared to fly, someone's savings. AI helps people see what is going on there. It doesn't get to decide.
 
+**[Open the interactive version](https://hariharaaa.github.io/Hariharaaa/)** to try a working model of each project and see my GitHub activity.
+
 ## Work
 
 <!-- projects:start -->
@@ -598,4 +600,4 @@ AWS Certified Cloud Practitioner · Cisco CCNA · ServiceNow Creator Studio · J
 
 Building an AI product, a startup, or something open source where the details matter? Write to me.
 
-**[Email](mailto:harihara0328@gmail.com)** · **[Portfolio](https://pre-portfolio-plum.vercel.app/)** · **[WebReel Studio](https://webreelstudio.vercel.app/)** · **[LinkedIn](https://linkedin.com/in/harihara-srinivas-05798b333)**
+**[Email](mailto:harihara0328@gmail.com)** · **[Interactive version](https://hariharaaa.github.io/Hariharaaa/)** · **[Portfolio](https://pre-portfolio-plum.vercel.app/)** · **[WebReel Studio](https://webreelstudio.vercel.app/)** · **[LinkedIn](https://linkedin.com/in/harihara-srinivas-05798b333)**
