@@ -13,7 +13,7 @@
       "links": [
         ["Code", "https://github.com/Hariharaaa/Vantage"]
       ],
-      "alt": "Vantage, SEBI Jury Award at Global Fintech Fest 2026. A hundred lines run from three funds to thirteen companies. Six, then three, then three more end in the same bank: 12 percent of the money, held three ways.",
+      "alt": "Vantage, SEBI Jury Award at Global Fintech Fest 2026. Three sheets of glass stand for three funds. A hundred wires run down from them to thirteen companies, and twelve glowing ones end in the same bank: 12 percent of the money, held three ways.",
       "inside": "look-through, step by step",
       "play": "Spot the hidden overlap",
       "flow": {
@@ -46,7 +46,7 @@
       "action": "Play Yonder",
       "url": "https://yonder-the-space.vercel.app",
       "links": [],
-      "alt": "Yonder: a planet's surface is worked out line by line as a scan crosses its bare grid, while a lander passes in orbit. 640 billion stars, none of them stored.",
+      "alt": "Yonder, a space game in the browser. An orange line crosses a planet: on one side there are mountains and sea, on the other the bare grid they are worked out from. A small lander is in orbit. 640 billion stars, none of them stored.",
       "inside": "a universe you can recompute",
       "play": "Take on three missions",
       "flow": {
@@ -81,7 +81,7 @@
         ["Website", "https://levee-pi.vercel.app/"],
         ["Code", "https://github.com/Hariharaaa/LEVee"]
       ],
-      "alt": "LEVee, Hurricane Helene replayed: three rules pass while the storm is 53 hours from landfall, and simulated payouts on PayPal's sandbox reach four responders on the coast.",
+      "alt": "LEVee, Hurricane Helene replayed over a model of a coast. The forecast track passes three lit rings, one for each rule: an orange or red alert, landfall within 72 hours, confidence of 70 or more. Money then reaches four responders, 53 hours before landfall. The payouts are simulated on PayPal's sandbox.",
       "inside": "from forecast to payment",
       "play": "Explore the decision",
       "flow": {

@@ -9,25 +9,34 @@ from html import escape
 from pathlib import Path
 
 from draw_activity import day, stamp, words
-from draw_brand import principles_words, toolkit_words
-from draw_projects import COMPACT_WORDS, WIDE
+from draw_brand import HERO, principles_words, toolkit_words
+from draw_posters import AWARD_WORDS, CLOSING, COMPACT_WORDS
 from draw_timeline import summary
 
 ROOT = Path(__file__).parent.parent
 PROJECTS = json.loads((ROOT / "data/projects.json").read_text())
 PROFILE = "https://github.com/Hariharaaa"
+POSTERS = ("vantage", "yonder", "levee")  # one picture each; the rest share one
 SITE = "https://hariharaaa.github.io/Hariharaaa/"
 
 
-def picture(src, alt, mobile=True):
-    """Desktop sources come first: GitHub drops the width condition when a visitor forces a theme."""
-    cuts = [("(min-width: 1100px) and ", ""), ("", "-mobile")] if mobile else [("", "")]
-    sources = "".join(f'  <source media="{wide}(prefers-color-scheme: {theme})" srcset="assets/{src}{cut}-{theme}.svg">\n' for wide, cut in cuts for theme in ("dark", "light"))
-    return f'<picture>\n{sources}  <img src="assets/{src}-dark.svg" width="100%" alt="{escape(alt)}">\n</picture>'
+CUTS = (("(min-width: 1100px) and ", ""), ("", "-mobile"))
 
 
-def plain(src, alt):
-    return f"<p>{picture(src, alt)}</p>\n"
+def picture(src, alt, mobile=True, kind="webp", moves=False):
+    """Desktop sources come first: GitHub drops the width condition when a visitor forces a theme.
+
+    With `moves`, the animated version comes before the still one, and only for visitors who haven't asked for less motion.
+    """
+    rows = [(f"{motion}{wide}(prefers-color-scheme: {theme})", f"assets/{src}{cut}-{theme}{film}.{kind}")
+            for motion, film in ([("(prefers-reduced-motion: no-preference) and ", "-motion")] if moves else []) + [("", "")]
+            for wide, cut in (CUTS if mobile else (("", ""),)) for theme in ("dark", "light")]
+    sources = "".join(f'  <source media="{media}" srcset="{file}">\n' for media, file in rows)
+    return f'<picture>\n{sources}  <img src="assets/{src}-dark.{kind}" width="100%" alt="{escape(alt)}">\n</picture>'
+
+
+def plain(src, alt, kind="svg", **more):
+    return f"<p>{picture(src, alt, kind=kind, **more)}</p>\n"
 
 
 def mermaid(flow):
@@ -59,7 +68,7 @@ def featured():
     big, small = [], ""
     for p in PROJECTS["featured"]:
         study = fold(f"<b>Case study</b>: {p['inside']}", p["id"], p["flow"])
-        if p["id"] in WIDE:
+        if p["id"] in POSTERS:
             play = fold(f"<b>Try it here</b>: {p['play'][0].lower() + p['play'][1:]}", p["id"] + "-play")
             big.append(f'<p><a href="{p.get("cover", p["url"])}">{picture("projects/" + p["id"], p["alt"])}</a></p>\n\n**{p["headline"]}.** {p["description"]}\n\n{p["insight"]}\n\n' + links(p) + study + play)
         else:
@@ -69,7 +78,7 @@ def featured():
 
 def more():
     items = PROJECTS["more"]
-    out = "\n".join(f'<p><a href="{p["coverUrl"]}">{picture("projects/" + p["cover"], p["alt"], False)}</a></p>' for p in items if "cover" in p) + "\n"
+    out = "\n".join(f'<p><a href="{p["coverUrl"]}">{picture("projects/" + p["cover"], p["alt"], False, "svg")}</a></p>' for p in items if "cover" in p) + "\n"
     for group in dict.fromkeys(p["group"] for p in items):
         out += f"\n**{group}**\n\n"
         for p in (p for p in items if p["group"] == group):
@@ -91,7 +100,10 @@ def activity(data):
     repo = lambda name: link(f"{PROFILE}/{name}", name)
     out = [plain("generated/activity", words(data)).strip()]
     if data["commits"]:
-        out.append("<b>Latest public commits</b>\n<ul>\n" + "".join(f'<li>{day(c["date"])}, {repo(c["repo"])}: {link(c["url"], c["message"])}</li>\n' for c in data["commits"]) + "</ul>")
+        first, *rest = [f'{day(c["date"])}, {repo(c["repo"])}: {link(c["url"], c["message"])}' for c in data["commits"]]
+        out.append(f"<b>Latest public commit</b><br>{first}")
+        if rest:
+            out.append("<details>\n<summary>The ones before it</summary>\n<ul>\n" + "".join(f"<li>{c}</li>\n" for c in rest) + "</ul>\n</details>")
     if data["recent"]:
         out.append(f'<b>Recently active</b><br>{" · ".join(repo(r["repo"]) for r in data["recent"])}')
     if data["releases"]:
@@ -101,8 +113,8 @@ def activity(data):
 
 def fill(readme, data=None):
     data = data or json.loads((ROOT / "data/activity.json").read_text())
-    for name, body in (("projects", featured()), ("more", more()), ("principles", plain("principles/principles", principles_words())), ("achievements", plain("timeline/timeline", summary())),
-                       ("toolkit", plain("toolkit/toolkit", toolkit_words())), ("activity", activity(data))):
+    for name, body in (("hero", plain("hero/hero", HERO, "webp", moves=True)), ("projects", featured()), ("more", more()), ("principles", plain("principles/principles", principles_words())), ("achievements", plain("timeline/award", AWARD_WORDS, "webp") + plain("timeline/timeline", summary())),
+                       ("toolkit", plain("toolkit/toolkit", toolkit_words())), ("activity", activity(data)), ("closing", plain("hero/closing", " ".join(CLOSING), "webp"))):
         pattern = re.compile(rf"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)", re.S)
         readme, hits = pattern.subn(lambda m: m[1] + body + m[2], readme)
         if hits != 1:

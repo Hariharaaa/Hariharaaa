@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 problems = []
+SITE_ONLY = ("kavrix-", "finotch-", "dusk-", "mark-")  # pictures the README has no use for
 
 
 def slug(heading):
@@ -61,6 +62,29 @@ def check_page(path):
     return {link for link in links if link.startswith("http")}
 
 
+def check_pictures(path):
+    """What a visitor downloads before opening anything: the first matching source of every picture, in each theme and width."""
+    text = re.sub(r"<details.*?</details>", "", path.read_text(), flags=re.S)
+    for theme in ("dark", "light"):
+        for wide in (True, False):
+            total = 0
+            for picture in re.findall(r"<picture>.*?</picture>", text, re.S):
+                fits = [src for media, src in re.findall(r'media="([^"]+)" srcset="([^"]+)"', picture) if theme in media and (wide or "min-width" not in media)]
+                if not fits:
+                    problems.append(f"{path.name}: a picture has no {theme} version")
+                    continue
+                total += (path.parent / fits[0]).stat().st_size if (path.parent / fits[0]).exists() else 0
+            print(f"First load, {theme}, {'desktop' if wide else 'phone'}: {total / 1e6:.2f} MB")
+            if total > 5e6:
+                problems.append(f"{path.name}: {total / 1e6:.1f} MB before anyone opens a section, keep it under 5")
+    for file in sorted(ROOT.glob("assets/**/*.webp")):
+        head = file.read_bytes()[:12]
+        if head[:4] != b"RIFF" or head[8:] != b"WEBP" or int.from_bytes(head[4:8], "little") + 8 != file.stat().st_size:
+            problems.append(f"{file.relative_to(ROOT)}: not a whole WebP file")
+        if file.name not in path.read_text() and not any(file.name.startswith(name) for name in SITE_ONLY):
+            problems.append(f"{file.relative_to(ROOT)}: nothing shows it")
+
+
 def check_projects():
     data = json.loads((ROOT / "data/projects.json").read_text())
     urls = {p["url"] for p in data["featured"] + data["more"] if "url" in p}
@@ -69,8 +93,8 @@ def check_projects():
         for a, b, *_ in p["flow"]["edges"]:
             if not {a, b} <= ids:
                 problems.append(f"{p['name']}: the diagram joins {a} to {b}, and one of them is missing")
-        if not (ROOT / f"assets/projects/{p['id']}-dark.svg").exists():
-            problems.append(f"{p['name']}: no cover at assets/projects/{p['id']}-dark.svg")
+        if not (ROOT / f"assets/projects/{p['id']}-dark.webp").exists():
+            problems.append(f"{p['name']}: no cover at assets/projects/{p['id']}-dark.webp")
     return urls | {url for p in data["featured"] + data["more"] for _, url in p["links"]}
 
 
@@ -91,6 +115,7 @@ if __name__ == "__main__":
     svgs = sorted(ROOT.glob("assets/**/*.svg")) + sorted(ROOT.glob("site/*.svg"))
     for svg in svgs:
         check_svg(svg)
+    check_pictures(ROOT / "README.md")
     urls = check_page(ROOT / "README.md") | check_page(ROOT / "docs/MAINTAINING.md") | check_projects()
     if subprocess.run([sys.executable, ROOT / "scripts/build_readme.py", "--check"]).returncode:
         problems.append("README.md is behind data/. Run: python3 scripts/build_readme.py")

@@ -169,15 +169,6 @@ def node(x, y, r, color, bg, halo=True):
     return (ring + f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(r)}" fill="{bg}" stroke="{color}" stroke-width="{n(r * .45)}"/>')
 
 
-def signal(d, color, head, width=2, dur=7, delay=0, tail=9):
-    """A light travelling along a path. Still reads as a highlight when animation is off."""
-    out = ""
-    for length, w, c, o in ((tail, width, color, .55), (tail * .45, width, color, 1), (.35, width * 2.1, head, 1)):
-        out += (f'<path class="s" pathLength="100" d="{d}" stroke="{c}" stroke-width="{n(w)}" opacity="{o}" '
-                f'stroke-dasharray="{length:g} 200" style="--o:{length:g};animation-duration:{dur}s;animation-delay:{delay}s"/>')
-    return f'<g fill="none" stroke-linecap="round">{out}</g>'
-
-
 MOTION = ("<style>.s{stroke-dashoffset:calc(var(--o) * 1px - 62px);animation:t 7s linear infinite}"
           "@keyframes t{from{stroke-dashoffset:calc(var(--o) * 1px)}to{stroke-dashoffset:calc(var(--o) * 1px - 110px)}}"
           "@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>")

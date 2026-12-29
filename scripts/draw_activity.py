@@ -58,7 +58,7 @@ def landscape(t, s, data, w, back, front, tall, size, pinch):
         split(lit, tones, lambda v: round(v[3] * (TONES - 1)))
         line = trace(pts)
         sway = s.at({(0, 100): "transform:none", 50: "transform:translateY(-3px)"}, dur=11, delay=round(-(i // 4) * .9, 2))
-        ridge = f'<path d="{line}V{n(front + 60)}H{n(pts[0][0])}z" fill="{t["plate"]}"/><g fill="none" stroke-width="{size * (.045 + .035 * near):.2f}">'
+        ridge = f'<path d="{line}V{n(front + 60)}H{n(pts[0][0])}z" fill="url(#sheet)"/><g fill="none" stroke-width="{size * (.045 + .035 * near):.2f}">'
         ridge += "".join(f'<path d="{"".join(trace(q) for q in runs)}" stroke="{mix(mix(t["plate"], t["ink"], .16), t["ink"], k / (TONES - 1) * 1.15)}"/>' for k, runs in sorted(tones.items())) + "</g>"
         if i % FINE == 0:
             ridge += "".join(f'<circle cx="{n(x)}" cy="{n(y)}" r="{size * .13:.1f}" fill="{t["ink"]}"/>' for k in range(weeks) if grid.get((k, i // FINE), (0,))[0] for x, y in [spot(k, r)])
@@ -104,7 +104,7 @@ def figures(data):
 def desktop(theme, data):
     t, w, h, s = THEMES[theme], 1200, 560, Story(15, 0)
     out = landscape(t, s, data, w, 96, 326, 118, 19, .74)
-    out += f'<path fill="{t["plate"]}" d="M0 378H{w}V{h}H0z"/><path d="M44 392H{w - 44}" stroke="{t["line"]}" stroke-width="1.4"/>'
+    out += f'<path fill="url(#sheet)" d="M0 378H{w}V{h}H0z"/><path d="M44 392H{w - 44}" stroke="{t["line"]}" stroke-width="1.4"/>'
     for (big, small), x in zip(figures(data), (44, 292, 508)):
         out += text(big, x - 3, 462, 58, t["ink"], "light", track=-1) + text(small, x, 494, 18.5, t["mid"])
     out += language_bar(t, 640, 424, w - 684, 12, data, 18.5, 2) + text(stamp(data), 44, h - 26, 17, t["mid"])
@@ -114,7 +114,7 @@ def desktop(theme, data):
 def mobile(theme, data):
     t, w, h, s = THEMES[theme], 640, 860, Story(15, 0)
     out = landscape(t, s, data, w, 108, 320, 112, 27, .74)
-    out += f'<path fill="{t["plate"]}" d="M0 392H{w}V{h}H0z"/><path d="M36 412H{w - 36}" stroke="{t["line"]}" stroke-width="2"/>'
+    out += f'<path fill="url(#sheet)" d="M0 392H{w}V{h}H0z"/><path d="M36 412H{w - 36}" stroke="{t["line"]}" stroke-width="2"/>'
     (total, what), *rest = figures(data)
     out += text(total, 32, 506, 88, t["ink"], "light", track=-2) + text(what, 36, 546, 27, t["mid"])
     for (big, small), x in zip(rest, (36, 370)):

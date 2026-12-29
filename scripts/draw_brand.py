@@ -1,4 +1,4 @@
-"""Quiet Futurism: the palette, the mark, the hero, the principles and the toolkit.
+"""Engineered Intelligence: the palette, the plate everything sits on, the principles and the toolkit.
 
 One accent, one meaning. Everything is graphite and platinum except the exact point where a rule you can check makes the call.
 """
@@ -6,8 +6,7 @@ import json
 import math
 from pathlib import Path
 
-from draw_mark import camera, sculpture
-from svgkit import Story, measure, motion, n, noise, smooth, svg, text
+from svgkit import Story, motion, n, noise, smooth, svg, text
 
 THEMES = {
     "dark": dict(plate="#08090B", lift="#171A20", ink="#F5F5F7", mid="#A1A1AA", faint="#5D6068", line="#292C33", accent="#FF6846", glow="#FFFFFF", dark=True),
@@ -16,11 +15,19 @@ THEMES = {
 CLAIM = ("AI reads and explains.", "Code you can check makes the call.")
 
 
-def plate(t, w, h, title, body, defs="", *stories, extra=""):
+def surface(t, w, h, r=10):
+    """The sheet each drawing is on: a little lighter at the top, with a bright upper edge, the way light falls on machined metal."""
+    top, low = ("#121419", t["plate"]) if t["dark"] else ("#FFFFFF", "#F1F1F4")
+    defs = (fade("sheet", 0, 0, top, 1, 1, 0, h).replace(f'<stop offset="1" stop-color="{top}"', f'<stop offset="1" stop-color="{low}"')
+            + fade("edge", 0, 0, "#FFFFFF", .20 if t["dark"] else 1, 0, 0, min(h, 260)))
+    return defs, (f'<rect width="{w}" height="{h}" rx="{r}" fill="url(#sheet)"/>',
+                  f'<rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="{r - .5}" fill="none" stroke="{t["line"]}" stroke-width="1.5"/><rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{r - 1}" fill="none" stroke="url(#edge)" stroke-width="1.2"/>')
+
+
+def plate(t, w, h, title, body, defs="", *stories):
     """Every drawing sits on the same plate, so the page reads as one set."""
-    style = motion(*stories).replace("<style>", "<style>" + extra, 1)
-    return svg(w, h, title, f'{style}<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="10"/></clipPath>{defs}</defs><g clip-path="url(#c)">'
-               f'<path fill="{t["plate"]}" d="M0 0H{w}V{h}H0z"/>{body}</g><rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="9.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>')
+    more, (under, over) = surface(t, w, h)
+    return svg(w, h, title, f'{motion(*stories) if stories else ""}<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="10"/></clipPath>{more}{defs}</defs><g clip-path="url(#c)">{under}{body}</g>{over}')
 
 
 def fade(name, x1, x2, color, a=0, b=1, y1=0, y2=0):
@@ -28,47 +35,7 @@ def fade(name, x1, x2, color, a=0, b=1, y1=0, y2=0):
             f'<stop offset="1" stop-color="{color}" stop-opacity="{b}"/></linearGradient>')
 
 
-def light(t, cx, cy, r, strength=.10):
-    """Soft light from one place. On the pale plate it is white, so it lifts instead of tinting."""
-    return f'<radialGradient id="lt" gradientUnits="userSpaceOnUse" cx="{n(cx)}" cy="{n(cy)}" r="{n(r)}"><stop stop-color="{t["glow"]}" stop-opacity="{strength if t["dark"] else .95}"/><stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/></radialGradient>'
-
-
-# ---- the hero: the name, and the mark under a slowly moving studio light ---------------------------
-
 HERO = "Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer, Founder. AI reads and explains. Code you can check makes the call."
-# The name and the letters are there from the first frame. Only the light arrives late, then the crossbar.
-ENTER = ("@keyframes in{from{opacity:0}}@keyframes strike{from{transform:scaleX(0)}}.e1{animation:in 1.8s .15s ease-out backwards}.e2{animation:strike 1.1s .5s cubic-bezier(.6,0,.1,1) backwards}")
-
-
-def stage(t, s, w, h, x, y, scale, floor, yaw=-27, pitch=13):
-    """The mark standing on a floor, with its reflection sinking into it."""
-    view = camera(yaw, pitch, scale, x, y)
-    pool = f'<ellipse class="e1" cx="{n(x)}" cy="{n(floor)}" rx="{n(430 * scale)}" ry="{n(52 * scale)}" fill="url(#pool)"/>'
-    halo = f'<ellipse class="e1" cx="{n(x + 20)}" cy="{n(y - 40 * scale)}" rx="{n(470 * scale)}" ry="{n(330 * scale)}" fill="url(#halo)"/>'
-    return halo + pool + sculpture(t, view, wire=1.35 * scale ** .5, lamps=(.1, .5, .9, -.3, -.7), s=s)
-
-
-def stage_defs(t):
-    a = (.13, .10) if t["dark"] else (1, .16)
-    ground = "#FFFFFF" if t["dark"] else "#20242A"
-    return (f'<radialGradient id="halo"><stop stop-color="#FFFFFF" stop-opacity="{a[0]}"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity="{a[0] * .3:.3f}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>'
-            f'<radialGradient id="pool"><stop stop-color="{ground}" stop-opacity="{a[1]}"/><stop offset="1" stop-color="{ground}" stop-opacity="0"/></radialGradient>')
-
-
-def hero(theme):
-    t, w, h, s = THEMES[theme], 1200, 450, Story(18, 0)
-    copy = (text("Harihara", 48, 132, 100, t["ink"], "light", track=-3) + text("Srinivas T", 48, 228, 100, t["ink"], "light", track=-3)
-            + text("AI Systems Engineer / Full-Stack Developer / Founder", 54, 274, 20.5, t["mid"])
-            + text(CLAIM[0], 54, 372, 27, t["mid"]) + text(CLAIM[1], 54, 408, 27, t["ink"]))
-    return plate(t, w, h, HERO, stage(t, s, w, h, 870, 222, 1.12, 388) + copy, stage_defs(t), s, extra=ENTER)
-
-
-def hero_mobile(theme):
-    t, w, h, s = THEMES[theme], 640, 860, Story(18, 0)
-    copy = (text("Harihara", 32, 130, 124, t["ink"], "light", track=-4) + text("Srinivas T", 32, 246, 124, t["ink"], "light", track=-4)
-            + text("AI Systems Engineer", 40, 304, 30, t["mid"]) + text("Full-Stack Developer / Founder", 40, 344, 30, t["mid"])
-            + text(CLAIM[0], 40, 766, 33, t["mid"]) + text(CLAIM[1], 40, 812, 33, t["ink"]))
-    return plate(t, w, h, HERO, stage(t, s, w, h, 320, 540, 1.08, 698) + copy, stage_defs(t), s, extra=ENTER)
 
 
 # ---- the principles, shown with the projects that keep them ---------------------------------------
@@ -142,37 +109,48 @@ def toolkit_words():
 
 
 def tool(t, icon, word, x, y, size):
-    k = size * 1.05 / 24
+    """A key cap with the tool's icon on it, and its name."""
+    cap = size * 1.95
+    top, k = y - size * .34 - cap / 2, size * 1.02 / 24
+    cx, cy = x + cap / 2, top + cap / 2
     if icon:
-        art = f'<path transform="translate({n(x)} {n(y - size * .87)}) scale({k:.3f})" fill="{t["mid"]}" d="{ICONS[icon]}"/>'
+        art = f'<path transform="translate({n(cx - 12 * k)} {n(cy - 12 * k)}) scale({k:.3f})" fill="{t["ink"]}" opacity=".86" d="{ICONS[icon]}"/>'
     else:  # Midnight has no public-domain icon, so it gets a plain initial
-        art = f'<circle cx="{n(x + 12 * k)}" cy="{n(y - size * .87 + 12 * k)}" r="{n(11 * k)}" fill="none" stroke="{t["mid"]}" stroke-width="1.6"/>' + text("M", x + 12 * k, y - size * .87 + 16.2 * k, size * .6, t["mid"], "strong", "middle")
-    return art + text(word, x + size * 1.55, y, size, t["ink"])
+        art = text("M", cx, cy + size * .30, size * .84, t["ink"], "strong", "middle")
+    rim = f'stroke="{t["line"]}" stroke-width="1.2"'
+    return (f'<rect x="{n(x)}" y="{n(top)}" width="{n(cap)}" height="{n(cap)}" rx="{n(size * .46)}" fill="url(#cap)" {rim}/><rect x="{n(x + 1)}" y="{n(top + 1)}" width="{n(cap - 2)}" height="{n(cap - 2)}" rx="{n(size * .42)}" fill="none" stroke="url(#shine)"/>'
+            + art + text(word, x + cap + size * .5, y, size, t["ink"]))
+
+
+def caps(t):
+    """A cap is lit from above: pale at the top, darker at the foot, with a thin bright edge. Measured on each cap, so one gradient fits all."""
+    a, b, edge = ("#2A2D34", "#14161B", ".22") if t["dark"] else ("#FFFFFF", "#E6E7EC", "1")
+    return (f'<linearGradient id="cap" x2="0" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
+            f'<linearGradient id="shine" x2="0" y2="1"><stop stop-color="#FFFFFF" stop-opacity="{edge}"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>')
 
 
 def toolkit(theme):
     """One line for each group, so it reads like a specification."""
-    t, w, row = THEMES[theme], 1200, 56
-    h, out = 28 + row * len(STACK), ""
+    t, w, row = THEMES[theme], 1200, 68
+    h, out = 24 + row * len(STACK), ""
     for i, (group, items) in enumerate(STACK):
-        y = 49 + i * row
+        y = 53 + i * row
         if i:
-            out += f'<path d="M44 {y - 35}H{w - 44}" stroke="{t["line"]}" stroke-width="1.4"/>'
-        out += text(group, 44, y, 19.5, t["mid"])
+            out += f'<path d="M44 {y - 41}H{w - 44}" stroke="{t["line"]}" stroke-width="1.4"/>'
+        out += text(group, 44, y, 19, t["mid"])
         for j, (icon, word) in enumerate(items):
-            out += tool(t, icon, word, 306 + j * 147, y, 19)
-    return svg(w, h, toolkit_words(), f'<rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="9.5" fill="{t["plate"]}" stroke="{t["line"]}" stroke-width="1.5"/>{out}')
+            out += tool(t, icon, word, 294 + j * 154, y, 18)
+    return plate(t, w, h, toolkit_words(), out, caps(t))
 
 
 def toolkit_mobile(theme):
     t, w = THEMES[theme], 640
-    out, y = "", 64
+    out, y = "", 66
     for i, (group, items) in enumerate(STACK):
         if i:
-            out += f'<path d="M36 {y - 46}H{w - 36}" stroke="{t["line"]}" stroke-width="1.5"/>'
+            out += f'<path d="M36 {y - 48}H{w - 36}" stroke="{t["line"]}" stroke-width="1.5"/>'
         out += text(group, 36, y, 27, t["mid"])
         for j, (icon, word) in enumerate(items):
-            out += tool(t, icon, word, 36 + (j % 2) * 292, y + 50 + (j // 2) * 45, 28)
-        y += 50 + 45 * math.ceil(len(items) / 2) + 52
-    h = y - 52
-    return svg(w, h, toolkit_words(), f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{t["plate"]}" stroke="{t["line"]}" stroke-width="2"/>{out}')
+            out += tool(t, icon, word, 36 + (j % 2) * 292, y + 62 + (j // 2) * 66, 27)
+        y += 62 + 66 * math.ceil(len(items) / 2) + 42
+    return plate(t, w, y - 50, toolkit_words(), out, caps(t))

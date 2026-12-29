@@ -5,17 +5,23 @@ Images: desktop sources come first, because GitHub drops the width condition whe
 More in docs/MAINTAINING.md
 -->
 
+<!-- hero:start -->
 <p><picture>
-  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
-  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/hero/hero-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero/hero-mobile-light.svg">
-  <img src="assets/hero/hero-dark.svg" width="100%" alt="Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer, Founder. AI reads and explains. Code you can check makes the call.">
+  <source media="(prefers-reduced-motion: no-preference) and (min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/hero/hero-dark-motion.webp">
+  <source media="(prefers-reduced-motion: no-preference) and (min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/hero/hero-light-motion.webp">
+  <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/hero/hero-mobile-dark-motion.webp">
+  <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" srcset="assets/hero/hero-mobile-light-motion.webp">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.webp">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/hero/hero-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-mobile-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero/hero-mobile-light.webp">
+  <img src="assets/hero/hero-dark.webp" width="100%" alt="Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer, Founder. AI reads and explains. Code you can check makes the call.">
 </picture></p>
+<!-- hero:end -->
 
-I design and build AI systems end to end, from the model behind them to the screen someone relies on. I'm a computer science student in Chennai and the founder of WebReel Studio and Valter.ai. Most of my work is in fintech, climate and privacy.
+I design and build AI systems end to end, from the model behind them to the screen someone relies on. I'm a computer science student in Chennai, and the founder of WebReel Studio and Valter.ai.
 
-I'm drawn to problems where a wrong answer costs something: someone's savings, relief money before a hurricane, a pilot cleared to fly. So I split the job. AI reads and explains. The decision belongs to code that anyone can check.
+Most of my work is in fintech, climate and privacy, where a wrong answer costs something: someone's savings, relief money before a hurricane, a pilot cleared to fly. So I split the job. AI reads and explains. The decision belongs to code that anyone can check.
 
 **[View interactive portfolio](https://hariharaaa.github.io/Hariharaaa/)** · **[Explore selected work](#user-content-selected-work)** · **[Contact me](#user-content-contact)**
 
@@ -23,11 +29,11 @@ I'm drawn to problems where a wrong answer costs something: someone's savings, r
 
 <!-- projects:start -->
 <p><a href="https://vantage-portfolio.netlify.app/"><picture>
-  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/vantage-dark.svg">
-  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/vantage-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/vantage-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/projects/vantage-mobile-light.svg">
-  <img src="assets/projects/vantage-dark.svg" width="100%" alt="Vantage, SEBI Jury Award at Global Fintech Fest 2026. A hundred lines run from three funds to thirteen companies. Six, then three, then three more end in the same bank: 12 percent of the money, held three ways.">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/vantage-dark.webp">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/vantage-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/vantage-mobile-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/vantage-mobile-light.webp">
+  <img src="assets/projects/vantage-dark.webp" width="100%" alt="Vantage, SEBI Jury Award at Global Fintech Fest 2026. Three sheets of glass stand for three funds. A hundred wires run down from them to thirteen companies, and twelve glowing ones end in the same bank: 12 percent of the money, held three ways.">
 </picture></a></p>
 
 **Vantage won the SEBI Jury Award at Global Fintech Fest 2026.** Own three mutual funds and you may own the same bank three times without seeing it. Vantage opens each fund, lists the companies inside, and adds up every route your money takes to the same one.
@@ -109,11 +115,11 @@ flowchart LR
 ---
 
 <p><a href="https://yonder-the-space.vercel.app"><picture>
-  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/yonder-dark.svg">
-  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/yonder-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/yonder-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/projects/yonder-mobile-light.svg">
-  <img src="assets/projects/yonder-dark.svg" width="100%" alt="Yonder: a planet&#x27;s surface is worked out line by line as a scan crosses its bare grid, while a lander passes in orbit. 640 billion stars, none of them stored.">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/yonder-dark.webp">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/yonder-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/yonder-mobile-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/yonder-mobile-light.webp">
+  <img src="assets/projects/yonder-dark.webp" width="100%" alt="Yonder, a space game in the browser. An orange line crosses a planet: on one side there are mountains and sea, on the other the bare grid they are worked out from. A small lander is in orbit. 640 billion stars, none of them stored.">
 </picture></a></p>
 
 **Yonder holds 640 billion stars and stores none of them.** A space game that runs in the browser: fly a lander between planets, dock with a spinning station, plant your flag on a star. Every star, planet and orbit is worked out from its coordinates.
@@ -185,11 +191,11 @@ Find the star for your name, then ask the chain about it. Your browser and a nod
 ---
 
 <p><a href="https://levee-pi.vercel.app/"><picture>
-  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/levee-dark.svg">
-  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/levee-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/levee-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/projects/levee-mobile-light.svg">
-  <img src="assets/projects/levee-dark.svg" width="100%" alt="LEVee, Hurricane Helene replayed: three rules pass while the storm is 53 hours from landfall, and simulated payouts on PayPal&#x27;s sandbox reach four responders on the coast.">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/levee-dark.webp">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/levee-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/levee-mobile-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/levee-mobile-light.webp">
+  <img src="assets/projects/levee-dark.webp" width="100%" alt="LEVee, Hurricane Helene replayed over a model of a coast. The forecast track passes three lit rings, one for each rule: an orange or red alert, landfall within 72 hours, confidence of 70 or more. Money then reaches four responders, 53 hours before landfall. The payouts are simulated on PayPal&#x27;s sandbox.">
 </picture></a></p>
 
 **LEVee pays responders up to 72 hours before landfall.** Relief money usually arrives after the storm. LEVee collects pledges once, watches the forecast, and pays vetted local groups while there is still time to use the money.
@@ -269,11 +275,11 @@ flowchart TB
 ---
 
 <p><a href="https://hariharaaa.github.io/Hariharaaa/#work"><picture>
-  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/compact-dark.svg">
-  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/compact-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/compact-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/projects/compact-mobile-light.svg">
-  <img src="assets/projects/compact-dark.svg" width="100%" alt="Three more. Kavrix: contour lines over a simulated crowd mark where the crush risk turns high. Finotch: the MacBook notch opens into synced lyrics, the next meeting and a focus timer. Dusk: health signals stay above a line, and only the answer, fit for duty, and a fingerprint go public.">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/compact-dark.webp">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/compact-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/compact-mobile-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/compact-mobile-light.webp">
+  <img src="assets/projects/compact-dark.webp" width="100%" alt="Three more. Kavrix: a drone over a crowd of small figures, where the most tightly packed ones glow orange. Finotch: a laptop whose notch has opened into a panel with sound bars and a focus timer. Dusk: test results sit unreadable under a smoked glass dome, and only a tick and a fingerprint are out in the open.">
 </picture></a></p>
 
 **Kavrix warns officers as a crowd turns dangerous.** It counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100. Built by a team of four for CipherCop 2026, on recorded footage with simulated drones. Everyone who isn't on a consented watchlist is pixelated, and each run is signed so tampering shows.
@@ -444,11 +450,18 @@ One rule runs through all of it: a model may read, summarise and propose, but it
 
 <!-- achievements:start -->
 <p><picture>
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/timeline/award-dark.webp">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/timeline/award-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline/award-mobile-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/timeline/award-mobile-light.webp">
+  <img src="assets/timeline/award-dark.webp" width="100%" alt="Award recipient: SEBI Jury Award, Global Fintech Fest 2026, for Vantage, Sep 2026.">
+</picture></p>
+<p><picture>
   <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/timeline/timeline-dark.svg">
   <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/timeline/timeline-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline/timeline-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/timeline/timeline-mobile-light.svg">
-  <img src="assets/timeline/timeline-dark.svg" width="100%" alt="Timeline. Jul 2026: Codex Nightline, participant, CodexNightline. Sep 2026: Midnight Builder Challenge, milestone completed, FullMoon. Sep 2026: SEBI Jury Award, award recipient, Vantage. Dec 2026: CipherCop 2026, project submitted, Kavrix. Dec 2026: DATANYX&#x27;26, participant, Sakshyam. Dec 2026: Gnome Tavern Hackathon, participant, Yonder.">
+  <img src="assets/timeline/timeline-dark.svg" width="100%" alt="Timeline. Jul 2026: Codex Nightline, participant, CodexNightline. Sep 2026: Midnight Builder Challenge, milestone completed, FullMoon. Dec 2026: CipherCop 2026, project submitted, Kavrix. Dec 2026: DATANYX&#x27;26, participant, Sakshyam. Dec 2026: Gnome Tavern Hackathon, participant, Yonder.">
 </picture></p>
 <!-- achievements:end -->
 
@@ -492,15 +505,18 @@ AWS Certified Cloud Practitioner · Cisco CCNA · ServiceNow Creator Studio · J
   <img src="assets/generated/activity-dark.svg" width="100%" alt="305 public contributions in the past year, across 19 public repositories. Mostly TypeScript, JavaScript, Python. Synced 29 Dec 2026, 04:59 UTC.">
 </picture></p>
 
-<b>Latest public commits</b>
+<b>Latest public commit</b><br>23 Dec, <a href="https://github.com/Hariharaaa/pre-portfolio">pre-portfolio</a>: <a href="https://github.com/Hariharaaa/pre-portfolio/commit/20fa780f3d1871454c2fbe9e421d822eb6d63aa7">Restore Arial Bold for the hero heading and nav</a>
+
+<details>
+<summary>The ones before it</summary>
 <ul>
-<li>23 Dec, <a href="https://github.com/Hariharaaa/pre-portfolio">pre-portfolio</a>: <a href="https://github.com/Hariharaaa/pre-portfolio/commit/20fa780f3d1871454c2fbe9e421d822eb6d63aa7">Restore Arial Bold for the hero heading and nav</a></li>
 <li>5 Dec, <a href="https://github.com/Hariharaaa/Kavrix">Kavrix</a>: <a href="https://github.com/Hariharaaa/Kavrix/commit/5b0afb4e5a03708e2386149c014cbf8daca359b2">Add Kavrix project files</a></li>
 <li>3 Dec, <a href="https://github.com/Hariharaaa/Sakshyam">Sakshyam</a>: <a href="https://github.com/Hariharaaa/Sakshyam/commit/2cb9633b3896e234b1de304bfb361f6e553572db">Add Sakshyam prototype, README with screenshots, and demo video</a></li>
 <li>24 Nov, <a href="https://github.com/Hariharaaa/dryRun">dryRun</a>: <a href="https://github.com/Hariharaaa/dryRun/commit/ad84632389ce6cdd3b0724b3138195a49e35399c">Redesign, real NIFTY data, and friend leagues</a></li>
 <li>23 Nov, <a href="https://github.com/Hariharaaa/dryRun">dryRun</a>: <a href="https://github.com/Hariharaaa/dryRun/commit/6c66b77a1735c20e09af8807aa4139fae8e24fb2">Match reference typography and add frontend detail</a></li>
 <li>16 Nov, <a href="https://github.com/Hariharaaa/LEVee">LEVee</a>: <a href="https://github.com/Hariharaaa/LEVee/commit/ad90ae56d1d8da2ec1fb838f5568065651bf4c15">Add live site link to README</a></li>
 </ul>
+</details>
 
 <b>Recently active</b><br><a href="https://github.com/Hariharaaa/pre-portfolio">pre-portfolio</a> · <a href="https://github.com/Hariharaaa/Kavrix">Kavrix</a> · <a href="https://github.com/Hariharaaa/Sakshyam">Sakshyam</a> · <a href="https://github.com/Hariharaaa/dryRun">dryRun</a> · <a href="https://github.com/Hariharaaa/LEVee">LEVee</a>
 
@@ -509,6 +525,16 @@ AWS Certified Cloud Practitioner · Cisco CCNA · ServiceNow Creator Studio · J
 
 ## Contact
 
-Building an AI product, a startup, or something open source where the details matter? Write to me.
+<!-- closing:start -->
+<p><picture>
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/hero/closing-dark.webp">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/hero/closing-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/closing-mobile-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero/closing-mobile-light.webp">
+  <img src="assets/hero/closing-dark.webp" width="100%" alt="Building something where the details matter?">
+</picture></p>
+<!-- closing:end -->
+
+An AI product, a startup, or something open source: write to me.
 
 **[Email](mailto:harihara0328@gmail.com)** · **[Interactive portfolio](https://hariharaaa.github.io/Hariharaaa/)** · **[Personal site](https://pre-portfolio-plum.vercel.app/)** · **[WebReel Studio](https://webreelstudio.vercel.app/)** · **[LinkedIn](https://linkedin.com/in/harihara-srinivas-05798b333)**
