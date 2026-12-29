@@ -250,14 +250,14 @@ function section(p) {
   labs[p.id](lab)
   return el
 }
-function art(p, name = p.art, alt = p.alt) {
-  const img = h('img', { alt, loading: 'lazy', width: name === 'dropwise' ? 1200 : 760, height: name === 'dropwise' ? 420 : 560 }), paint = () => { img.src = `assets/projects/${name}-${light() ? 'light' : 'dark'}.svg` }
+function art(p, name = p.art, alt = p.alt, loading = 'lazy') {
+  const img = h('img', { alt, loading, width: name === 'dropwise' ? 1200 : 760, height: name === 'dropwise' ? 420 : 560 }), paint = () => { img.src = `assets/projects/${name}-${light() ? 'light' : 'dark'}.svg` }
   paint(); themed.push(paint)
   return img
 }
 
 const rest = projects.featured.slice(PROMINENT), panels = Object.fromEntries(rest.map(p => [p.id, section(p)]))
-const tabs = rest.map(p => h('button', { type: 'button', role: 'tab', id: `tab-${p.id}`, 'aria-controls': p.id, onclick: () => smoothly(() => choose(p.id)) }, art(p, p.id, ''), h('b', {}, p.name), h('span', {}, claim(p))))
+const tabs = rest.map(p => h('button', { type: 'button', role: 'tab', id: `tab-${p.id}`, 'aria-controls': p.id, onclick: () => smoothly(() => choose(p.id)) }, art(p, p.id, '', 'eager'), h('b', {}, p.name), h('span', {}, claim(p))))
 function choose(id) {
   rest.forEach((p, i) => { const on = p.id === id; panels[p.id].hidden = !on; tabs[i].setAttribute('aria-selected', on); tabs[i].tabIndex = on ? 0 : -1 })
 }
