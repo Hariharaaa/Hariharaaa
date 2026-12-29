@@ -5,10 +5,12 @@ Weeks run left to right and weekdays run back to front. Every dot is a real day,
 import datetime as dt
 import math
 
-from draw_brand import THEMES, plate
-from svgkit import Story, fit, measure, n, smooth, text
+from draw_brand import THEMES, fade, plate
+from draw_mark import split, trace
+from svgkit import Story, measure, mix, n, text
 
-FINE = 4  # ridge lines drawn for each weekday
+FINE = 6  # ridge lines drawn for each weekday
+TONES = 8
 
 
 def day(s, year=False):
@@ -26,7 +28,7 @@ def words(data):
 
 
 def landscape(t, s, data, w, back, front, tall, size, pinch):
-    """Drawn back to front. Each ridge is filled with the plate colour, so near ground hides far ground."""
+    """Drawn back to front, lit from the left. Each ridge is filled with the plate colour, so near ground hides far ground."""
     first = dt.date.fromisoformat(data["days"][0][0])
     grid = {}
     for date, count in data["days"]:
@@ -44,16 +46,22 @@ def landscape(t, s, data, w, back, front, tall, size, pinch):
 
     out, best = "", max(grid.items(), key=lambda kv: kv[1][0])
     for i in range(7 * FINE):
-        r = i / FINE
+        r, near = i / FINE, i / (7 * FINE)
         pts = [spot(-3 + j * .25, r) for j in range(int((weeks + 5) / .25) + 1)]
-        line = smooth(pts, 3)
-        sway = s.at({(0, 100): "transform:none", 50: "transform:translateY(-3px)"}, dur=9, delay=round(-i * .45, 2))
-        ridge = f'<path d="{line}V{n(front + 60)}H{n(pts[0][0])}z" fill="{t["plate"]}"/><path d="{line}" fill="none" stroke="{t["mid"]}" stroke-width="{size * .07:.2f}" opacity="{.28 + .62 * i / (7 * FINE):.2f}"/>'
+        # how bright each stretch is: slopes that face the light, then height, then distance
+        lit = []
+        for a, b, c in zip([pts[0], *pts], pts, [*pts[1:], pts[-1]]):
+            slope = (a[1] - c[1]) / max(c[0] - a[0], .1)
+            lift = (back + (front - back) * ((r + .5) / 7) ** 1.25 - b[1]) / tall
+            lit.append((b, (0, 0, 1, max(0, min(1, (.20 + .55 * slope + .55 * lift) * (.45 + .55 * near) + .05)))))
+        tones = {}
+        split(lit, tones, lambda v: round(v[3] * (TONES - 1)))
+        line = trace(pts)
+        sway = s.at({(0, 100): "transform:none", 50: "transform:translateY(-3px)"}, dur=11, delay=round(-(i // 4) * .9, 2))
+        ridge = f'<path d="{line}V{n(front + 60)}H{n(pts[0][0])}z" fill="{t["plate"]}"/><g fill="none" stroke-width="{size * (.045 + .035 * near):.2f}">'
+        ridge += "".join(f'<path d="{"".join(trace(q) for q in runs)}" stroke="{mix(mix(t["plate"], t["ink"], .16), t["ink"], k / (TONES - 1) * 1.15)}"/>' for k, runs in sorted(tones.items())) + "</g>"
         if i % FINE == 0:
-            for k in range(weeks):
-                if grid.get((k, i // FINE), (0,))[0]:
-                    x, y = spot(k, r)
-                    ridge += f'<circle cx="{n(x)}" cy="{n(y)}" r="{size * .16:.1f}" fill="{t["ink"]}"/>'
+            ridge += "".join(f'<circle cx="{n(x)}" cy="{n(y)}" r="{size * .13:.1f}" fill="{t["ink"]}"/>' for k in range(weeks) if grid.get((k, i // FINE), (0,))[0] for x, y in [spot(k, r)])
         out += f"<g{sway}>{ridge}</g>"
     if live:
         (k, r), (count, date) = best

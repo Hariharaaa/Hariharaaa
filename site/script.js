@@ -1,5 +1,6 @@
 // The companion site. Text, projects and activity come from data/, which the README is built from too.
-import { gate, land, crowd, stars } from './canvas.js'
+import { land, crowd, stars } from './canvas.js'
+import { mark } from './mark.js'
 
 const load = f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : Promise.reject(f))
 const [projects, achievements, principles, studies, saved] = await Promise.all(['projects', 'achievements', 'principles', 'studies', 'activity'].map(load))
@@ -236,45 +237,72 @@ function flow({ nodes, edges }) {
 
 // The case studies are built from data/walkthroughs/ by scripts/build_site.py, which escapes them, so this is our own markup
 const prose = html => { const el = h('div', { class: 'prose' }); el.innerHTML = html; return el }
-const WIDE = ['vantage', 'yonder', 'finotch']
+const claim = p => { const rest = p.headline.replace(p.name, '').trim(); return `${rest[0].toUpperCase()}${rest.slice(1)}.` }
+const PROMINENT = 3  // these get a section each, the others share a panel you pick from
 
-$('#featured').replaceChildren()
-for (const p of projects.featured) {
-  const lab = h('figure', { class: 'lab' }), [before, after] = studies[p.id], claim = p.headline.replace(p.name, '').trim()
-  $('#featured').append(h('article', { class: WIDE.includes(p.id) ? 'project wide' : 'project', id: p.id },
-    h('header', {}, h('h3', {}, p.name), h('p', { class: 'line' }, `${claim[0].toUpperCase()}${claim.slice(1)}.`)),
-    lab,
-    h('div', { class: 'about' }, h('p', { class: 'proof' }, p.problem), h('p', {}, p.description), h('p', {}, p.proof),
-      h('p', { class: 'stack' }, p.stack.join(' · ')), h('p', { class: 'actions' }, h('a', { class: 'button', href: p.url }, p.action), p.links.map(link))),
-    h('details', { class: 'how' }, h('summary', {}, `Case study: ${p.inside}`), h('div', { class: 'study' }, prose(before), h('div', {}, flow(p.flow)), prose(after)))))
+function section(p) {
+  const lab = h('figure', { class: 'lab' }), [before, after] = studies[p.id]
+  const el = h('article', { class: 'project', id: p.id },
+    h('header', {}, h('h3', {}, p.name), h('p', { class: 'line' }, claim(p))), lab,
+    h('div', { class: 'about' }, h('p', {}, p.description), h('p', { class: 'insight' }, p.insight),
+      h('div', {}, h('p', { class: 'actions' }, h('a', { class: 'button', href: p.url }, p.action), p.links.map(link)), h('p', { class: 'stack' }, p.stack.join(' · ')))),
+    h('details', { class: 'how' }, h('summary', {}, `Case study: ${p.inside}`), h('div', { class: 'study' }, prose(before), h('div', {}, flow(p.flow)), prose(after))))
   labs[p.id](lab)
+  return el
 }
-
-// ---- all work, filtered ---------------------------------------------------------------------
-
-const everything = [...projects.featured.map(p => ({ ...p, text: p.description, art: p.id })), ...projects.more.map(p => ({ ...p, art: p.cover, links: p.url ? [[p.url.includes('github.com') ? 'Code' : 'Website', p.url], ...p.links] : [] }))]
-function art(p) {
-  const img = h('img', { alt: p.alt, loading: 'lazy', width: 1200, height: 420 }), paint = () => { img.src = `assets/projects/${p.art}-${light() ? 'light' : 'dark'}.svg` }
+function art(p, name = p.art, alt = p.alt) {
+  const img = h('img', { alt, loading: 'lazy', width: name === 'dropwise' ? 1200 : 760, height: name === 'dropwise' ? 420 : 560 }), paint = () => { img.src = `assets/projects/${name}-${light() ? 'light' : 'dark'}.svg` }
   paint(); themed.push(paint)
   return img
 }
+
+const rest = projects.featured.slice(PROMINENT), panels = Object.fromEntries(rest.map(p => [p.id, section(p)]))
+const tabs = rest.map(p => h('button', { type: 'button', role: 'tab', id: `tab-${p.id}`, 'aria-controls': p.id, onclick: () => smoothly(() => choose(p.id)) }, art(p, p.id, ''), h('b', {}, p.name), h('span', {}, claim(p))))
+function choose(id) {
+  rest.forEach((p, i) => { const on = p.id === id; panels[p.id].hidden = !on; tabs[i].setAttribute('aria-selected', on); tabs[i].tabIndex = on ? 0 : -1 })
+}
+rest.forEach(p => { panels[p.id].setAttribute('role', 'tabpanel'); panels[p.id].setAttribute('aria-labelledby', `tab-${p.id}`) })
+const picker = h('div', { class: 'picker', role: 'tablist', 'aria-label': 'Three more projects', onkeydown: e => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = tabs.indexOf(document.activeElement)
+  if (step && i >= 0) { const next = (i + step + tabs.length) % tabs.length; choose(rest[next].id); tabs[next].focus() }
+} }, tabs)
+$('#featured').replaceChildren(...projects.featured.slice(0, PROMINENT).map(section), h('div', { class: 'others' }, picker, Object.values(panels)))
+choose(rest[0].id)
+
+/** Goes to a section or a project. A project in the shared panel is picked first, because hidden things can't be scrolled to. */
+function visit(id, behavior) {
+  if (panels[id]) choose(id)
+  const el = document.getElementById(id)
+  el && (panels[id] ? picker : el).scrollIntoView({ behavior })
+}
+addEventListener('hashchange', () => visit(decodeURIComponent(location.hash.slice(1))))
+
+// ---- all work, filtered ---------------------------------------------------------------------
+
+const everything = [...projects.more.map(p => ({ ...p, art: p.cover, links: p.url ? [[p.url.includes('github.com') ? 'Code' : 'Website', p.url], ...p.links] : [] })), ...projects.featured.map(p => ({ ...p, text: `${p.description} ${p.insight}`, art: p.id }))]  // the six above have been seen already, so they come last
 const cards = everything.map(p => {
-  const links = p.headline ? [[p.action, p.url], ...p.links] : p.links
+  const links = p.headline ? [['Try the model', `#${p.id}`], [p.action, p.url], ...p.links] : p.links
   const card = h('details', { class: 'card' }, h('summary', {}, h('b', {}, p.name.replace(/([a-z])(?=[A-Z])/g, '$1\u200b')), h('span', {}, [p.category, p.note].filter(Boolean).join(', ')), h('span', {}, p.stack.join(', '))),
     h('div', { class: 'more' }, p.art && !p.headline ? art(p) : undefined, h('p', {}, p.text[0].toUpperCase() + p.text.slice(1) + (p.text.endsWith('.') ? '' : '.')),
       links.length ? h('div', { class: 'links' }, links.map(link)) : undefined))
   return { p, card }
 })
-let category = ''
+let category = '', all = false
+const FEW = 8
 const chips = ['All', ...new Set(everything.map(p => p.category))].map((c, i) => h('button', { type: 'button', 'aria-pressed': !i, onclick: () => smoothly(() => { category = i ? c : ''; filter() }) }, c))
 $('#categories').append(...chips)
 $('#tech').append(...[...new Set(everything.flatMap(p => p.stack))].sort().map(t => h('option', {}, t)))
 $('#tech').addEventListener('change', () => smoothly(filter))
+$('#look').addEventListener('input', () => filter())
+$('#show-all').addEventListener('click', () => smoothly(() => { all = true; filter() }))
 function filter() {
-  const tech = $('#tech').value, shown = cards.filter(({ p }) => (!category || p.category === category) && (!tech || p.stack.includes(tech)))
+  const tech = $('#tech').value, words = $('#look').value.trim().toLowerCase().split(/\s+/)
+  const shown = cards.filter(({ p }) => { const about = [p.name, p.category, p.text, ...p.stack].join(' ').toLowerCase(); return (!category || p.category === category) && (!tech || p.stack.includes(tech)) && words.every(w => about.includes(w)) })
+  const whole = all || category || tech || words[0], list = whole ? shown : shown.slice(0, FEW)
   chips.forEach(b => b.setAttribute('aria-pressed', b.textContent === (category || 'All')))
-  $('#cards').replaceChildren(...shown.map(c => c.card))
-  $('#count').textContent = shown.length ? `${shown.length} project${shown.length === 1 ? '' : 's'}` : 'Nothing matches both. Try another technology.'
+  $('#cards').replaceChildren(...list.map(c => c.card))
+  $('#show-all').hidden = list.length === shown.length; $('#show-all').textContent = `Show all ${shown.length}`
+  $('#count').textContent = shown.length ? `${shown.length} project${shown.length === 1 ? '' : 's'}` : 'Nothing matches. Try fewer words or another technology.'
 }
 filter()
 
@@ -336,7 +364,7 @@ function facts(data, live) {
       h('div', {},
         c && own(c.url) ? box('Latest commit', h('p', {}, link([c.message, c.url])), h('p', { class: 'note' }, `${c.repo}, ${day(c.date)}`)) : [],
         box('Languages', h('div', { class: 'shares', 'aria-hidden': 'true' }, data.languages.map(([, v]) => h('i', { style: `flex:${v}` }))), h('ul', {}, data.languages.map(([n, v]) => row(n, `${v}%`)))),
-        box('Releases', data.releases.length ? h('ul', {}, data.releases.map(r => row(link([`${r.repo} ${r.tag}`, r.url]), day(r.date)))) : h('p', { class: 'note' }, 'None published on GitHub yet.')))),
+        data.releases.length ? box('Latest releases', h('ul', {}, data.releases.map(r => row(link([`${r.repo} ${r.tag}`, r.url]), day(r.date))))) : [])),
     h('p', { class: 'note', role: 'status' }, live ? `Read from GitHub at ${new Date(live.time).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}. It checks again every five minutes while this page is open. ` : "GitHub's live feed isn't answering, so this is the last saved copy. ",
       `Contributions, commits and languages were synced ${day(data.refreshed)}, ${data.refreshed.slice(11, 16)} UTC.`))
 }
@@ -365,7 +393,7 @@ setInterval(() => { if (!document.hidden) refresh() }, EVERY)
 
 // ---- theme, sections, command palette ---------------------------------------------------------------
 
-themed.push(gate($('#gate'), still, light).paint)
+load('mark').then(shape => mark($('#live-mark'), $('#drawn'), still, shape)).catch(() => {})  // the drawing stays if anything fails
 const retheme = () => themed.forEach(f => f())
 function toggle() { const t = light() ? 'dark' : 'light'; smoothly(() => { document.documentElement.dataset.theme = t; retheme() }); try { localStorage.setItem('theme', t) } catch {} }
 $('#theme').addEventListener('click', toggle)
@@ -374,12 +402,16 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change', retheme)
 const watcher = new IntersectionObserver(seen => { for (const e of seen) if (e.isIntersecting) document.querySelectorAll('.bar nav a').forEach(a => a.hash === `#${e.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) }, { rootMargin: '-45% 0px -50%' })
 document.querySelectorAll('main > section[id]').forEach(x => watcher.observe(x))
 
-const go = url => () => { if (url[0] === '#') { location.hash = url; document.querySelector(url)?.scrollIntoView() } else location.href = url }
+const go = url => () => { if (url[0] === '#') { history.pushState(null, '', url); visit(url.slice(1)) } else location.href = url }
+function menu(on) { $('#sections').classList.toggle('open', on); $('#menu').setAttribute('aria-expanded', on); $('#menu').textContent = on ? 'Close' : 'Menu' }
+$('#menu').addEventListener('click', () => menu($('#menu').getAttribute('aria-expanded') !== 'true'))
+$('#sections').addEventListener('click', e => { if (e.target.closest('a')) menu(false) })
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sections').classList.contains('open')) { menu(false); $('#menu').focus() } })
 const commands = [...[...document.querySelectorAll('.bar nav a')].map(a => [a.textContent, 'Section', go(a.hash)]), ...projects.featured.flatMap(p => [[p.name, 'Try the model', go(`#${p.id}`)], [p.action, 'Opens the real thing', go(p.url)]]),
   ...projects.more.filter(p => p.url).map(p => [p.name, p.category, go(p.url)]), ['Switch theme', 'Light or dark', toggle], ['View portfolio', 'Link', go('https://pre-portfolio-plum.vercel.app/')], ['GitHub', 'Link', go('https://github.com/Hariharaaa')], ['Email me', 'Link', go('mailto:harihara0328@gmail.com')]]
 const palette = $('#palette'), query = $('#query'), results = $('#results')
 let found = [], at = 0
-function mark() {
+function point() {
   [...results.children].forEach((li, i) => li.setAttribute('aria-selected', i === at && !!found.length))
   results.children[at]?.scrollIntoView({ block: 'nearest' })
   found.length ? query.setAttribute('aria-activedescendant', `r${at}`) : query.removeAttribute('aria-activedescendant')
@@ -388,8 +420,8 @@ function search() {
   const q = query.value.trim().toLowerCase()
   found = commands.filter(c => `${c[0]} ${c[1]}`.toLowerCase().includes(q)).sort((a, b) => b[0].toLowerCase().startsWith(q) - a[0].toLowerCase().startsWith(q))
   at = 0
-  results.replaceChildren(...found.length ? found.map((c, i) => h('li', { role: 'option', id: `r${i}`, onclick: () => run(i), onpointermove: () => { if (at !== i) { at = i; mark() } } }, c[0], h('span', {}, c[1]))) : [h('li', { class: 'none' }, 'Nothing found')])
-  mark()
+  results.replaceChildren(...found.length ? found.map((c, i) => h('li', { role: 'option', id: `r${i}`, onclick: () => run(i), onpointermove: () => { if (at !== i) { at = i; point() } } }, c[0], h('span', {}, c[1]))) : [h('li', { class: 'none' }, 'Nothing found')])
+  point()
 }
 function run(i) { palette.close(); found[i]?.[2]() }
 function openPalette() { query.value = ''; palette.showModal(); search() }
@@ -398,9 +430,9 @@ if (!/Mac|iP/.test(navigator.platform)) $('#palette-key').textContent = 'Ctrl K'
 addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.open ? palette.close() : openPalette() } })
 query.addEventListener('input', search)
 query.addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % (found.length || 1); mark() }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % (found.length || 1); point() }
   if (e.key === 'Enter') { e.preventDefault(); run(at) }
 })
 palette.addEventListener('click', e => { if (e.target === palette) palette.close() })
 
-if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' })  // sections are drawn after load
+if (location.hash) visit(decodeURIComponent(location.hash.slice(1)), 'instant')  // sections are drawn after load

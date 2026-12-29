@@ -10,20 +10,24 @@ from pathlib import Path
 
 from draw_activity import day, stamp, words
 from draw_brand import principles_words, toolkit_words
-from draw_projects import WIDE
+from draw_projects import COMPACT_WORDS, WIDE
 from draw_timeline import summary
 
 ROOT = Path(__file__).parent.parent
 PROJECTS = json.loads((ROOT / "data/projects.json").read_text())
 PROFILE = "https://github.com/Hariharaaa"
-HEIGHT = 'height="64"'
+SITE = "https://hariharaaa.github.io/Hariharaaa/"
 
 
-def picture(src, alt, mobile=True, img='width="100%"'):
+def picture(src, alt, mobile=True):
     """Desktop sources come first: GitHub drops the width condition when a visitor forces a theme."""
     cuts = [("(min-width: 641px) and ", ""), ("", "-mobile")] if mobile else [("", "")]
     sources = "".join(f'  <source media="{wide}(prefers-color-scheme: {theme})" srcset="assets/{src}{cut}-{theme}.svg">\n' for wide, cut in cuts for theme in ("dark", "light"))
-    return f'<picture>\n{sources}  <img src="assets/{src}-dark.svg" {img} alt="{escape(alt)}">\n</picture>'
+    return f'<picture>\n{sources}  <img src="assets/{src}-dark.svg" width="100%" alt="{escape(alt)}">\n</picture>'
+
+
+def plain(src, alt):
+    return f"<p>{picture(src, alt)}</p>\n"
 
 
 def mermaid(flow):
@@ -44,24 +48,23 @@ def fold(summary, name, flow=None):
     return f"<details>\n<summary>{summary}</summary>\n<br>\n\n{body}\n\n</details>\n"
 
 
+def links(p):
+    """What to open first, then the working model on the companion site, then the rest."""
+    out = [f"**[{p['action']}]({p['url']})**", f"[Interactive walkthrough]({SITE}#{p['id']})"] + [f"[{a}]({b})" for a, b in p["links"]]
+    return " · ".join(out) + f" &nbsp; <sub>{' · '.join(p['stack'])}</sub>\n\n"
+
+
 def featured():
-    """Wide artworks run across the page, square ones sit beside their text and swap sides."""
-    out, side = [], "right"
+    """Three projects get a poster each. The others share one, and keep to a paragraph."""
+    big, small = [], ""
     for p in PROJECTS["featured"]:
-        links = " · ".join([f"**[{p['action']}]({p['url']})**"] + [f"[{a}]({b})" for a, b in p["links"]])
-        claim = p["headline"].removeprefix(p["name"]).strip()  # the name is already above it, large
-        name = f'<h3>{picture("names/" + p["id"], p["name"], False, HEIGHT)}</h3>\n\n**{claim[0].upper() + claim[1:]}.**\n\n'
-        art = f'<p><a href="{p.get("cover", p["url"])}">%s</a></p>\n\n'
-        story = f"{p['problem']}\n\n{p['description']}\n\n{p['proof']}"
+        study = fold(f"<b>Case study</b>: {p['inside']}", p["id"], p["flow"])
         if p["id"] in WIDE:
-            body = name + art % picture("projects/" + p["id"], p["alt"]) + story + "\n\n"
+            play = fold(f"<b>Try it here</b>: {p['play'][0].lower() + p['play'][1:]}", p["id"] + "-play")
+            big.append(f'<p><a href="{p.get("cover", p["url"])}">{picture("projects/" + p["id"], p["alt"])}</a></p>\n\n**{p["headline"]}.** {p["description"]}\n\n{p["insight"]}\n\n' + links(p) + study + play)
         else:
-            side = "left" if side == "right" else "right"
-            body = art % picture("projects/" + p["id"], p["alt"], False, f'align="{side}" width="410"') + name + story + '<br clear="all">\n\n'
-        out.append(body + f"{links} &nbsp; <sub>{' · '.join(p['stack'])}</sub>\n\n"
-                   + fold(f"<b>Case study</b>: {p['inside']}", p["id"], p["flow"])
-                   + (fold(f"<b>Try it here</b>: {p['play'][0].lower() + p['play'][1:]}", p["id"] + "-play") if "play" in p else ""))
-    return "\n---\n\n".join(out)
+            small += f'**{p["headline"]}.** {p["description"]} {p["insight"]}\n\n' + links(p) + study + "\n"
+    return "\n---\n\n".join(big + [f'<p><a href="{SITE}#work">{picture("projects/compact", COMPACT_WORDS)}</a></p>\n\n{small}'])
 
 
 def more():
@@ -84,22 +87,22 @@ def link(url, label):
 
 
 def activity(data):
+    """Only what GitHub reported. A list with nothing in it is left out, heading and all."""
     repo = lambda name: link(f"{PROFILE}/{name}", name)
-    out = picture("generated/activity", words(data)) + "\n\n"
+    out = [plain("generated/activity", words(data)).strip()]
     if data["commits"]:
-        first = data["commits"][0]
-        out += f'<b>Latest public commit</b><br>{link(first["url"], first["message"])}<br>{repo(first["repo"])}, {day(first["date"], True)}\n\n'
-    if data["commits"][1:]:
-        out += "<b>Before that</b>\n<ul>\n" + "".join(f'<li>{day(c["date"])}, {repo(c["repo"])}: {link(c["url"], c["message"])}</li>\n' for c in data["commits"][1:]) + "</ul>\n\n"
-    out += f'<b>Recently active</b><br>{" · ".join(repo(r["repo"]) for r in data["recent"])}\n\n<b>Releases</b><br>'
-    out += "<br>".join(f'{link(r["url"], r["tag"])}, {repo(r["repo"])}, {day(r["date"], True)}' for r in data["releases"]) or "None published on GitHub yet."
-    return out + f"\n\n<sub>{stamp(data)}. Checked every hour and saved when something changes, or once a day when nothing does.</sub>\n"
+        out.append("<b>Latest public commits</b>\n<ul>\n" + "".join(f'<li>{day(c["date"])}, {repo(c["repo"])}: {link(c["url"], c["message"])}</li>\n' for c in data["commits"]) + "</ul>")
+    if data["recent"]:
+        out.append(f'<b>Recently active</b><br>{" · ".join(repo(r["repo"]) for r in data["recent"])}')
+    if data["releases"]:
+        out.append("<b>Latest releases</b><br>" + "<br>".join(f'{link(r["url"], r["tag"])}, {repo(r["repo"])}, {day(r["date"], True)}' for r in data["releases"]))
+    return "\n\n".join(out + [f"<sub>{stamp(data)}. Checked every hour and saved when something changes, or once a day when nothing does. This is a record of past work, not a sign that I'm online.</sub>\n"])
 
 
 def fill(readme, data=None):
     data = data or json.loads((ROOT / "data/activity.json").read_text())
-    for name, body in (("projects", featured()), ("more", more()), ("principles", picture("principles/principles", principles_words()) + "\n"), ("achievements", picture("timeline/timeline", summary()) + "\n"),
-                       ("toolkit", picture("toolkit/toolkit", toolkit_words()) + "\n"), ("activity", activity(data))):
+    for name, body in (("projects", featured()), ("more", more()), ("principles", plain("principles/principles", principles_words())), ("achievements", plain("timeline/timeline", summary())),
+                       ("toolkit", plain("toolkit/toolkit", toolkit_words())), ("activity", activity(data))):
         pattern = re.compile(rf"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)", re.S)
         readme, hits = pattern.subn(lambda m: m[1] + body + m[2], readme)
         if hits != 1:

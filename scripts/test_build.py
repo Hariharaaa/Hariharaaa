@@ -1,7 +1,7 @@
 """python3 -m unittest discover -s scripts"""
 import unittest
 
-from build_readme import link
+from build_readme import activity, link
 from build_site import to_html
 
 
@@ -12,6 +12,13 @@ class Build(unittest.TestCase):
         for url in ("https://example.com/", "https://github.com/HariharaaaX/x", "javascript:alert(1)"):
             with self.assertRaises(ValueError):
                 link(url, "x")
+
+    def test_empty_lists_are_left_out(self):
+        data = {"refreshed": "2026-12-29T04:01Z", "total": 0, "repos": 0, "stars": 0, "languages": [], "days": [], "commits": [], "recent": [], "releases": []}
+        for heading in ("Latest public commits", "Recently active", "Latest releases"):
+            self.assertNotIn(heading, activity(data))
+        data["releases"] = [{"tag": "v1", "repo": "x", "url": "https://github.com/Hariharaaa/x/releases/v1", "date": "2026-12-01"}]
+        self.assertIn("Latest releases", activity(data))
 
     def test_case_study_markup(self):
         self.assertEqual(to_html("**Bold** & <i>\n\nList:\n- one\n- two"),

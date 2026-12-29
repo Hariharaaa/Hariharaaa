@@ -2,7 +2,6 @@
 
 assets/generated/ is not touched here: that folder belongs to scripts/update_activity.py.
 """
-import json
 from pathlib import Path
 
 import draw_brand as brand
@@ -19,8 +18,6 @@ def main():
     files = {f"projects/{file}": body for file, body in projects.artworks().items()}
     for theme in brand.THEMES:
         files |= {f"{name}-{theme}.svg": draw(theme) for name, draw in DRAWINGS.items()}
-        for p in json.loads((ROOT / "data/projects.json").read_text())["featured"]:
-            files[f"names/{p['id']}-{theme}.svg"] = brand.name(theme, p["name"])
     for file, body in files.items():
         path = ASSETS / file
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -5,48 +5,36 @@ Images: desktop sources come first, because GitHub drops the width condition whe
 More in docs/MAINTAINING.md
 -->
 
-<picture>
+<p><picture>
   <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
   <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/hero/hero-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero/hero-mobile-light.svg">
   <img src="assets/hero/hero-dark.svg" width="100%" alt="Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer, Founder. AI reads and explains. Code you can check makes the call.">
-</picture>
+</picture></p>
 
-[Work](#user-content-work) · [Principles](#user-content-principles) · [Recognition](#user-content-recognition) · [Experience](#user-content-experience) · [Toolkit](#user-content-toolkit) · [Activity](#user-content-activity) · [Contact](#user-content-contact)
+I design and build AI systems end to end, from the model behind them to the screen someone relies on. I'm a computer science student in Chennai and the founder of WebReel Studio and Valter.ai. Most of my work is in fintech, climate and privacy.
 
-I'm a computer science student in Chennai, India, and the founder of WebReel Studio and Valter.ai. I build across AI systems, fintech, climate technology, developer infrastructure and privacy.
+I'm drawn to problems where a wrong answer costs something: someone's savings, relief money before a hurricane, a pilot cleared to fly. So I split the job. AI reads and explains. The decision belongs to code that anyone can check.
 
-Most of my work sits where a wrong answer costs something: relief money sent before a hurricane lands, a pilot cleared to fly, someone's savings. AI helps people see what is going on there. It doesn't get to decide.
+**[View interactive portfolio](https://hariharaaa.github.io/Hariharaaa/)** · **[Explore selected work](#user-content-selected-work)** · **[Contact me](#user-content-contact)**
 
-**[Open the interactive version](https://hariharaaa.github.io/Hariharaaa/)** to try a working model of each project and see my GitHub activity.
-
-## Work
+## Selected work
 
 <!-- projects:start -->
-<h3><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/names/vantage-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/names/vantage-light.svg">
-  <img src="assets/names/vantage-dark.svg" height="64" alt="Vantage">
-</picture></h3>
-
-**Won the SEBI Jury Award at Global Fintech Fest 2026.**
-
 <p><a href="https://vantage-portfolio.netlify.app/"><picture>
   <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/projects/vantage-dark.svg">
   <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/projects/vantage-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/vantage-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/vantage-mobile-light.svg">
-  <img src="assets/projects/vantage-dark.svg" width="100%" alt="Vantage: a hundred lines run from three funds to thirteen companies. Twelve of them, from all three funds, end in the same bank.">
+  <img src="assets/projects/vantage-dark.svg" width="100%" alt="Vantage, SEBI Jury Award at Global Fintech Fest 2026. A hundred lines run from three funds to thirteen companies. Six, then three, then three more end in the same bank: 12 percent of the money, held three ways.">
 </picture></a></p>
 
-Own three mutual funds and you may own the same bank three times without seeing it.
+**Vantage won the SEBI Jury Award at Global Fintech Fest 2026.** Own three mutual funds and you may own the same bank three times without seeing it. Vantage opens each fund, lists the companies inside, and adds up every route your money takes to the same one.
 
-Portfolio intelligence for Indian retail investors. It looks through every fund to the companies underneath and shows where you hold the same stock more than once.
+Gemini explains the numbers and is never allowed to calculate them. Every score is published arithmetic you can redo by hand.
 
-Gemini explains the numbers. It is never allowed to calculate them.
-
-**[Explore Vantage](https://vantage-portfolio.netlify.app/)** · [Code](https://github.com/Hariharaaa/Vantage) &nbsp; <sub>Next.js · TypeScript · Gemini · Puppeteer</sub>
+**[Explore Vantage](https://vantage-portfolio.netlify.app/)** · [Interactive walkthrough](https://hariharaaa.github.io/Hariharaaa/#vantage) · [Code](https://github.com/Hariharaaa/Vantage) &nbsp; <sub>Next.js · TypeScript · Gemini · Puppeteer</sub>
 
 <details>
 <summary><b>Case study</b>: look-through, step by step</summary>
@@ -120,29 +108,19 @@ flowchart LR
 
 ---
 
-<h3><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/names/yonder-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/names/yonder-light.svg">
-  <img src="assets/names/yonder-dark.svg" height="64" alt="Yonder">
-</picture></h3>
-
-**Holds 640 billion stars and stores none of them.**
-
 <p><a href="https://yonder-the-space.vercel.app"><picture>
   <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/projects/yonder-dark.svg">
   <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/projects/yonder-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/yonder-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/yonder-mobile-light.svg">
-  <img src="assets/projects/yonder-dark.svg" width="100%" alt="Yonder: a slowly turning galaxy. A lander flies from one planet to another, and one star is checked in the browser and on the blockchain.">
+  <img src="assets/projects/yonder-dark.svg" width="100%" alt="Yonder: a planet&#x27;s surface is worked out line by line as a scan crosses its bare grid, while a lander passes in orbit. 640 billion stars, none of them stored.">
 </picture></a></p>
 
-Most game worlds ask you to trust a server. This one you can check.
+**Yonder holds 640 billion stars and stores none of them.** A space game that runs in the browser: fly a lander between planets, dock with a spinning station, plant your flag on a star. Every star, planet and orbit is worked out from its coordinates.
 
-A space game that runs in the browser. Fly a lander between planets, dock with a spinning station and plant your flag on a star.
+The browser and the blockchain run the same code, so you can pick any star and ask the chain whether it agrees.
 
-It runs the same code as the blockchain, so any star can be checked against the chain.
-
-**[Play Yonder](https://yonder-the-space.vercel.app)** &nbsp; <sub>Three.js · TypeScript · Gno · WebAssembly</sub>
+**[Play Yonder](https://yonder-the-space.vercel.app)** · [Interactive walkthrough](https://hariharaaa.github.io/Hariharaaa/#yonder) &nbsp; <sub>Three.js · TypeScript · Gno · WebAssembly</sub>
 
 <details>
 <summary><b>Case study</b>: a universe you can recompute</summary>
@@ -207,26 +185,18 @@ Find the star for your name, then ask the chain about it. Your browser and a nod
 ---
 
 <p><a href="https://levee-pi.vercel.app/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/levee-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/projects/levee-light.svg">
-  <img src="assets/projects/levee-dark.svg" align="left" width="410" alt="LEVee, replayed with sandbox money: three rules pass while a hurricane is still at sea, and four responders on the coast are paid 53 hours before landfall.">
+  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/projects/levee-dark.svg">
+  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/projects/levee-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/levee-mobile-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/levee-mobile-light.svg">
+  <img src="assets/projects/levee-dark.svg" width="100%" alt="LEVee, Hurricane Helene replayed: three rules pass while the storm is 53 hours from landfall, and simulated payouts on PayPal&#x27;s sandbox reach four responders on the coast.">
 </picture></a></p>
 
-<h3><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/names/levee-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/names/levee-light.svg">
-  <img src="assets/names/levee-dark.svg" height="64" alt="LEVee">
-</picture></h3>
+**LEVee pays responders up to 72 hours before landfall.** Relief money usually arrives after the storm. LEVee collects pledges once, watches the forecast, and pays vetted local groups while there is still time to use the money.
 
-**Pays responders up to 72 hours before landfall.**
+Claude agents advise, and only published rules can move money. Three of them have to pass at once. It runs on PayPal's sandbox, so no real money has moved.
 
-Relief money usually arrives after the storm, when it can no longer help people prepare.
-
-Donors pledge once. When a hurricane is forecast, vetted local groups are paid while there is still time to use the money.
-
-Claude agents advise. Only published rules can move money, on PayPal's sandbox.<br clear="all">
-
-**[Watch LEVee](https://youtu.be/SCKDH2wnVVg)** · [Website](https://levee-pi.vercel.app/) · [Code](https://github.com/Hariharaaa/LEVee) &nbsp; <sub>Next.js · TypeScript · Claude · PayPal</sub>
+**[Watch LEVee](https://youtu.be/SCKDH2wnVVg)** · [Interactive walkthrough](https://hariharaaa.github.io/Hariharaaa/#levee) · [Website](https://levee-pi.vercel.app/) · [Code](https://github.com/Hariharaaa/LEVee) &nbsp; <sub>Next.js · TypeScript · Claude · PayPal</sub>
 
 <details>
 <summary><b>Case study</b>: from forecast to payment</summary>
@@ -298,27 +268,17 @@ flowchart TB
 
 ---
 
-<p><a href="https://kavrix-blond.vercel.app/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/kavrix-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/projects/kavrix-light.svg">
-  <img src="assets/projects/kavrix-dark.svg" align="right" width="410" alt="Kavrix, simulated: seen from a drone, a crowd packs together. Contour lines show density, and one marks where the crush risk turns high.">
+<p><a href="https://hariharaaa.github.io/Hariharaaa/#work"><picture>
+  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/projects/compact-dark.svg">
+  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/projects/compact-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/compact-mobile-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/compact-mobile-light.svg">
+  <img src="assets/projects/compact-dark.svg" width="100%" alt="Three more. Kavrix: contour lines over a simulated crowd mark where the crush risk turns high. Finotch: the MacBook notch opens into synced lyrics, the next meeting and a focus timer. Dusk: health signals stay above a line, and only the answer, fit for duty, and a fingerprint go public.">
 </picture></a></p>
 
-<h3><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/names/kavrix-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/names/kavrix-light.svg">
-  <img src="assets/names/kavrix-dark.svg" height="64" alt="Kavrix">
-</picture></h3>
+**Kavrix warns officers as a crowd turns dangerous.** It counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100. Built by a team of four for CipherCop 2026, on recorded footage with simulated drones. Everyone who isn't on a consented watchlist is pixelated, and each run is signed so tampering shows.
 
-**Warns officers as a crowd turns dangerous.**
-
-A crowd crush is hard to see from the ground until it has started.
-
-Kavrix counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100.
-
-Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.<br clear="all">
-
-**[Explore Kavrix](https://kavrix-blond.vercel.app/)** · [Code](https://github.com/Hariharaaa/Kavrix) &nbsp; <sub>Python · YOLOv8 · FastAPI · React</sub>
+**[Explore Kavrix](https://kavrix-blond.vercel.app/)** · [Interactive walkthrough](https://hariharaaa.github.io/Hariharaaa/#kavrix) · [Code](https://github.com/Hariharaaa/Kavrix) &nbsp; <sub>Python · YOLOv8 · FastAPI · React</sub>
 
 <details>
 <summary><b>Case study</b>: early warnings, private faces, signed evidence</summary>
@@ -353,31 +313,9 @@ flowchart TB
 
 </details>
 
----
+**Finotch turns the MacBook notch into something useful.** Hover, and it opens: music with synced lyrics, calendar, tasks, a focus timer and a shelf for files. It's a real product, with a 7-day free trial, a one-time price and its own license server. There is no window and no Dock icon, and your music, calendar and tasks stay on the Mac.
 
-<h3><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/names/finotch-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/names/finotch-light.svg">
-  <img src="assets/names/finotch-dark.svg" height="64" alt="Finotch">
-</picture></h3>
-
-**Turns the MacBook notch into something useful.**
-
-<p><a href="https://finotch.vercel.app/"><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/projects/finotch-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/projects/finotch-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/finotch-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/projects/finotch-mobile-light.svg">
-  <img src="assets/projects/finotch-dark.svg" width="100%" alt="Finotch: the MacBook notch opens into music with synced lyrics, a focus timer and today&#x27;s calendar, then closes with the countdown still showing.">
-</picture></a></p>
-
-The notch is dead space on a screen you look at all day.
-
-A Mac app that opens when you hover the notch: music with synced lyrics, calendar, tasks, a focus timer and a shelf for files.
-
-A real product, with a 7-day free trial, a one-time price and its own license server.
-
-**[Try Finotch](https://finotch.vercel.app/)** · [Guide](https://finotch.vercel.app/guide.html) &nbsp; <sub>Swift · SwiftUI · Core Animation · Razorpay</sub>
+**[Try Finotch](https://finotch.vercel.app/)** · [Interactive walkthrough](https://hariharaaa.github.io/Hariharaaa/#finotch) · [Guide](https://finotch.vercel.app/guide.html) &nbsp; <sub>Swift · SwiftUI · Core Animation · Razorpay</sub>
 
 <details>
 <summary><b>Case study</b>: what lives in the notch</summary>
@@ -407,29 +345,9 @@ macOS 14 or later, on Apple Silicon and Intel.
 
 </details>
 
----
+**Dusk shows a worker is fit for duty, not their health data.** Privacy-preserving readiness screening, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech. Code decides the result, Claude only writes the briefing, and no scores go on the blockchain.
 
-<p><a href="https://dusk-proj.netlify.app/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dusk-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/projects/dusk-light.svg">
-  <img src="assets/projects/dusk-dark.svg" align="left" width="410" alt="Dusk: voice, tremor and reaction signals stay above a horizon line. Below it, only the answer, fit for duty, and a fingerprint of the record go public.">
-</picture></a></p>
-
-<h3><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/names/dusk-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/names/dusk-light.svg">
-  <img src="assets/names/dusk-dark.svg" height="64" alt="Dusk">
-</picture></h3>
-
-**Shows a worker is fit for duty, not their health data.**
-
-Some jobs need proof that a person is fit to work today. Handing over their health data is the wrong way to give it.
-
-A check before the shift, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech.
-
-Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.<br clear="all">
-
-**[Explore Dusk](https://dusk-proj.netlify.app/)** · [Code](https://github.com/Hariharaaa/DUSK) &nbsp; <sub>Python · React · Claude · Midnight</sub>
+**[Explore Dusk](https://dusk-proj.netlify.app/)** · [Interactive walkthrough](https://hariharaaa.github.io/Hariharaaa/#dusk) · [Code](https://github.com/Hariharaaa/DUSK) &nbsp; <sub>Python · React · Claude · Midnight</sub>
 
 <details>
 <summary><b>Case study</b>: what stays private, what goes public</summary>
@@ -464,6 +382,7 @@ flowchart TB
 Built for Midnight's test networks. It is a screening tool, not a medical diagnosis.
 
 </details>
+
 <!-- projects:end -->
 
 <br>
@@ -507,81 +426,75 @@ Built for Midnight's test networks. It is a screening tool, not a medical diagno
 </details>
 <!-- more:end -->
 
-## Principles
+## How I build
 
-**AI assists, rules decide.** Models read, summarise and propose. Anything that moves money or clears a person for work runs on published rules.
-
-**Private, and still verifiable.** Dusk keeps health scores off the blockchain. Kavrix pixelates everyone who isn't on a consented watchlist. Both leave a record that shows tampering.
-
-**Products need design and engineering.** Clear screens, plain errors, and limits stated where you'll read them.
-
-**Complex systems should stay understandable.** Every case study above has a diagram, and says so when data is synthetic, a drone is simulated or money is on a test network.
+One rule runs through all of it: a model may read, summarise and propose, but it never gets the last word on money or people. The rest follows from that. Private data stays private and the result can still be verified. Limits are stated where you'll read them, including when data is synthetic, a drone is simulated or money is on a test network.
 
 <!-- principles:start -->
-<picture>
+<p><picture>
   <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/principles/principles-dark.svg">
   <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/principles/principles-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/principles/principles-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/principles/principles-mobile-light.svg">
   <img src="assets/principles/principles-dark.svg" width="100%" alt="Who makes the call. Vantage. What AI does: Gemini explains the result. What makes the call: Published arithmetic. How you check it: Redo any score by hand. LEVee. What AI does: Claude agents read forecasts. What makes the call: Three fixed rules. How you check it: Receipts release the rest. Kavrix. What AI does: Vision models score the crowd. What makes the call: An officer confirms. How you check it: Every run is signed. Dusk. What AI does: Claude writes the briefing. What makes the call: An average of 60 or more. How you check it: A public fingerprint. Yonder. What AI does: No part in the numbers. What makes the call: One set of code. How you check it: Ask the blockchain.">
-</picture>
+</picture></p>
 <!-- principles:end -->
 
 ## Recognition
 
 <!-- achievements:start -->
-<picture>
+<p><picture>
   <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/timeline/timeline-dark.svg">
   <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/timeline/timeline-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline/timeline-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/timeline/timeline-mobile-light.svg">
   <img src="assets/timeline/timeline-dark.svg" width="100%" alt="Timeline. Jul 2026: Codex Nightline, participant, CodexNightline. Sep 2026: Midnight Builder Challenge, milestone completed, FullMoon. Sep 2026: SEBI Jury Award, award recipient, Vantage. Dec 2026: CipherCop 2026, project submitted, Kavrix. Dec 2026: DATANYX&#x27;26, participant, Sakshyam. Dec 2026: Gnome Tavern Hackathon, participant, Yonder.">
-</picture>
+</picture></p>
 <!-- achievements:end -->
 
 ## Experience
 
-**Founder**
+**Founder, WebReel Studio**<br>
+A freelance studio I run end to end, from websites and mobile apps to branding and delivery.
 
-- **WebReel Studio**: a freelance studio I run end to end, from websites and mobile apps to branding and delivery
-- **Valter.ai**: an AI stock intelligence platform for research and portfolio analytics
+**Founder, Valter.ai**<br>
+An AI stock intelligence platform for research and portfolio analytics.
 
-**Internships**
+**AI Intern, Skilleareum**<br>
+Agentic AI workflows and decentralized gamification, lifting engagement 20%.
 
-- **AI Intern, Skilleareum**: agentic AI workflows and decentralized gamification, lifting engagement 20%
-- **Web Development Intern, Centaur Digital / TANSI**: production web systems, with process efficiency up 40%
+**Web Development Intern, Centaur Digital / TANSI**<br>
+Production web systems, with process efficiency up 40%.
 
-**Credentials**
-
+**Certifications**<br>
 AWS Certified Cloud Practitioner · Cisco CCNA · ServiceNow Creator Studio · JLPT N5 Japanese
 
 ## Toolkit
 
 <!-- toolkit:start -->
-<picture>
+<p><picture>
   <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/toolkit/toolkit-dark.svg">
   <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/toolkit/toolkit-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit/toolkit-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/toolkit/toolkit-mobile-light.svg">
-  <img src="assets/toolkit/toolkit-dark.svg" width="100%" alt="Toolkit. Languages: Python, TypeScript, Swift, JavaScript, Dart, Rust. Frontend and mobile: Next.js, React, Tailwind, Flutter, Figma. Backend and databases: FastAPI, Flask, Node.js, PostgreSQL, Supabase. Artificial intelligence: Claude, Gemini, Hugging Face, MediaPipe, Streamlit. Cloud and infrastructure: AWS, Vercel, Docker, Firebase, GitHub Actions. Blockchain and payments: Stellar, Midnight, Ethereum, IPFS, PayPal.">
-</picture>
+  <img src="assets/toolkit/toolkit-dark.svg" width="100%" alt="Toolkit. Languages: Python, TypeScript, Swift, JavaScript, Dart, Rust. Frontend and mobile: Next.js, React, Tailwind, Flutter, Figma. Backend and databases: FastAPI, Flask, Node.js, Supabase, PostgreSQL. Artificial intelligence: Claude, Gemini, MediaPipe, Streamlit, Hugging Face. Cloud and infrastructure: AWS, Vercel, Docker, Firebase, GitHub Actions. Blockchain and payments: Stellar, Midnight, Ethereum, IPFS, PayPal.">
+</picture></p>
 <!-- toolkit:end -->
 
 ## Activity
 
 <!-- activity:start -->
-<picture>
+<p><picture>
   <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
   <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/generated/activity-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/generated/activity-mobile-light.svg">
   <img src="assets/generated/activity-dark.svg" width="100%" alt="303 public contributions in the past year, across 19 public repositories. Mostly TypeScript, JavaScript, Python. Synced 29 Dec 2026, 04:01 UTC.">
-</picture>
+</picture></p>
 
-<b>Latest public commit</b><br><a href="https://github.com/Hariharaaa/pre-portfolio/commit/20fa780f3d1871454c2fbe9e421d822eb6d63aa7">Restore Arial Bold for the hero heading and nav</a><br><a href="https://github.com/Hariharaaa/pre-portfolio">pre-portfolio</a>, 23 Dec 2026
-
-<b>Before that</b>
+<b>Latest public commits</b>
 <ul>
+<li>23 Dec, <a href="https://github.com/Hariharaaa/pre-portfolio">pre-portfolio</a>: <a href="https://github.com/Hariharaaa/pre-portfolio/commit/20fa780f3d1871454c2fbe9e421d822eb6d63aa7">Restore Arial Bold for the hero heading and nav</a></li>
 <li>5 Dec, <a href="https://github.com/Hariharaaa/Kavrix">Kavrix</a>: <a href="https://github.com/Hariharaaa/Kavrix/commit/5b0afb4e5a03708e2386149c014cbf8daca359b2">Add Kavrix project files</a></li>
 <li>3 Dec, <a href="https://github.com/Hariharaaa/Sakshyam">Sakshyam</a>: <a href="https://github.com/Hariharaaa/Sakshyam/commit/2cb9633b3896e234b1de304bfb361f6e553572db">Add Sakshyam prototype, README with screenshots, and demo video</a></li>
 <li>24 Nov, <a href="https://github.com/Hariharaaa/dryRun">dryRun</a>: <a href="https://github.com/Hariharaaa/dryRun/commit/ad84632389ce6cdd3b0724b3138195a49e35399c">Redesign, real NIFTY data, and friend leagues</a></li>
@@ -591,13 +504,11 @@ AWS Certified Cloud Practitioner · Cisco CCNA · ServiceNow Creator Studio · J
 
 <b>Recently active</b><br><a href="https://github.com/Hariharaaa/pre-portfolio">pre-portfolio</a> · <a href="https://github.com/Hariharaaa/Kavrix">Kavrix</a> · <a href="https://github.com/Hariharaaa/Sakshyam">Sakshyam</a> · <a href="https://github.com/Hariharaaa/dryRun">dryRun</a> · <a href="https://github.com/Hariharaaa/LEVee">LEVee</a>
 
-<b>Releases</b><br>None published on GitHub yet.
-
-<sub>Synced 29 Dec 2026, 04:01 UTC. Checked every hour and saved when something changes, or once a day when nothing does.</sub>
+<sub>Synced 29 Dec 2026, 04:01 UTC. Checked every hour and saved when something changes, or once a day when nothing does. This is a record of past work, not a sign that I'm online.</sub>
 <!-- activity:end -->
 
 ## Contact
 
 Building an AI product, a startup, or something open source where the details matter? Write to me.
 
-**[Email](mailto:harihara0328@gmail.com)** · **[Interactive version](https://hariharaaa.github.io/Hariharaaa/)** · **[Portfolio](https://pre-portfolio-plum.vercel.app/)** · **[WebReel Studio](https://webreelstudio.vercel.app/)** · **[LinkedIn](https://linkedin.com/in/harihara-srinivas-05798b333)**
+**[Email](mailto:harihara0328@gmail.com)** · **[Interactive portfolio](https://hariharaaa.github.io/Hariharaaa/)** · **[Personal site](https://pre-portfolio-plum.vercel.app/)** · **[WebReel Studio](https://webreelstudio.vercel.app/)** · **[LinkedIn](https://linkedin.com/in/harihara-srinivas-05798b333)**

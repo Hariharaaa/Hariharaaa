@@ -1,4 +1,4 @@
-// Everything drawn on a canvas: the mark in the hero, the contribution land, the star field and the crowd.
+// Everything drawn on a 2D canvas: the contribution land, the star field and the crowd.
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const hash = (x, y, k = 0) => { let n = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(k, 1274126177); n = Math.imul(n ^ (n >>> 13), 1103515245); return ((n ^ (n >>> 16)) >>> 0) / 4294967296 }
@@ -36,83 +36,10 @@ function fit(canvas) {
 }
 
 export const INK = {
-  dark: { plate: '#0a0b0d', ink: '#eceef0', mid: '#9ca2aa', faint: '#5b616a', accent: '#ff5a3c' },
-  light: { plate: '#f4f5f6', ink: '#14161a', mid: '#565c65', faint: '#9aa0a8', accent: '#cc3812' },
+  dark: { plate: '#08090b', ink: '#f5f5f7', mid: '#a1a1aa', faint: '#5d6068', accent: '#ff6846' },
+  light: { plate: '#f5f5f7', ink: '#111216', mid: '#55565e', faint: '#9a9ba3', accent: '#c93a14' },
 }
 const ink = light => INK[light() ? 'light' : 'dark']
-
-// ---- the mark: loose lines reach the first stem of the H, order leaves the second ----------------------
-
-export function gate(canvas, still, light) {
-  const COUNT = 46
-  let g, w, h, x0, xl, xr, cy, half, seen = true, last = 0, born = performance.now()
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 }
-  function size() {
-    ({ g, w, h } = fit(canvas))
-    const phone = w < 861, cx = phone ? w * .52 : w * .755, gap = phone ? w * .21 : clamp(w * .145, 130, 230)
-    xl = cx - gap / 2; xr = cx + gap / 2; x0 = phone ? -10 : w * .4; cy = h * (phone ? .5 : .5); half = Math.min(h * (phone ? .33 : .3), 230)
-    paint()
-  }
-  function paint(now = performance.now()) {
-    if (!g) return
-    const c = ink(light), t = still.matches ? 0 : now / 1000, age = still.matches ? 9 : (now - born) / 1000
-    const grow = (from, long) => ease(clamp((age - from) / long, 0, 1))
-    g.clearRect(0, 0, w, h)
-    const reading = grow(.3, 1.6), order = grow(1.9, 1.2), sway = half * .5
-    const fade = g.createLinearGradient(x0, 0, xl, 0); fade.addColorStop(0, c.mid + '00'); fade.addColorStop(.75, c.mid)
-    g.strokeStyle = fade; g.lineWidth = 1
-    for (let i = 0; i < COUNT; i++) {
-      const y = cy - half + 2 * half * i / (COUNT - 1)
-      g.globalAlpha = (.25 + .55 * Math.abs(Math.sin(i * 1.7))) * reading; g.beginPath()
-      for (let k = 0; k <= 44; k++) {
-        const x = x0 + (xl - x0) * k / 44, loose = (1 - k / 44) ** 1.25
-        let v = y + loose * sway * (noise(x / 170 - t * .11, i * .21, 5) * 1.25 + .55 * noise(x / 62 - t * .16, i * .33, 9))
-        if (mouse.on > .01) { const r = ((x - mouse.x) ** 2 + (v - mouse.y) ** 2) / 9000; if (r < 6) v += (v < mouse.y ? -1 : 1) * 34 * mouse.on * Math.exp(-r) * Math.min(1, loose * 3 + .12) }
-        k ? g.lineTo(x, v) : g.moveTo(x, v)
-      }
-      g.stroke()
-    }
-    // what follows from the call: straight, evenly spaced, in order
-    const out = g.createLinearGradient(xr, 0, w, 0); out.addColorStop(0, c.mid); out.addColorStop(1, c.mid + '22')
-    g.strokeStyle = out; g.globalAlpha = .75 * order; g.beginPath()
-    for (let i = 0; i < COUNT; i++) { const y = cy - half + 2 * half * i / (COUNT - 1); if (Math.abs(y - cy) > 7) { g.moveTo(xr, y); g.lineTo(xr + (w - xr) * order, y) } }
-    g.stroke()
-    // the dial and what circles it
-    const r = half * 1.42, cx = (xl + xr) / 2
-    g.globalAlpha = .5 * reading; g.strokeStyle = c.faint; g.beginPath()
-    for (let k = 0; k < 180; k++) { const a = k * Math.PI / 90, len = k % 15 ? 5 : 12; g.moveTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); g.lineTo(cx + (r + len) * Math.cos(a), cy + (r + len) * Math.sin(a)) }
-    g.stroke()
-    const a = t * .13 - .9; g.globalAlpha = reading; g.fillStyle = c.ink; g.beginPath(); g.arc(cx + (r + 3) * Math.cos(a), cy + (r + 3) * Math.sin(a), 3.5, 0, 7); g.fill()
-    // the two stems, then the crossbar
-    g.globalAlpha = 1; g.strokeStyle = c.ink; g.lineWidth = 1.6; g.beginPath()
-    for (const [x, s] of [[xl, grow(.1, 1.2)], [xr, grow(.35, 1.2)]]) for (let k = -2; k <= 2; k++) { g.moveTo(x + k * 6.5, cy - (half + 24) * s); g.lineTo(x + k * 6.5, cy + (half + 24) * s) }
-    g.stroke()
-    const bar = grow(1.5, .9)
-    if (bar) {
-      g.strokeStyle = c.accent; g.lineWidth = 5; g.beginPath(); g.moveTo(xl - 14, cy); g.lineTo(xl - 14 + (w - xl + 14) * bar, cy); g.stroke()
-      const p = (t * .22) % 1.6
-      if (!still.matches && p < 1 && age > 3) { const x = xl + (w - xl) * p; g.fillStyle = c.ink; g.globalAlpha = Math.sin(p * Math.PI); g.beginPath(); g.arc(x, cy, 5, 0, 7); g.fill() }
-    }
-    g.globalAlpha = 1
-  }
-  function loop(now) {
-    requestAnimationFrame(loop)
-    if (!seen || document.hidden || still.matches || now - last < 24) return
-    last = now; mouse.x += (mouse.tx - mouse.x) * .16; mouse.y += (mouse.ty - mouse.y) * .16; mouse.on += (mouse.want - mouse.on) * .08
-    paint(now)
-  }
-  canvas.parentElement.addEventListener('pointermove', e => {
-    const r = canvas.getBoundingClientRect(); mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top
-    if (mouse.on < .02) { mouse.x = mouse.tx; mouse.y = mouse.ty }
-    mouse.want = 1
-  })
-  canvas.parentElement.addEventListener('pointerleave', () => { mouse.want = 0 })
-  new ResizeObserver(size).observe(canvas)
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting }).observe(canvas)
-  still.addEventListener('change', () => paint())
-  requestAnimationFrame(loop)
-  return { paint: () => paint() }
-}
 
 // ---- half a year of days as ground you can look across or down on ------------------------------------------
 

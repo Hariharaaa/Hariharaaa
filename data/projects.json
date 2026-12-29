@@ -5,16 +5,15 @@
       "name": "Vantage",
       "category": "Fintech",
       "headline": "Vantage won the SEBI Jury Award at Global Fintech Fest 2026",
-      "problem": "Own three mutual funds and you may own the same bank three times without seeing it.",
-      "description": "Portfolio intelligence for Indian retail investors. It looks through every fund to the companies underneath and shows where you hold the same stock more than once.",
-      "proof": "Gemini explains the numbers. It is never allowed to calculate them.",
+      "description": "Own three mutual funds and you may own the same bank three times without seeing it. Vantage opens each fund, lists the companies inside, and adds up every route your money takes to the same one.",
+      "insight": "Gemini explains the numbers and is never allowed to calculate them. Every score is published arithmetic you can redo by hand.",
       "stack": ["Next.js", "TypeScript", "Gemini", "Puppeteer"],
       "action": "Explore Vantage",
       "url": "https://vantage-portfolio.netlify.app/",
       "links": [
         ["Code", "https://github.com/Hariharaaa/Vantage"]
       ],
-      "alt": "Vantage: a hundred lines run from three funds to thirteen companies. Twelve of them, from all three funds, end in the same bank.",
+      "alt": "Vantage, SEBI Jury Award at Global Fintech Fest 2026. A hundred lines run from three funds to thirteen companies. Six, then three, then three more end in the same bank: 12 percent of the money, held three ways.",
       "inside": "look-through, step by step",
       "play": "Spot the hidden overlap",
       "flow": {
@@ -41,14 +40,13 @@
       "name": "Yonder",
       "category": "Web3 and games",
       "headline": "Yonder holds 640 billion stars and stores none of them",
-      "problem": "Most game worlds ask you to trust a server. This one you can check.",
-      "description": "A space game that runs in the browser. Fly a lander between planets, dock with a spinning station and plant your flag on a star.",
-      "proof": "It runs the same code as the blockchain, so any star can be checked against the chain.",
+      "description": "A space game that runs in the browser: fly a lander between planets, dock with a spinning station, plant your flag on a star. Every star, planet and orbit is worked out from its coordinates.",
+      "insight": "The browser and the blockchain run the same code, so you can pick any star and ask the chain whether it agrees.",
       "stack": ["Three.js", "TypeScript", "Gno", "WebAssembly"],
       "action": "Play Yonder",
       "url": "https://yonder-the-space.vercel.app",
       "links": [],
-      "alt": "Yonder: a slowly turning galaxy. A lander flies from one planet to another, and one star is checked in the browser and on the blockchain.",
+      "alt": "Yonder: a planet's surface is worked out line by line as a scan crosses its bare grid, while a lander passes in orbit. 640 billion stars, none of them stored.",
       "inside": "a universe you can recompute",
       "play": "Take on three missions",
       "flow": {
@@ -73,9 +71,8 @@
       "name": "LEVee",
       "category": "Climate",
       "headline": "LEVee pays responders up to 72 hours before landfall",
-      "problem": "Relief money usually arrives after the storm, when it can no longer help people prepare.",
-      "description": "Donors pledge once. When a hurricane is forecast, vetted local groups are paid while there is still time to use the money.",
-      "proof": "Claude agents advise. Only published rules can move money, on PayPal's sandbox.",
+      "description": "Relief money usually arrives after the storm. LEVee collects pledges once, watches the forecast, and pays vetted local groups while there is still time to use the money.",
+      "insight": "Claude agents advise, and only published rules can move money. Three of them have to pass at once. It runs on PayPal's sandbox, so no real money has moved.",
       "stack": ["Next.js", "TypeScript", "Claude", "PayPal"],
       "action": "Watch LEVee",
       "url": "https://youtu.be/SCKDH2wnVVg",
@@ -84,7 +81,7 @@
         ["Website", "https://levee-pi.vercel.app/"],
         ["Code", "https://github.com/Hariharaaa/LEVee"]
       ],
-      "alt": "LEVee, replayed with sandbox money: three rules pass while a hurricane is still at sea, and four responders on the coast are paid 53 hours before landfall.",
+      "alt": "LEVee, Hurricane Helene replayed: three rules pass while the storm is 53 hours from landfall, and simulated payouts on PayPal's sandbox reach four responders on the coast.",
       "inside": "from forecast to payment",
       "play": "Explore the decision",
       "flow": {
@@ -113,16 +110,15 @@
       "name": "Kavrix",
       "category": "Public safety",
       "headline": "Kavrix warns officers as a crowd turns dangerous",
-      "problem": "A crowd crush is hard to see from the ground until it has started.",
-      "description": "Kavrix counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100.",
-      "proof": "Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.",
+      "description": "It counts people in drone footage and turns density and movement into a crush-risk score from 0 to 100. Built by a team of four for CipherCop 2026, on recorded footage with simulated drones.",
+      "insight": "Everyone who isn't on a consented watchlist is pixelated, and each run is signed so tampering shows.",
       "stack": ["Python", "YOLOv8", "FastAPI", "React"],
       "action": "Explore Kavrix",
       "url": "https://kavrix-blond.vercel.app/",
       "links": [
         ["Code", "https://github.com/Hariharaaa/Kavrix"]
       ],
-      "alt": "Kavrix, simulated: seen from a drone, a crowd packs together. Contour lines show density, and one marks where the crush risk turns high.",
+      "alt": "Kavrix: Warns officers as a crowd turns dangerous.",
       "inside": "early warnings, private faces, signed evidence",
       "flow": {
         "nodes": [
@@ -148,16 +144,15 @@
       "name": "Finotch",
       "category": "Mac apps",
       "headline": "Finotch turns the MacBook notch into something useful",
-      "problem": "The notch is dead space on a screen you look at all day.",
-      "description": "A Mac app that opens when you hover the notch: music with synced lyrics, calendar, tasks, a focus timer and a shelf for files.",
-      "proof": "A real product, with a 7-day free trial, a one-time price and its own license server.",
+      "description": "Hover, and it opens: music with synced lyrics, calendar, tasks, a focus timer and a shelf for files. It's a real product, with a 7-day free trial, a one-time price and its own license server.",
+      "insight": "There is no window and no Dock icon, and your music, calendar and tasks stay on the Mac.",
       "stack": ["Swift", "SwiftUI", "Core Animation", "Razorpay"],
       "action": "Try Finotch",
       "url": "https://finotch.vercel.app/",
       "links": [
         ["Guide", "https://finotch.vercel.app/guide.html"]
       ],
-      "alt": "Finotch: the MacBook notch opens into music with synced lyrics, a focus timer and today's calendar, then closes with the countdown still showing.",
+      "alt": "Finotch: The MacBook notch, put to work.",
       "inside": "what lives in the notch",
       "flow": {
         "nodes": [
@@ -178,16 +173,15 @@
       "name": "Dusk",
       "category": "Web3 and games",
       "headline": "Dusk shows a worker is fit for duty, not their health data",
-      "problem": "Some jobs need proof that a person is fit to work today. Handing over their health data is the wrong way to give it.",
-      "description": "A check before the shift, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech.",
-      "proof": "Code decides the result. Claude only writes the briefing, and no scores go on the blockchain.",
+      "description": "Privacy-preserving readiness screening, for jobs where a lapse is dangerous, like flying or surgery. Three short tests cover memory and reaction, steady hands, and speech.",
+      "insight": "Code decides the result, Claude only writes the briefing, and no scores go on the blockchain.",
       "stack": ["Python", "React", "Claude", "Midnight"],
       "action": "Explore Dusk",
       "url": "https://dusk-proj.netlify.app/",
       "links": [
         ["Code", "https://github.com/Hariharaaa/DUSK"]
       ],
-      "alt": "Dusk: voice, tremor and reaction signals stay above a horizon line. Below it, only the answer, fit for duty, and a fingerprint of the record go public.",
+      "alt": "Dusk: Privacy-preserving readiness screening.",
       "inside": "what stays private, what goes public",
       "flow": {
         "nodes": [

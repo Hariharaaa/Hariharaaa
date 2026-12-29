@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harihara Srinivas T</title>
-<meta name="description" content="AI systems engineer, full-stack developer and founder in Chennai, India. Six products as working models you can try, with their case studies and live GitHub activity.">
+<meta name="description" content="AI systems engineer, full-stack developer and founder in Chennai, India. Six products as working models you can try, with case studies and public GitHub activity.">
 <meta property="og:title" content="Harihara Srinivas T">
 <meta property="og:description" content="AI reads and explains. Code you can check makes the call.">
 <meta property="og:url" content="https://hariharaaa.github.io/Hariharaaa/">
@@ -23,49 +23,55 @@
 <a class="skip" href="#work">Skip to the work</a>
 
 <header class="bar">
-  <a class="mark" href="#top" aria-label="Back to top"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M7 4v32M11 4v32M29 4v32M33 4v32" stroke="currentColor" stroke-width="1.6"/><path d="M5 20h30" stroke="var(--accent)" stroke-width="3.4"/></svg></a>
-  <nav aria-label="Sections">
+  <a class="mark" href="#top" aria-label="Back to top"><svg viewBox="-280 -150 552 300" width="50" height="27" aria-hidden="true"><path d="M-246-140V140M-112-140V140M168 140V-117M-56 86A63 58.5 0 1 0 0 0A63 58.5 0 0 1 0-117H262" fill="none" stroke="currentColor" stroke-width="44"/><path d="M-222 0H-136" stroke="var(--accent)" stroke-width="44"/></svg></a>
+  <nav aria-label="Sections" id="sections">
     <a href="#work">Work</a>
     <a href="#all">Index</a>
     <a href="#principles">Principles</a>
     <a href="#recognition">Recognition</a>
-    <a href="#experience">Experience</a>
     <a href="#activity">Activity</a>
     <a href="#contact">Contact</a>
   </nav>
   <button class="find" id="open-palette" type="button" aria-haspopup="dialog"><span>Search</span> <kbd id="palette-key">⌘K</kbd></button>
   <button class="theme" id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sections">Menu</button>
 </header>
 
 <main id="top">
   <section class="hero">
-    <canvas id="gate" aria-hidden="true"></canvas>
+    <div class="mark-stage">
+      <img id="drawn" src="mark.svg" alt="" width="640" height="430" fetchpriority="high">
+      <canvas id="live-mark" role="img" aria-label="HST, three letters bent from bundles of steel wire. The crossbar of the H is orange."></canvas>
+    </div>
     <div class="intro">
-      <h1>Harihara Srinivas&nbsp;T</h1>
-      <p class="role">AI Systems Engineer / Full-Stack Developer / Founder</p>
+      <h1>Harihara <br>Srinivas&nbsp;T</h1>
+      <p class="role"><span>AI Systems Engineer /</span> <span>Full-Stack Developer /</span> <span>Founder</span></p>
       <p class="claim">AI reads and explains. <strong>Code you can check makes the call.</strong></p>
-      <p class="actions"><a class="button" href="#work">See the work</a> <a href="mailto:harihara0328@gmail.com">Write to me</a></p>
+      <p class="actions"><a class="button" href="#work">Explore selected work</a> <a href="mailto:harihara0328@gmail.com">Contact me</a></p>
     </div>
   </section>
 
   <section class="about-me">
-    <p>I'm a computer science student in Chennai, India, and the founder of WebReel Studio and Valter.ai. I build across AI systems, fintech, climate technology, developer infrastructure and privacy.</p>
+    <p>I design and build AI systems end to end, from the model behind them to the screen someone relies on.</p>
+    <p>I'm a computer science student in Chennai and the founder of WebReel Studio and Valter.ai, working mostly in fintech, climate and privacy. I'm drawn to problems where a wrong answer costs something, so I split the job: AI reads and explains, and the decision belongs to code that anyone can check.</p>
   </section>
 
   <section id="work" aria-labelledby="work-title">
-    <h2 id="work-title">Work</h2>
-    <p class="lead">Each project below is a small working model of the idea, with made-up numbers. The real product is one link away.</p>
+    <h2 id="work-title">Selected work</h2>
+    <p class="lead">Try the idea first. Each project is a small working model with made-up numbers, and the real product is one link away.</p>
     <div id="featured"><p class="lead">Loading. Everything here is also on <a href="https://github.com/Hariharaaa">my GitHub profile</a>.</p></div>
   </section>
 
   <section id="all" aria-labelledby="all-title">
     <h2 id="all-title">Index</h2>
     <div class="filters">
+      <label class="look">Search <input id="look" type="search" placeholder="Name, topic or technology" autocomplete="off" spellcheck="false"></label>
       <div class="chips" id="categories" role="group" aria-label="Category"></div>
       <label>Technology <select id="tech"><option value="">Any</option></select></label>
     </div>
     <p id="count" role="status"></p>
     <div id="cards"></div>
+    <button class="all" id="show-all" type="button"></button>
   </section>
 
   <section id="principles" aria-labelledby="principles-title">
@@ -77,16 +83,13 @@
   <section id="recognition" aria-labelledby="recognition-title">
     <h2 id="recognition-title">Recognition</h2>
     <ol id="timeline"></ol>
-  </section>
-
-  <section id="experience" aria-labelledby="experience-title">
-    <h2 id="experience-title">Experience</h2>
+    <h3 id="experience">Experience</h3>
     <ul class="rows">
       <li><span>Founder</span><b>WebReel Studio</b><span>A freelance studio, end to end: websites, mobile apps, branding and delivery</span></li>
       <li><span>Founder</span><b>Valter.ai</b><span>An AI stock intelligence platform for research and portfolio analytics</span></li>
       <li><span>AI Intern</span><b>Skilleareum</b><span>Agentic AI workflows and decentralized gamification, lifting engagement 20%</span></li>
       <li><span>Web Development Intern</span><b>Centaur Digital / TANSI</b><span>Production web systems, with process efficiency up 40%</span></li>
-      <li><span>Credentials</span><b>AWS, Cisco, ServiceNow, JLPT</b><span>AWS Certified Cloud Practitioner, Cisco CCNA, ServiceNow Creator Studio, JLPT N5 Japanese</span></li>
+      <li><span>Certifications</span><b>AWS, Cisco, ServiceNow, JLPT</b><span>AWS Certified Cloud Practitioner, Cisco CCNA, ServiceNow Creator Studio, JLPT N5 Japanese</span></li>
     </ul>
   </section>
 
