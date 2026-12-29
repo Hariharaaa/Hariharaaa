@@ -21,7 +21,7 @@ SITE = "https://hariharaaa.github.io/Hariharaaa/"
 
 def picture(src, alt, mobile=True):
     """Desktop sources come first: GitHub drops the width condition when a visitor forces a theme."""
-    cuts = [("(min-width: 641px) and ", ""), ("", "-mobile")] if mobile else [("", "")]
+    cuts = [("(min-width: 1100px) and ", ""), ("", "-mobile")] if mobile else [("", "")]
     sources = "".join(f'  <source media="{wide}(prefers-color-scheme: {theme})" srcset="assets/{src}{cut}-{theme}.svg">\n' for wide, cut in cuts for theme in ("dark", "light"))
     return f'<picture>\n{sources}  <img src="assets/{src}-dark.svg" width="100%" alt="{escape(alt)}">\n</picture>'
 

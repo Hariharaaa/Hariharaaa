@@ -22,6 +22,7 @@ In `README.md`, only the text between markers like `<!-- projects:start -->` and
 - One accent colour, for the point where a rule you can check makes the call, and for the award. `THEMES` in `scripts/draw_brand.py`, the top of `site/styles.css` and `INK` in `site/canvas.js` hold the same colours for dark and light.
 - Three projects get a poster each. Three more share one panel. Everything else goes in the longer list, so the page stays short.
 - Lettering in the drawings is stored as outlines in `scripts/glyphs.json`, because GitHub doesn't load fonts inside images. A missing character stops the build with a `KeyError`. The site uses Inter Tight, whose licence is in `site/fonts/OFL.txt`.
+- Each README drawing has a wide and a tall version. The tall one shows below 1100 pixels, because GitHub keeps its sidebar on tablets and leaves the README a narrow column.
 - Drawings move with CSS only. Each one is complete without its animation, and holds still when a visitor asks for reduced motion.
 
 Before you push, run `python3 scripts/validate.py`. Add `--links` to open every outside link too. No packages to install: it's all standard Python 3.9 or later.

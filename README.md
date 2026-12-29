@@ -6,8 +6,8 @@ More in docs/MAINTAINING.md
 -->
 
 <p><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/hero/hero-light.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/hero/hero-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero/hero-mobile-light.svg">
   <img src="assets/hero/hero-dark.svg" width="100%" alt="Harihara Srinivas T. AI Systems Engineer, Full-Stack Developer, Founder. AI reads and explains. Code you can check makes the call.">
@@ -23,8 +23,8 @@ I'm drawn to problems where a wrong answer costs something: someone's savings, r
 
 <!-- projects:start -->
 <p><a href="https://vantage-portfolio.netlify.app/"><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/projects/vantage-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/projects/vantage-light.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/vantage-dark.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/vantage-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/vantage-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/vantage-mobile-light.svg">
   <img src="assets/projects/vantage-dark.svg" width="100%" alt="Vantage, SEBI Jury Award at Global Fintech Fest 2026. A hundred lines run from three funds to thirteen companies. Six, then three, then three more end in the same bank: 12 percent of the money, held three ways.">
@@ -109,8 +109,8 @@ flowchart LR
 ---
 
 <p><a href="https://yonder-the-space.vercel.app"><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/projects/yonder-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/projects/yonder-light.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/yonder-dark.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/yonder-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/yonder-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/yonder-mobile-light.svg">
   <img src="assets/projects/yonder-dark.svg" width="100%" alt="Yonder: a planet&#x27;s surface is worked out line by line as a scan crosses its bare grid, while a lander passes in orbit. 640 billion stars, none of them stored.">
@@ -185,8 +185,8 @@ Find the star for your name, then ask the chain about it. Your browser and a nod
 ---
 
 <p><a href="https://levee-pi.vercel.app/"><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/projects/levee-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/projects/levee-light.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/levee-dark.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/levee-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/levee-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/levee-mobile-light.svg">
   <img src="assets/projects/levee-dark.svg" width="100%" alt="LEVee, Hurricane Helene replayed: three rules pass while the storm is 53 hours from landfall, and simulated payouts on PayPal&#x27;s sandbox reach four responders on the coast.">
@@ -269,8 +269,8 @@ flowchart TB
 ---
 
 <p><a href="https://hariharaaa.github.io/Hariharaaa/#work"><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/projects/compact-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/projects/compact-light.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/projects/compact-dark.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/projects/compact-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/compact-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/compact-mobile-light.svg">
   <img src="assets/projects/compact-dark.svg" width="100%" alt="Three more. Kavrix: contour lines over a simulated crowd mark where the crush risk turns high. Finotch: the MacBook notch opens into synced lyrics, the next meeting and a focus timer. Dusk: health signals stay above a line, and only the answer, fit for duty, and a fingerprint go public.">
@@ -432,8 +432,8 @@ One rule runs through all of it: a model may read, summarise and propose, but it
 
 <!-- principles:start -->
 <p><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/principles/principles-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/principles/principles-light.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/principles/principles-dark.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/principles/principles-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/principles/principles-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/principles/principles-mobile-light.svg">
   <img src="assets/principles/principles-dark.svg" width="100%" alt="Who makes the call. Vantage. What AI does: Gemini explains the result. What makes the call: Published arithmetic. How you check it: Redo any score by hand. LEVee. What AI does: Claude agents read forecasts. What makes the call: Three fixed rules. How you check it: Receipts release the rest. Kavrix. What AI does: Vision models score the crowd. What makes the call: An officer confirms. How you check it: Every run is signed. Dusk. What AI does: Claude writes the briefing. What makes the call: An average of 60 or more. How you check it: A public fingerprint. Yonder. What AI does: No part in the numbers. What makes the call: One set of code. How you check it: Ask the blockchain.">
@@ -444,8 +444,8 @@ One rule runs through all of it: a model may read, summarise and propose, but it
 
 <!-- achievements:start -->
 <p><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/timeline/timeline-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/timeline/timeline-light.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/timeline/timeline-dark.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/timeline/timeline-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline/timeline-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/timeline/timeline-mobile-light.svg">
   <img src="assets/timeline/timeline-dark.svg" width="100%" alt="Timeline. Jul 2026: Codex Nightline, participant, CodexNightline. Sep 2026: Midnight Builder Challenge, milestone completed, FullMoon. Sep 2026: SEBI Jury Award, award recipient, Vantage. Dec 2026: CipherCop 2026, project submitted, Kavrix. Dec 2026: DATANYX&#x27;26, participant, Sakshyam. Dec 2026: Gnome Tavern Hackathon, participant, Yonder.">
@@ -473,8 +473,8 @@ AWS Certified Cloud Practitioner · Cisco CCNA · ServiceNow Creator Studio · J
 
 <!-- toolkit:start -->
 <p><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/toolkit/toolkit-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/toolkit/toolkit-light.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/toolkit/toolkit-dark.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/toolkit/toolkit-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit/toolkit-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/toolkit/toolkit-mobile-light.svg">
   <img src="assets/toolkit/toolkit-dark.svg" width="100%" alt="Toolkit. Languages: Python, TypeScript, Swift, JavaScript, Dart, Rust. Frontend and mobile: Next.js, React, Tailwind, Flutter, Figma. Backend and databases: FastAPI, Flask, Node.js, Supabase, PostgreSQL. Artificial intelligence: Claude, Gemini, MediaPipe, Streamlit, Hugging Face. Cloud and infrastructure: AWS, Vercel, Docker, Firebase, GitHub Actions. Blockchain and payments: Stellar, Midnight, Ethereum, IPFS, PayPal.">
@@ -485,8 +485,8 @@ AWS Certified Cloud Practitioner · Cisco CCNA · ServiceNow Creator Studio · J
 
 <!-- activity:start -->
 <p><picture>
-  <source media="(min-width: 641px) and (prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
-  <source media="(min-width: 641px) and (prefers-color-scheme: light)" srcset="assets/generated/activity-light.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
+  <source media="(min-width: 1100px) and (prefers-color-scheme: light)" srcset="assets/generated/activity-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/generated/activity-mobile-light.svg">
   <img src="assets/generated/activity-dark.svg" width="100%" alt="305 public contributions in the past year, across 19 public repositories. Mostly TypeScript, JavaScript, Python. Synced 29 Dec 2026, 04:59 UTC.">
