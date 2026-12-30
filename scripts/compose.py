@@ -19,7 +19,7 @@ RENDERS, ART, STILLS = ROOT / "renders/workshop", ROOT / "art", ROOT / "renders/
 # Which moment a loop opens on, 0 to 1. That frame is also the still for visitors who asked for less motion, so it has to tell the story.
 OPENS = {"hero": .72, "ident": .70, "vantage": .72, "levee": .70, "treadle": .55, "finotch": .16, "dropwise": .30, "sakshyam": .80, "kavrix": .30, "vault": .30, "dusk": .85, "yonder": .30,
          "trustpay": .20, "dhrw": .50, "valtrix": .40, "disasterreliefrail": .56, "console": .80, "archive": .50, "stack": .60, "trophies": 0, "drafting": 0, "closing": 0}
-QUALITY = {"hero": 44, "closing": 44, "vantage": 41}  # AV1's constant quality: higher is smaller
+QUALITY = {"hero": 46, "vantage": 45, "closing": 49, "kavrix": 49, "treadle": 49, "stack": 49, "vault": 49, "drafting": 51}  # AV1's constant quality: higher is smaller. Fine parts start to smear above 50
 STILL = {"bed", "ram"}  # parts that a drawing moves by itself. They keep their transparency
 
 
@@ -69,7 +69,7 @@ def compose(folder):
         master = Path(room) / "master.mkv"
         run("-framerate", plan["rate"], "-i", f"{room}/%03d.png", "-filter_complex", f"[0]{GLOW}", "-c:v", "ffv1", master)
         run("-i", master, "-frames:v", 1, "-pix_fmt", "rgb24", still)
-        run("-i", master, "-c:v", "libsvtav1", "-preset", 3, "-crf", QUALITY.get(kind, 42), "-g", count, "-pix_fmt", "yuv420p10le", "-loop", 0, film)
+        run("-i", master, "-c:v", "libsvtav1", "-preset", 3, "-crf", QUALITY.get(kind, 47), "-g", count, "-pix_fmt", "yuv420p10le", "-loop", 0, film)
     return f"{name}: {count} frames, {film.stat().st_size / 1000:.0f} KB", name
 
 

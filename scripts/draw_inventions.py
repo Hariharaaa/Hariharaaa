@@ -231,7 +231,7 @@ def vault(T, phone=False):
         return panel(T, w, y + 4, f"{title}. {line}{VAULT_ALT}", out)
     w, h, x = 1200, 560, 60
     out = film(T, "vault", (0, 0, w, h), (1200, 640), (0, 40, 1200, 560)) + f'<rect width="{w}" height="{h}" fill="url(#left)"/>'
-    out += text("The Secure", x - 4, 250, 82, T.ink, "display") + text("Vault", x - 4, 332, 82, T.ink, "display") + para(line, x, 384, 350, 24, T.ink)[0]
+    out += "".join(text(word, x - 4, 196 + 82 * i, 82, T.ink, "display") for i, word in enumerate(title.split())) + para(line, x, 412, 350, 24, T.ink)[0]
     return panel(T, w, h, f"{title}. {line}{VAULT_ALT}", out, shade("left", ((0, a), (.30, a * .8), (.52, 0), (1, 0)), color=T.back))
 
 
@@ -421,7 +421,7 @@ def closing(T, phone=False):
         w, art, x, wide, y, step = 640, 800, 40, 560, 862, 100
         out = film(T, "closing-tall", (0, 0, w, art), (720, 1000), (0, 60, 720, 900))
         spots = [(x, y + i * step) for i in range(4)]
-        big, small, h = 36, 23, y + 4 * step - 18
+        big, small, h = 36, 23, y + 4 * step + 8
     else:
         w, art, h = 1200, 706, 930
         out = film(T, "closing", (0, 0, w, art), (1200, 720), (0, 7, 1200, 706))

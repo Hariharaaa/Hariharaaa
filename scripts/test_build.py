@@ -1,8 +1,10 @@
 """python3 -m unittest discover -s scripts"""
 import json
+import math
 import re
 import unittest
 
+import draw_stack
 from build_readme import PROJECTS, ROOT, activity, buttons, fill, keys, link, row
 from build_site import to_html
 
@@ -76,6 +78,14 @@ class Build(unittest.TestCase):
         names = {n["name"] for n in head["nodes"]}
         self.assertLessEqual(set(re.findall(r"layer: '([\w ]+)'", views)) | set(re.findall(r"\bby\.(\w+)", code)), names)
         self.assertEqual(int.from_bytes(model[8:12], "little"), len(model))
+
+    def test_stack_labels_use_the_films_camera(self):
+        """The label lines are worked out from the scene's own numbers, or they point past the layers."""
+        scene = (ROOT / "blender/workshop/places.py").read_text()
+        yaw, pitch, far, look, lens = map(float, re.search(r"STACK = dict\(yaw=(\S+), pitch=(\S+), far=(\S+), look=\(0, 0, (\S+)\), lens=(\S+)\)", scene).groups())
+        for name, a, b in (("yaw", yaw, math.degrees(draw_stack.YAW)), ("pitch", pitch, math.degrees(draw_stack.PITCH)), ("far", far, draw_stack.FAR), ("look", look, draw_stack.LOOK), ("lens", lens, draw_stack.LENS),
+                           ("gap", float(re.search(r"^GAP, CLOSED = (\S+),", scene, re.M)[1]), draw_stack.GAP)):
+            self.assertAlmostEqual(a, b, msg=name)
 
     def test_case_study_markup(self):
         self.assertEqual(to_html("**Bold** & <i>\n\nList:\n- one\n- two"),

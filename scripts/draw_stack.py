@@ -34,7 +34,7 @@ STACK = [
 ]
 SIZE = (820, 1040)  # of the film
 YAW, PITCH, FAR, LOOK, LENS = math.radians(33), math.radians(23), 15.4, 2.78, 62  # its camera, as in blender/workshop/places.py
-WIDE, DEEP, GAP = 3.0, 2.1, .850  # one layer, and the distance between two when the computer is open
+WIDE, DEEP, GAP = 3.0, 2.1, .700  # one layer, and the distance between two when the computer is open
 
 
 def words():
@@ -110,7 +110,7 @@ def mobile(T):
     out = film(T, "stack", (0, 0, w, art), SIZE) + f'<rect y="{n(art - 90)}" width="{w}" height="92" fill="url(#foot)"/>'
     seen = s.at({(0, 20): "opacity:0", (30, 78): "opacity:1", (88, 100): "opacity:0"})
     out += f"<g{seen}>" + "".join(badge(ends(i)[1][0] * k + 24, ends(i)[1][1] * k, i, 17) for i in range(8)) + "</g>"
-    y = art + 34
+    y = art + 64
     for i in range(8):
         more, y = group(T, i, 40, y, 27, 54, 292)
         out, y = out + more, y + 62

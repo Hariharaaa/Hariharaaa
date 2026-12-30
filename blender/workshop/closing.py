@@ -77,7 +77,8 @@ def closing(cut="wide"):
         iris = 1 - hold(.05, .15, .50, .64, t)
         heart = .28 + .72 * (1 - hold(.05, .16, .48, .64, t))
         core.at(Core.TURNS * ease(.02, .98, t), iris, .05 + .95 * heart + .04 * wave(t, 6) * heart, math.radians(60) * ease(.05, .95, t), -math.radians(48) * hold(.08, .30, .60, .92, t), [1] * 6, 1)
-        light["heart"].data.energy, light["plate"].data.energy = 300 * heart, 70
+        out = 1 - hold(.045, .125, .60, .84, t)  # how far the card is
+        light["heart"].data.energy, light["plate"].data.energy = 300 * heart, 70 * (1 - out if "tall" in cut else 1)  # there the card stands in this lamp, which would wash its words out
         light["top"].data.energy, light["scan"].data.energy = strong, 0
         # the arms look it over, one on each side
         for arm, home, stops, late in ((left, rest[0], first, 0), (right, rest[1], second, .03)):
@@ -90,7 +91,6 @@ def closing(cut="wide"):
             arm.reach(here, aim)
             arm.tool = tool
         # the card
-        out = 1 - hold(.045, .125, .60, .84, t)
         card.location.y = CARD_H / 2 - (CARD_H + .10) * (1 - out)
         S.show(card, out > .004)
         M.glow(head, 1.6 * hold(.57, .60, .83, .86, t))
