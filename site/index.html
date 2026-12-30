@@ -25,7 +25,7 @@
 <header class="bar">
   <a class="name" href="#top" aria-label="Back to top">Harihara Srinivas T</a>
   <nav aria-label="Sections" id="sections">
-    <a href="#missions">Missions</a>
+    <a href="#inventions">Inventions</a>
     <a href="#work">Models</a>
     <a href="#all">Index</a>
     <a href="#principles">Principles</a>
@@ -41,8 +41,8 @@
 <main id="top">
   <section class="hero" id="hero">
     <div class="world">
-      <div id="frame"><img id="drawn" alt="A miniature world on a machined metal ring: a coastal city under mountains, a hurricane out at sea and a spacecraft in orbit. Below it hang a machine with three gates and a network of glass sheets, joined by one orange line." width="1720" height="1600" fetchpriority="high"><script>drawn.src = `assets/hero/world-${(document.documentElement.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))}.webp`</script><noscript><img src="assets/hero/world-dark.webp" alt="" width="1720" height="1600"></noscript></div>
-      <canvas id="live" aria-hidden="true"></canvas>
+      <div id="frame"><img id="drawn" alt="The Intelligence Core: a round machine of titanium and brass in a cradle engraved Harihara Srinivas T. Its iris is open and an orange light glows inside." width="1440" height="1440" fetchpriority="high"><script>drawn.src = `assets/hero/core-${(document.documentElement.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))}.webp`</script><noscript><img src="assets/hero/core-dark.webp" alt="" width="1440" height="1440"></noscript></div>
+      <canvas id="live" aria-label="The Intelligence Core in 3D. Arrow keys turn it, I opens and closes the iris, E takes it apart."></canvas>
       <div id="marks" aria-hidden="true"></div>
     </div>
     <div class="intro">
@@ -53,14 +53,19 @@
         <p class="actions"><a class="button" href="#work">Explore selected work</a> <a href="mailto:harihara0328@gmail.com">Contact me</a></p>
       </div>
     </div>
-    <nav class="tour" aria-label="Places in the world">
-      <a href="#yonder" data-place="yonder"><b>Yonder</b> <span>Orbit</span></a>
-      <a href="#levee" data-place="levee"><b>LEVee</b> <span>Coast</span></a>
-      <a href="#principles" data-place="machine"><b>How I build</b> <span>Machine</span></a>
-      <a href="#vantage" data-place="vantage"><b>Vantage</b> <span>Network</span></a>
-      <a href="#kavrix" data-place="kavrix"><b>Kavrix</b> <span>Square</span></a>
-      <a href="#finotch" data-place="finotch"><b>Finotch</b> <span>Waterfront</span></a>
-      <a href="#dusk" data-place="dusk"><b>Dusk</b> <span>Dome</span></a>
+    <div class="switches" id="switches" hidden>
+      <button type="button" id="iris" aria-pressed="true"><i></i>Iris open</button>
+      <button type="button" id="apart" aria-pressed="false"><i></i>Taken apart</button>
+      <span class="note">Drag to turn it, or use the arrow keys</span>
+    </div>
+    <nav class="tour" aria-label="Parts of the core">
+      <a href="#principles" data-place="heart"><b>How I build</b> <span>The heart</span></a>
+      <a href="#vantage" data-place="vantage"><b>Vantage</b> <span>The gears</span></a>
+      <a href="#levee" data-place="levee"><b>LEVee</b> <span>The locks</span></a>
+      <a href="#dusk" data-place="dusk"><b>Dusk</b> <span>The iris</span></a>
+      <a href="#kavrix" data-place="kavrix"><b>Kavrix</b> <span>The bearing</span></a>
+      <a href="#yonder" data-place="yonder"><b>Yonder</b> <span>The rings</span></a>
+      <a href="#finotch" data-place="finotch"><b>Finotch</b> <span>The glass</span></a>
     </nav>
   </section>
 
@@ -69,14 +74,14 @@
     <p>I'm a computer science student in Chennai and the founder of WebReel Studio and Valter.ai, working mostly in fintech, climate and privacy. I'm drawn to problems where a wrong answer costs something, so I split the job: AI reads and explains, and the decision belongs to code that anyone can check.</p>
   </section>
 
-  <section id="missions" aria-labelledby="missions-title">
-    <h2 id="missions-title">Thirteen missions</h2>
-    <p class="lead">One film for each project, and each one shows what the project does.</p>
+  <section id="inventions" aria-labelledby="inventions-title">
+    <h2 id="inventions-title">The Invention Gallery</h2>
+    <p class="lead">Thirteen projects, thirteen machines. Each one shows what its project does.</p>
     <ul id="films"></ul>
   </section>
   <section id="work" aria-labelledby="work-title">
     <h2 id="work-title">Working models</h2>
-    <p class="lead">Try the idea first. Each project is a small working model with made-up numbers, and the real product is one link away.</p>
+    <p class="lead">Try the idea first. Each project is a small working model with made-up numbers. Its case study is underneath, and the real product is one link away.</p>
     <div id="featured"><p class="lead">Loading. Everything here is also on <a href="https://github.com/Hariharaaa">my GitHub profile</a>.</p></div>
   </section>
 

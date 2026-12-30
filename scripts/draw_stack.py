@@ -1,10 +1,9 @@
-"""The tools, in orbit round a bright core, and the same tools in groups underneath. Icons stay upright while they travel."""
+"""An industrial computer in eight layers, one for each kind of tool. The film takes it apart, the names stand beside their layers and never move."""
 import json
 import math
 from pathlib import Path
 
-from draw_activity import GLOW
-from draw_space import CYAN, GRAPHITE, LINE, NAVY, ORANGE, SPACE, TITAN, WHITE, label, panel, shade, stars
+from draw_workshop import ORANGE, WHITE, film, label, panel, shade
 from svgkit import Story, measure, n, text
 
 ICONS = json.loads((Path(__file__).parent / "icons.json").read_text())  # Simple Icons, CC0
@@ -28,17 +27,35 @@ STACK = [
     ("Frontend", [("react", "React.js"), ("nextdotjs", "Next.js"), ("html5", "HTML"), ("css", "CSS"), ("tailwindcss", "Tailwind CSS"), ("three", "Three.js")]),
     ("Backend", [("flask", "Flask"), ("fastapi", "FastAPI"), ("nodedotjs", "Node.js"), ("rest", "REST APIs")]),
     ("Mobile and desktop", [("flutter", "Flutter"), ("swift", "SwiftUI"), ("layers", "Core Animation")]),
-    ("AI and machine learning", [("claude", "Claude API"), ("googlegemini", "Gemini"), ("tree", "XGBoost"), ("shap", "SHAP"), ("agents", "AI Agents")]),
+    ("Artificial intelligence", [("claude", "Claude API"), ("googlegemini", "Gemini"), ("tree", "XGBoost"), ("shap", "SHAP"), ("agents", "AI Agents")]),
     ("Database and cloud", [("firebase", "Firebase"), ("supabase", "Supabase"), ("postgresql", "PostgreSQL"), ("amazonwebservices", "AWS"), ("vercel", "Vercel")]),
     ("Blockchain", [("stellar", "Stellar"), ("soroban", "Soroban"), ("midnight", "Midnight"), ("ethereum", "Ethereum"), ("ipfs", "IPFS")]),
-    ("Tools", [("git", "Git"), ("githubactions", "GitHub Actions"), ("docker", "Docker"), ("blender", "Blender"), ("figma", "Figma")]),
+    ("Engineering tools", [("git", "Git"), ("githubactions", "GitHub Actions"), ("docker", "Docker"), ("blender", "Blender"), ("figma", "Figma")]),
 ]
-INNER, MIDDLE, OUTER = ("python", "typescript", "swift", "javascript", "rust", "dart"), ("react", "claude", "nextdotjs", "flutter", "fastapi", "three", "nodedotjs", "googlegemini"), ("stellar", "postgresql", "docker", "midnight", "firebase", "vercel", "ethereum", "supabase", "figma", "githubactions", "blender")
-SWING = "cubic-bezier(.3642,0,.6358,1)"  # half a cosine: one of these sideways and one up and down make an ellipse
+SIZE = (820, 1040)  # of the film
+YAW, PITCH, FAR, LOOK, LENS = math.radians(33), math.radians(23), 15.4, 2.78, 62  # its camera, as in blender/workshop/places.py
+WIDE, DEEP, GAP = 3.0, 2.1, .850  # one layer, and the distance between two when the computer is open
 
 
 def words():
-    return "Tools I work with. " + " ".join(f"{group}: {', '.join(name for _, name in items)}." for group, items in STACK)
+    return "Tools I work with, as the layers of an industrial computer that comes apart and closes again. " + " ".join(f"{group}: {', '.join(name for _, name in items)}." for group, items in STACK)
+
+
+def spot(x, y, z):
+    """Where a point of the scene is in the film."""
+    eye = (FAR * math.sin(YAW) * math.cos(PITCH), -FAR * math.cos(YAW) * math.cos(PITCH), FAR * math.sin(PITCH))
+    side, up = (math.cos(YAW), math.sin(YAW), 0), (-math.sin(YAW) * math.sin(PITCH), math.cos(YAW) * math.sin(PITCH), math.cos(PITCH))
+    p = (x, y, z - LOOK)
+    dot = lambda a, b: sum(i * j for i, j in zip(a, b))
+    k = LENS / 36 * SIZE[1] / (FAR - dot(p, eye) / FAR)
+    return SIZE[0] / 2 + dot(p, side) * k, SIZE[1] / 2 - dot(p, up) * k
+
+
+def ends(layer):
+    """The left and the right corner of an open layer, 0 at the top."""
+    z = .36 + (7 - layer) * GAP
+    corners = [spot(i * WIDE / 2, j * DEEP / 2, z) for i in (-1, 1) for j in (-1, 1)]
+    return min(corners), max(corners)
 
 
 def glyph(icon, size, fill):
@@ -47,62 +64,54 @@ def glyph(icon, size, fill):
     return f'<g transform="translate({n(-size / 2)} {n(-size / 2)}) scale({k:.3f})">{art}</g>'
 
 
-def body(icon, r):
-    """A small dark planet with the tool's mark on it."""
-    return f'<circle r="{n(r * 1.25)}" fill="{CYAN}" opacity=".07"/><circle r="{r}" fill="url(#ball)" stroke="{LINE}" stroke-width="1.4"/><path d="M{n(-r * .78)} {n(-r * .5)}A{n(r * .93)} {n(r * .93)} 0 0 1 {n(r * .5)} {n(-r * .78)}" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".42" stroke-linecap="round"/>' + glyph(icon, r * 1.04, WHITE)
+def badge(x, y, i, r):
+    return f'<circle cx="{n(x)}" cy="{n(y)}" r="{r}" fill="{ORANGE}"/>' + text(str(i + 1), x, y + r * .38, r * 1.1, "#1A0700", "strong", "middle")
 
 
-def system(s, cx, cy, rings, r):
-    """rings: (icons, half width, half height, seconds for one turn)."""
-    out, front = "", ""
-    for icons, a, b, turn in rings:
-        out += f'<ellipse cx="{cx}" cy="{cy}" rx="{a}" ry="{b}" fill="none" stroke="{TITAN}" stroke-width="1.2" opacity=".26"/><ellipse cx="{cx}" cy="{cy}" rx="{a}" ry="{b}" fill="none" stroke="{CYAN}" stroke-width="2" opacity=".5" pathLength="100" stroke-dasharray="7 93"{s.at({0: "stroke-dashoffset:0px", 100: "stroke-dashoffset:-100px"}, dur=turn * .6, delay=0, ease="linear")}/>'
-        for i, icon in enumerate(icons):
-            q = i / len(icons)
-            x, y = -a * math.cos(math.tau * q), -b * math.cos(math.tau * (q - .25))
-            depth = lambda v: .86 + .22 * (v / b + 1) / 2
-            side = s.at({(0, 100): f"transform:translateX({-a}px)", 50: f"transform:translateX({a}px)"}, dur=turn, delay=round(-q * turn, 2), ease=SWING)
-            high = s.at({(0, 100): f"transform:translateY({-b}px) scale({depth(-b):.2f})", 50: f"transform:translateY({b}px) scale({depth(b):.2f})"}, dur=turn, delay=round(-((q - .25) % 1) * turn, 2), ease=SWING)
-            front += f'<g transform="translate({cx} {cy})"><g transform="translate({n(x)} 0)"{side}><g transform="translate(0 {n(y)}) scale({depth(y):.2f})"{high}>{body(icon, r)}</g></g></g>'
-    return out + front
+def group(T, i, x, y, size, step, column=0):
+    """One layer's tools in two columns, each with its mark in a small key. Returns (drawing, y of its end)."""
+    title, items = STACK[i]
+    out = badge(x + size * .72, y - size * .36, i, size * .72) + text(title, x + size * 1.9, y, size * 1.24, T.ink, "strong")
+    half = (len(items) + 1) // 2
+    column = column or max(measure(name, size) for _, name in items[:half]) + size * 3.2
+    for k, (icon, name) in enumerate(items):
+        xx, yy = x + k // half * column, y + step * (k % half + 1) + size * .5
+        r = size * .78
+        out += (f'<rect x="{n(xx)}" y="{n(yy - size * .36 - r)}" width="{n(2 * r)}" height="{n(2 * r)}" rx="{n(r * .3)}" fill="{T.plate}" stroke="{T.line}" stroke-width="1.500"/><g transform="translate({n(xx + r)} {n(yy - size * .36)})">{glyph(icon, size * .98, T.hot if icon in OWN else T.ink)}</g>'
+                + text(name, xx + 2 * r + size * .5, yy, size, T.ink))
+    return out, y + step * half + size
 
 
-def core(s, x, y, r):
-    beat = s.at({(0, 100): "transform:scale(1)", 50: "transform:scale(1.14)"}, dur=6, delay=0)
-    flare = "".join(f'<ellipse rx="{n(r * 2.6)}" ry="{n(r * .05)}" fill="#FFE6C9" opacity=".16" transform="rotate({a})"/>' for a in (12, 72, 132))
-    return f'<g transform="translate({x} {y})"><g{beat}><circle r="{n(r * 4.2)}" fill="url(#sun)"/>{flare}</g><circle r="{r}" fill="url(#heart)"/></g>'
+def desktop(T):
+    w, h, s = 1200, 1112, Story(10, 60)
+    left = (w - SIZE[0]) / 2
+    out = film(T, "stack", (left, 36, *SIZE), SIZE) + f'<rect width="{w}" height="{h}" fill="url(#sides)"/><rect width="{w}" height="140" fill="url(#top)"/><rect y="{h - 140}" width="{w}" height="140" fill="url(#foot)"/>'
+    seen = s.at({(0, 20): "opacity:0", (30, 78): "opacity:1", (88, 100): "opacity:0"})
+    lines = ""
+    for i in range(8):
+        k, right = i // 2, i % 2
+        x, y = (858 if right else 44), (106 + k * 262 if right else 92 + k * 262)
+        a, b = ends(i)[right]
+        a, b = a + left, b + 36
+        start = x - 16 if right else x + 292
+        bend = start - 34 if right else start + 34
+        lines += f'<path d="M{start} {y - 7}H{bend}L{n(a)} {n(b)}" fill="none" stroke="{ORANGE}" stroke-width="1.700"/><circle cx="{n(a)}" cy="{n(b)}" r="5" fill="{T.back}" stroke="{ORANGE}" stroke-width="2.200"/>'
+        out += group(T, i, x, y, 19.5, 38)[0]
+    out += f"<g{seen}>{lines}</g>"
+    defs = (shade("sides", ((0, 1), (.17, 1), (.28, .8), (.35, 0), (.65, 0), (.715, .8), (.83, 1), (1, 1)), color=T.back)
+            + shade("top", ((0, 1), (.28, 1), (1, 0)), 0, 0, 0, 1, T.back) + shade("foot", ((0, 0), (.72, 1), (1, 1)), 0, 0, 0, 1, T.back))
+    return panel(T, w, h, words(), out, defs, s)
 
 
-DEFS = (GLOW + f'<radialGradient id="ball" cx=".36" cy=".30" r=".9"><stop stop-color="#2C3950"/><stop offset=".55" stop-color="{GRAPHITE}"/><stop offset="1" stop-color="{SPACE}"/></radialGradient>'
-        '<radialGradient id="sun"><stop stop-color="#FFB27A" stop-opacity=".55"/><stop offset=".3" stop-color="#FF713D" stop-opacity=".20"/><stop offset="1" stop-color="#FF713D" stop-opacity="0"/></radialGradient>'
-        '<radialGradient id="heart" cx=".42" cy=".38"><stop stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFE3BF"/><stop offset=".85" stop-color="#FF9A5C"/><stop offset="1" stop-color="#FF713D"/></radialGradient>')
-
-
-def group(title, items, x, y, size, step, head):
-    out = label(title, x, y, head)
-    for i, (icon, name) in enumerate(items):
-        yy = y + step * (i + 1) + step * .12
-        out += f'<g transform="translate({n(x + size * .55)} {n(yy - size * .34)})">{glyph(icon, size * 1.05, CYAN if icon in OWN else WHITE)}</g>' + text(name, x + size * 1.65, yy, size, WHITE)
-    return out
-
-
-def desktop():
-    w, h, s = 1200, 1150, Story(20, 0)
-    out = f'<ellipse cx="600" cy="305" rx="620" ry="310" fill="url(#haze)" opacity=".20"/>' + stars(w, 600, 110, 23, s=s)
-    out += core(s, 600, 305, 44) + system(s, 600, 305, ((INNER, 205, 88, 44), (MIDDLE, 365, 166, 66), (OUTER, 530, 246, 92)), 33)
-    out += f'<path d="M48 612H{w - 48}" stroke="{LINE}" stroke-width="1.5"/>'
-    for i, (title, items) in enumerate(STACK):
-        out += group(title, items, 52 + (i % 4) * 285, 662 + (0 if i < 4 else 268), 20, 28.5, 15)
-    return panel(w, h, words(), out, DEFS, s)
-
-
-def mobile():
-    w, s = 640, Story(20, 0)
-    out = f'<ellipse cx="320" cy="300" rx="360" ry="300" fill="url(#haze)" opacity=".22"/>' + stars(w, 590, 70, 23, s=s)
-    out += core(s, 320, 300, 34) + system(s, 320, 300, ((INNER[:5], 130, 92, 40), (MIDDLE, 205, 168, 60), (OUTER[:9], 272, 244, 84)), 31)
-    out += f'<path d="M36 604H{w - 36}" stroke="{LINE}" stroke-width="2"/>'
-    y = 660
-    for a, b in zip(STACK[::2], STACK[1::2]):
-        out += group(a[0].replace("machine learning", "ML"), a[1], 40, y, 27, 42, 20) + group(*b, 336, y, 27, 42, 20)
-        y += 42 * max(len(a[1]), len(b[1])) + 82
-    return panel(w, y - 34, words(), out, DEFS, s)
+def mobile(T):
+    w, s = 640, Story(10, 60)
+    k = w / SIZE[0]
+    art = SIZE[1] * k
+    out = film(T, "stack", (0, 0, w, art), SIZE) + f'<rect y="{n(art - 90)}" width="{w}" height="92" fill="url(#foot)"/>'
+    seen = s.at({(0, 20): "opacity:0", (30, 78): "opacity:1", (88, 100): "opacity:0"})
+    out += f"<g{seen}>" + "".join(badge(ends(i)[1][0] * k + 24, ends(i)[1][1] * k, i, 17) for i in range(8)) + "</g>"
+    y = art + 34
+    for i in range(8):
+        more, y = group(T, i, 40, y, 27, 54, 292)
+        out, y = out + more, y + 62
+    return panel(T, w, y - 36, words(), out, shade("foot", ((0, 0), (1, 1)), 0, 0, 0, 1, T.back), s)

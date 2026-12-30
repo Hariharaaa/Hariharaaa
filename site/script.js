@@ -249,10 +249,11 @@ function section(p) {
   labs[p.id](lab)
   return el
 }
-const SHAPES = { lead: [1200, 680], wide: [1200, 560], half: [840, 480] }  // how each film was shot
+const SHAPES = { lead: [1200, 760], wide: [1200, 700] }, HALF = [840, 560]  // how each film was shot
 function art(p, name = p.art, alt = p.alt, loading = 'lazy') {
-  const [width, height] = SHAPES[projects.missions.find(m => m.id === name).shape]
-  return h('img', { src: `films/${name}.webp`, alt, loading, width, height })
+  const [width, height] = SHAPES[projects.missions.find(m => m.id === name).shape] ?? HALF, img = h('img', { alt, loading, width, height }), pick = () => { img.src = `films/${name}${light() ? '-light' : ''}.webp` }
+  pick(); themed.push(pick)
+  return img
 }
 
 const rest = projects.featured.slice(PROMINENT), panels = Object.fromEntries(rest.map(p => [p.id, section(p)]))
@@ -270,9 +271,12 @@ choose(rest[0].id)
 
 // ---- the films --------------------------------------------------------------------------------------------
 
-$('#films').append(...projects.missions.map(m => h('li', { class: m.shape === 'lead' ? 'big' : '' },
-  h('picture', {}, h('source', { srcset: `films/${m.id}.avif`, type: 'image/avif', media: '(prefers-reduced-motion: no-preference)' }), art(m, m.id)),
-  h('small', {}, [m.tag, ...m.mark].join(' · ')), h('b', {}, m.name), h('p', {}, m.card), h('div', { class: 'links' }, m.buttons.map(([, words, url]) => link([words, url]))))))
+$('#films').append(...projects.missions.map(m => {
+  const film = h('source', { type: 'image/avif', media: '(prefers-reduced-motion: no-preference)' }), pick = () => { film.srcset = `films/${m.id}${light() ? '-light' : ''}.avif` }
+  pick(); themed.push(pick)
+  return h('li', { class: `is-${m.shape}`, id: `film-${m.id}` }, h('picture', {}, film, art(m, m.id)),
+    h('div', {}, h('small', {}, [m.tag, ...m.mark].join(' · ')), h('b', {}, m.name), h('p', { class: 'line' }, m.line), h('p', {}, m.card), h('div', { class: 'links' }, m.buttons.map(([, words, url]) => link([words, url])))))
+}))
 
 /** Goes to a section or a project. A project in the shared panel is picked first, because hidden things can't be scrolled to. */
 function visit(id, behavior) {
@@ -398,57 +402,77 @@ setInterval(() => { if (!document.hidden) refresh() }, EVERY)
 
 // ---- theme, sections, command palette ---------------------------------------------------------------
 
-themed.push(() => { $('#drawn').src = `assets/hero/world-${light() ? 'light' : 'dark'}.webp` })
+themed.push(() => { $('#drawn').src = `assets/hero/core-${light() ? 'light' : 'dark'}.webp` })
 tour().catch(() => {})  // the picture and its plain links stay if anything fails
 
-/** Swaps the still for the live world, and turns the links under it into flights. */
+// What each part of the core has in common with a project
+const PARTS = {
+  heart: ['The heart', 'It only lights up once everything around it is closed and checked. AI may read and propose. A rule you can check makes the call.'],
+  vantage: ['The gears', 'Count the teeth and you know every turn. Vantage scores a portfolio with plain arithmetic, so you can redo it by hand.'],
+  levee: ['The locks', 'Nothing runs until all of them are shut. LEVee pays relief money only when every one of its rules passes.'],
+  dusk: ['The iris', 'It opens as far as it has to and no further. Dusk shows that someone is fit for duty and keeps the scores behind the blades.'],
+  kavrix: ['The bearing', 'Seventy-two balls share one narrow track. Kavrix watches a crowd for the moment when no room is left between people.'],
+  yonder: ['The rings', 'Two angles are enough to find a point again. Yonder works out 640 billion stars from their coordinates and stores none.'],
+  finotch: ['The glass', 'The part you touch first. Finotch puts the MacBook notch to work for music, calendar and tasks.'],
+}
+
+/** Swaps the still for the live core, and turns the links under it into flights. */
 async function tour() {
-  const canvas = $('#live'), hero = $('#hero'), card = $('#place'), first = [...card.childNodes], links = [...document.querySelectorAll('.tour a')]
+  const canvas = $('#live'), hero = $('#hero'), card = $('#place'), first = [...card.childNodes], links = [...document.querySelectorAll('.tour a')], tags = {}
   if (!document.createElement('canvas').getContext('webgl2') || navigator.connection?.saveData) return
   await new Promise(go => (window.requestIdleCallback ?? setTimeout)(go))
-  const { start } = await import('./world.js')
-  const names = { machine: 'How I build' }, tags = {}
-  for (const p of projects.featured) names[p.id] = p.name
-  for (const [id, name] of Object.entries(names)) $('#marks').append(tags[id] = h('span', {}, h('b', {}, name)))
-  let hot, here = 'world'
-  const world = await start(canvas, {
+  const { start } = await import('./core.js')
+  for (const [id, [part]] of Object.entries(PARTS)) $('#marks').append(tags[id] = h('span', {}, h('b', {}, part)))
+  let hot, here = 'core'
+  const core = await start(canvas, {
     still, light,
     frame() { const a = $('#frame').getBoundingClientRect(), b = canvas.getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, w: a.width, h: a.height } },
     tell(spots, place) {
       for (const [id, tag] of Object.entries(tags)) {
-        const p = spots[id], on = p.seen && place === 'world' && (id === hot || !hot && ['yonder', 'levee', 'vantage'].includes(id))
-        tag.className = on ? id === hot ? 'on hot' : 'on' : ''
+        const p = spots[id], on = p.seen && place === 'core' && id === hot
+        tag.className = on ? 'on hot' : ''
         if (on) tag.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`
       }
     },
   })
-  themed.push(world.theme)
-  hero.classList.add('ready')
-  canvas.addEventListener('gone', () => { hero.classList.remove('ready'); fly('world') })
+  themed.push(core.theme)
+  hero.classList.add('ready'); canvas.tabIndex = 0; $('#switches').hidden = false
+  canvas.addEventListener('gone', () => { hero.classList.remove('ready'); $('#switches').hidden = true; fly('core') })
 
+  const light_ = id => { hot = id; core.point(id) }
+  const flip = (name, on) => { const b = $(`#${name}`); on ??= b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); core.set(name, +on) }
+  for (const name of ['iris', 'apart']) $(`#${name}`).addEventListener('click', () => flip(name))
   function fly(id) {
     if (id === here) return
     const p = projects.featured.find(p => p.id === id), inside = card.contains(document.activeElement)
-    here = id; hot = undefined; world.visit(id); hero.classList.toggle('away', id !== 'world')
+    here = id; light_(); core.visit(id); hero.classList.toggle('away', id !== 'core')
     links.forEach(a => a.dataset.place === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))
-    const back = h('button', { type: 'button', class: 'plain', onclick: () => fly('world') }, 'Back to the whole world')
-    if (id === 'world') card.replaceChildren(...first)
-    else if (p) card.replaceChildren(h('h2', {}, p.name), h('p', { class: 'claim' }, `${p.headline}.`), h('p', { class: 'actions' }, h('a', { class: 'button', href: `#${id}` }, 'Try the model'), link([p.action, p.url]), back))
-    else card.replaceChildren(h('h2', {}, 'How I build'), h('p', { class: 'claim' }, 'Three gates, and each one opens only when its condition is met. AI may read and propose. A rule you can check makes the call.'), h('p', { class: 'actions' }, h('a', { class: 'button', href: '#principles' }, 'See the principles'), back))
-    if (inside && id === 'world') $(`.tour a`).focus({ preventScroll: true })
+    const back = h('button', { type: 'button', class: 'plain', onclick: () => fly('core') }, 'Back to the whole core')
+    if (id === 'core') card.replaceChildren(...first)
+    else {
+      const [part, words] = PARTS[id]
+      card.replaceChildren(h('h2', {}, p ? p.name : 'How I build'), h('p', { class: 'part' }, part), h('p', { class: 'claim' }, words), h('p', { class: 'actions' },
+        p ? [h('a', { class: 'button', href: `#${id}` }, 'Try the model'), h('a', { href: `#film-${id}` }, 'See its machine'), link([p.action, p.url])] : h('a', { class: 'button', href: '#principles' }, 'See the principles'), back))
+    }
+    if (inside && id === 'core') links[0].focus({ preventScroll: true })
   }
   card.setAttribute('aria-live', 'polite')
   links.forEach(a => {
-    a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || !hero.classList.contains('ready')) return; e.preventDefault(); fly(a.dataset.place === here ? 'world' : a.dataset.place) })
-    for (const [on, off] of [['pointerenter', 'pointerleave'], ['focus', 'blur']]) { a.addEventListener(on, () => { hot = a.dataset.place }); a.addEventListener(off, () => { hot = undefined }) }
+    a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || !hero.classList.contains('ready')) return; e.preventDefault(); fly(a.dataset.place === here ? 'core' : a.dataset.place) })
+    for (const [on, off] of [['pointerenter', 'pointerleave'], ['focus', 'blur']]) { a.addEventListener(on, () => light_(a.dataset.place)); a.addEventListener(off, () => light_()) }
   })
-  const find = e => { const r = canvas.getBoundingClientRect(); return here === 'world' ? world.under(e.clientX - r.x, e.clientY - r.y) : undefined }
+  const find = e => { const r = canvas.getBoundingClientRect(); return core.under(e.clientX - r.x, e.clientY - r.y) }
   let press
-  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) { hot = find(e); canvas.style.cursor = hot ? 'pointer' : '' } })
-  canvas.addEventListener('pointerleave', () => { hot = undefined })
-  canvas.addEventListener('pointerdown', e => { press = [e.clientX, e.clientY] })
+  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) { const id = find(e); if (id !== hot) light_(id); canvas.style.cursor = id ? 'pointer' : '' } })
+  canvas.addEventListener('pointerleave', () => light_())
+  canvas.addEventListener('pointerdown', e => { press = [e.clientX, e.clientY]; $('#switches .note').style.opacity = 0 })
   canvas.addEventListener('pointerup', e => { if (press && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 6) { const id = find(e); if (id) fly(id) } press = undefined })
-  addEventListener('keydown', e => { if (e.key === 'Escape' && here !== 'world' && !palette.open) fly('world') })
+  canvas.addEventListener('keydown', e => {
+    const turn = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, 7], ArrowDown: [0, -7] }[e.key], name = { i: 'iris', e: 'apart' }[e.key.toLowerCase()]
+    if (e.metaKey || e.ctrlKey || !turn && !name) return
+    e.preventDefault(); turn ? core.turn(...turn) : flip(name)
+  })
+  addEventListener('keydown', e => { if (e.key === 'Escape' && here !== 'core' && !palette.open) fly('core') })
 }
 const retheme = () => themed.forEach(f => f())
 function toggle() { const t = light() ? 'dark' : 'light'; smoothly(() => { document.documentElement.dataset.theme = t; retheme() }); try { localStorage.setItem('theme', t) } catch {} }

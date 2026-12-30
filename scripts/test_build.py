@@ -1,4 +1,6 @@
 """python3 -m unittest discover -s scripts"""
+import json
+import re
 import unittest
 
 from build_readme import PROJECTS, ROOT, activity, buttons, fill, keys, link, row
@@ -38,28 +40,42 @@ class Build(unittest.TestCase):
                 self.assertIn(file, drawn)
                 self.assertIn(f'href="{url}"', buttons(row(m)))
         for file in drawn:
-            for end in ("", "-mobile"):
+            for end in ("", "-mobile", "-light", "-mobile-light"):
                 self.assertTrue((ROOT / f"assets/buttons/{file}{end}.svg").exists(), file + end)
 
     def test_own_words_survive(self):
         """Only what stands between the markers is replaced."""
-        readme = (ROOT / "README.md").read_text().replace("<!-- control:start -->", "My own paragraph.\n\n<!-- control:start -->")
+        readme = (ROOT / "README.md").read_text().replace("<!-- diagnostics:start -->", "My own paragraph.\n\n<!-- diagnostics:start -->")
         self.assertIn("My own paragraph.", fill(readme))
 
-    def test_world_has_every_place(self):
-        """Every featured project has a camera, a landmark and a link on the site, and the model has the points they sit on."""
-        import json
-        import re
-        code, page, model = (ROOT / "site/world.js").read_text(), (ROOT / "site/index.html").read_text(), (ROOT / "assets/models/world.glb").read_bytes()
-        views, marks = code.split("const VIEWS")[1].split("\n}")[0], code.split("const marks")[1].split("\n")[0]
+    def test_both_themes_and_phones(self):
+        """Every picture on the page has a version for each theme, and everything as wide as the page has one for phones."""
+        for picture in re.findall(r"<picture>.*?</picture>", (ROOT / "README.md").read_text()):
+            files = re.findall(r'(?:srcset|src)="([^"]+)\.svg"', picture)
+            self.assertIn(f"{files[-1]}-light", files)
+            if 'width="' in picture:
+                self.assertEqual(files, [f"{files[-1]}{end}" for end in ("-mobile-light", "-mobile", "-light", "")])
+
+    def test_archive_has_every_project_once(self):
+        archive = fill((ROOT / "README.md").read_text()).split("<!-- archive:start -->")[1].split("<!-- archive:end -->")[0]
+        for name in {p["name"] for p in PROJECTS["missions"] + PROJECTS["more"]}:
+            self.assertEqual(archive.count(f"<summary><b>{name}</b>"), 1, name)
+
+    def test_core_has_every_part(self):
+        """Every featured project has a camera, a landmark, words and a link on the site, and the model has the parts they belong to."""
+        code, page, words, model = (ROOT / "site/core.js").read_text(), (ROOT / "site/index.html").read_text(), (ROOT / "site/script.js").read_text(), (ROOT / "assets/models/core.glb").read_bytes()
+        views, marks, parts = code.split("const VIEWS")[1].split("\n}")[0], code.split("const marks")[1].split("\n")[0], words.split("const PARTS")[1].split("\n}")[0]
         for p in PROJECTS["featured"]:
             self.assertIn(f"  {p['id']}: {{", views)
             self.assertIn(f"{p['id']}: [", marks)
+            self.assertIn(f"  {p['id']}: [", parts)
             self.assertIn(f'href="#{p["id"]}" data-place="{p["id"]}"', page)
         exports = set(re.findall(r"\bas (\w+)[,}]", (ROOT / "site/three.js").read_text()[-3000:]))
         self.assertLessEqual(set(re.findall(r"\bT\.([A-Z]\w+)", code)), exports)
-        about = json.loads(model[20:20 + int.from_bytes(model[12:16], "little")])["scenes"][0]["extras"]
-        self.assertLessEqual(set(re.findall(r"place: '(\w+)'", views) + re.findall(r"places\.(\w+)", code)), set(about["places"]))
+        head = json.loads(model[20:20 + int.from_bytes(model[12:16], "little")])
+        names = {n["name"] for n in head["nodes"]}
+        self.assertLessEqual(set(re.findall(r"layer: '([\w ]+)'", views)) | set(re.findall(r"\bby\.(\w+)", code)), names)
+        self.assertEqual(int.from_bytes(model[8:12], "little"), len(model))
 
     def test_case_study_markup(self):
         self.assertEqual(to_html("**Bold** & <i>\n\nList:\n- one\n- two"),

@@ -119,7 +119,7 @@ More in docs/MAINTAINING.md
 </p>
 <!-- blockchain:end -->
 
-<!-- record:start -->
+<!-- archive:start -->
 <details>
 <summary><b>The full record</b>: every result, team and link, and 10 more builds</summary>
 <br>
@@ -169,9 +169,9 @@ More in docs/MAINTAINING.md
 - **[PollWithStellar](https://github.com/Hariharaaa/PollWithStellar)**: on-chain polls with live results on Stellar Testnet
 
 </details>
-<!-- record:end -->
+<!-- archive:end -->
 
-<!-- control:start -->
+<!-- diagnostics:start -->
 <br>
 
 <p align="center"><picture><source media="(max-width: 1011px)" srcset="assets/headings/mars-mobile.svg"><img src="assets/headings/mars.svg" width="100%" alt="Mission control. Real decisions, and the code that makes them."></picture></p>
@@ -207,7 +207,7 @@ More in docs/MAINTAINING.md
 <p align="center"><picture><source media="(max-width: 1011px)" srcset="assets/control/finotch-answer-mobile.svg"><img src="assets/control/finotch-answer.svg" width="100%" alt="It stays on your Mac. Your music, calendar, tasks and scripts aren&#x27;t uploaded. Finotch goes online for lyrics, cover art and the licence check, which sends an anonymous ID and the Mac&#x27;s name. No analytics, no tracking."></picture></p>
 <p align="center">Check it: <a href="https://finotch.vercel.app/privacy.html">Finotch's privacy page</a></p>
 </details>
-<!-- control:end -->
+<!-- diagnostics:end -->
 
 <!-- activity:start -->
 <br>
@@ -238,6 +238,9 @@ More in docs/MAINTAINING.md
 
 <p align="center"><picture><source media="(max-width: 1011px)" srcset="assets/stack-mobile.svg"><img src="assets/stack.svg" width="100%" alt="Tools I work with. Languages: Python, JavaScript, TypeScript, Java, Swift, Dart, Rust. Frontend: React.js, Next.js, HTML, CSS, Tailwind CSS, Three.js. Backend: Flask, FastAPI, Node.js, REST APIs. Mobile and desktop: Flutter, SwiftUI, Core Animation. AI and machine learning: Claude API, Gemini, XGBoost, SHAP, AI Agents. Database and cloud: Firebase, Supabase, PostgreSQL, AWS, Vercel. Blockchain: Stellar, Soroban, Midnight, Ethereum, IPFS. Tools: Git, GitHub Actions, Docker, Blender, Figma."></picture></p>
 <!-- stack:end -->
+
+<!-- trophies:start -->
+<!-- trophies:end -->
 
 <a name="resume"></a>
 

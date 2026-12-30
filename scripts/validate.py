@@ -68,17 +68,21 @@ def check_page(path):
 def check_pictures(path):
     """What a visitor downloads before opening anything. GitHub sends drawings compressed, so that is how they are weighed."""
     text = path.read_text()
-    first = re.sub(r"<details.*?</details>", "", text, flags=re.S)
+    first, inside, summary = "", 0, 0  # a closed section shows its summary and nothing else
+    for part in re.split(r"(</?(?:details|summary)\b[^>]*>)", text):
+        inside += part.startswith("<details") - part.startswith("</details")
+        summary += part.startswith("<summary") - part.startswith("</summary")
+        if inside == 0 or inside == 1 and summary:
+            first += part
     weigh = lambda src: len(gzip.compress((path.parent / src).read_bytes(), 6)) if (path.parent / src).exists() else 0
-    for phone in (False, True):
-        shown = re.findall(r'<img src="([^"]+)"', first)
-        if phone:
-            swaps = {big: small for small, big in re.findall(r'<source media="[^"]+" srcset="([^"]+)"><img src="([^"]+)"', first)}
-            shown = [swaps.get(src, src) for src in shown]
-        total = sum(weigh(src) for src in set(shown))
-        print(f"First load, {'phone' if phone else 'desktop'}: {total / 1e6:.2f} MB")
+    pictures = [re.findall(r'<source media="([^"]+)" srcset="([^"]+)"', p) + re.findall(r'<(img) src="([^"]+)"', p) for p in re.findall(r"<picture>.*?</picture>|<img\b[^>]*>", first)]
+    for view in ("desktop, dark", "desktop, light", "phone, dark", "phone, light"):
+        true = {"img", *(("(max-width: 1011px)",) if "phone" in view else ()), *(("(prefers-color-scheme: light)",) if "light" in view else ())}
+        shown = {next(src for media, src in p if set(media.split(" and ")) <= true) for p in pictures}  # the first source that fits, as a browser picks it
+        total = sum(weigh(src) for src in shown)
+        print(f"First load, {view}: {total / 1e6:.2f} MB")
         if total > 5e6:
-            problems.append(f"{path.name}: {total / 1e6:.1f} MB before anyone opens a section, keep it under 5")
+            problems.append(f"{path.name}, {view}: {total / 1e6:.1f} MB before anyone opens a section, keep it under 5")
     for file in sorted(ROOT.glob("assets/**/*.svg")):
         if str(file.relative_to(ROOT)) not in text:
             problems.append(f"{file.relative_to(ROOT)}: nothing shows it")
@@ -92,9 +96,9 @@ def check_pictures(path):
 def check_projects():
     data = json.loads((ROOT / "data/projects.json").read_text())
     for m in data["missions"]:
-        for kind in ("webp", "avif"):
-            if not (ROOT / f"art/{m['id']}.{kind}").exists():
-                problems.append(f"{m['name']}: no picture at art/{m['id']}.{kind}")
+        for kind in (".webp", ".avif", "-light.webp", "-light.avif"):
+            if not (ROOT / f"art/{m['id']}{kind}").exists():
+                problems.append(f"{m['name']}: no picture at art/{m['id']}{kind}")
     for p in data["featured"]:
         ids = {n["id"] for n in p["flow"]["nodes"]}
         for a, b, *_ in p["flow"]["edges"]:
