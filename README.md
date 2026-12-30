@@ -411,7 +411,7 @@ More in docs/MAINTAINING.md
 
 <p align="center"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="assets/headings/engraver-mobile-light.svg"><source media="(max-width: 1011px)" srcset="assets/headings/engraver-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="assets/headings/engraver-light.svg"><img src="assets/headings/engraver.svg" width="100%" alt="The Contribution Machine. Twelve months on GitHub, engraved day by day."></picture></p>
 
-<p align="center"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="assets/generated/engraver-mobile-light.svg"><source media="(max-width: 1011px)" srcset="assets/generated/engraver-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/engraver-light.svg"><img src="assets/generated/engraver.svg" width="100%" alt="312 public contributions in the last 12 months, engraved on a calendar by a machine: every day is a square, and the busier the day, the brighter it glows. 19 active public repositories with 7 stars. Mostly TypeScript, JavaScript, Python. Latest public commit: pre-portfolio, 23 Dec 2026. Last synced 30 Dec 2026, 09:19 UTC."></picture></p>
+<p align="center"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="assets/generated/engraver-mobile-light.svg"><source media="(max-width: 1011px)" srcset="assets/generated/engraver-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/engraver-light.svg"><img src="assets/generated/engraver.svg" width="100%" alt="314 public contributions in the last 12 months, engraved on a calendar by a machine: every day is a square, and the busier the day, the brighter it glows. 19 active public repositories with 7 stars. Mostly TypeScript, JavaScript, Python. Latest public commit: pre-portfolio, 23 Dec 2026. Last synced 30 Dec 2026, 23:37 UTC."></picture></p>
 
 <details>
 <summary><b>Open the latest public commits</b></summary>
@@ -425,7 +425,7 @@ More in docs/MAINTAINING.md
 </ul>
 </details>
 
-<p align="center"><sub>Last synced 30 Dec 2026, 09:19 UTC. Checked every hour and saved when something changes, or once a day when nothing does. This is a record of past work, not a sign that I'm online.</sub></p>
+<p align="center"><sub>Last synced 30 Dec 2026, 23:37 UTC. Checked every hour and saved when something changes, or once a day when nothing does. This is a record of past work, not a sign that I'm online.</sub></p>
 <!-- activity:end -->
 
 <!-- stack:start -->
