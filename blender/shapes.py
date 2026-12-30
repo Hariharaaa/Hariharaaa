@@ -58,12 +58,12 @@ def tubes(name, paths, radius, material, sides=8):
     return mesh(name, points, faces, material, uv, strand)
 
 
-def turned(name, profile, material, at=(0, 0, 0), axis=(0, 0, 1), sides=96):
-    """A part from a lathe. profile: (height, radius) from bottom to top."""
+def turned(name, profile, material, at=(0, 0, 0), axis=(0, 0, 1), sides=96, open=False):
+    """A part from a lathe. profile: (height, radius) from bottom to top. `open`: no lids, so you can look through it."""
     from mathutils import Vector
     points = [(r * math.cos(math.tau * k / sides), r * math.sin(math.tau * k / sides), z) for z, r in profile for k in range(sides)]
     faces = [(i * sides + k, i * sides + (k + 1) % sides, (i + 1) * sides + (k + 1) % sides, (i + 1) * sides + k) for i in range(len(profile) - 1) for k in range(sides)]
-    if profile[0] != profile[-1]:  # a profile that ends where it began is a ring, with a hole through it
+    if profile[0] != profile[-1] and not open:  # a profile that ends where it began is a ring, with a hole through it
         faces += [tuple(range(sides - 1, -1, -1)), tuple((len(profile) - 1) * sides + k for k in range(sides))]
     thing = mesh(name, points, faces, material)
     thing.location = at

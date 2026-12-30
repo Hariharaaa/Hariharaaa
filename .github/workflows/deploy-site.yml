@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["site/**", "data/**", "assets/**", "!assets/generated/**", "scripts/build_site.py", ".github/workflows/deploy-site.yml"]
+    paths: ["site/**", "data/**", "assets/**", "!assets/generated/**", "art/**", "scripts/build_site.py", ".github/workflows/deploy-site.yml"]
 
 permissions:
   contents: read

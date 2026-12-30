@@ -23,7 +23,7 @@ def repo(name, commits=(), private=False, stars=0, langs=(("Python", 60), ("Rust
 
 
 def answer(repos):
-    start = dt.date(2026, 6, 28)
+    start = dt.date(2025, 12, 21)
     days = [{"date": str(start + dt.timedelta(i)), "contributionCount": 3 if i % 9 == 0 else 0} for i in range(ua.WEEKS * 7)]
     weeks = [{"contributionDays": days[i:i + 7]} for i in range(0, len(days), 7)]
     return {"contributionsCollection": {"contributionCalendar": {"totalContributions": 63, "weeks": weeks}},

@@ -110,6 +110,14 @@ def lamp(name, color="#FFFFFF", strength=1.0):
     return principled(name, Base_Color=(0, 0, 0, 1), Specular_IOR_Level=0.0, Emission_Color=rgb(color), Emission_Strength=strength)
 
 
+def lit(material, strength):
+    """Lets a surface shine a little in its own colours."""
+    tree, skin = material.node_tree, material.node_tree.nodes["Principled BSDF"]
+    tree.links.new(skin.inputs["Base Color"].links[0].from_socket, skin.inputs["Emission Color"])
+    skin.inputs["Emission Strength"].default_value = strength
+    return material
+
+
 def smoked(name="smoked glass", color="#6F757F", rough=.04, density=1.0):
     return principled(name, Base_Color=rgb(color), Transmission_Weight=1.0, Roughness=rough, IOR=1.46, Coat_Weight=.3 * density)
 

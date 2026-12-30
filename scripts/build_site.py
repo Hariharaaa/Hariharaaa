@@ -22,12 +22,13 @@ def to_html(markdown):
 def build():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "site", OUT)
-    shutil.copytree(ROOT / "data", OUT / "data", ignore=shutil.ignore_patterns("walkthroughs"))
-    for theme in ("dark", "light"):
-        for name in ("projects/kavrix", "projects/finotch", "projects/dusk", "projects/dropwise", "hero/world"):
-            file = f"assets/{name}-{theme}.{'svg' if name.endswith('dropwise') else 'webp'}"
-            (OUT / file).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(ROOT / file, OUT / file)
+    shutil.copytree(ROOT / "data", OUT / "data", ignore=shutil.ignore_patterns("walkthroughs", "resume.*"))
+    shutil.copytree(ROOT / "assets/hero", OUT / "assets/hero")
+    (OUT / "films").mkdir()
+    for m in json.loads((ROOT / "data/projects.json").read_text())["missions"]:
+        for kind in ("webp", "avif"):
+            shutil.copy(ROOT / f"art/{m['id']}.{kind}", OUT / "films")
+    shutil.copy(ROOT / "assets/resume/Harihara-Srinivas-T-Resume.pdf", OUT / "resume.pdf")
     shutil.copytree(ROOT / "assets/models", OUT / "models")
     studies = {p["id"]: [to_html(part) for part in (ROOT / f"data/walkthroughs/{p['id']}.md").read_text().split("{{flow}}")]
                for p in json.loads((ROOT / "data/projects.json").read_text())["featured"]}

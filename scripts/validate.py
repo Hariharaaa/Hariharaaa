@@ -2,6 +2,7 @@
 
     python3 scripts/validate.py --links   also opens every outside link (slow, needs a network)
 """
+import gzip
 import json
 import re
 import subprocess
@@ -9,12 +10,12 @@ import sys
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 problems = []
-SITE_ONLY = ("kavrix-", "finotch-", "dusk-", "world-", "storm")  # pictures the README has no use for
 
 
 def slug(heading):
@@ -40,8 +41,10 @@ def check_svg(path):
         problems.append(f"{name}: loads something from outside")
     if "@keyframes" in body and "prefers-reduced-motion" not in body:
         problems.append(f"{name}: moves, but ignores prefers-reduced-motion")
-    if len(body) > 250_000:
-        problems.append(f"{name}: {len(body) // 1000} KB, keep it under 250")
+    if 'class="film"' in body and ".film{display:none}" not in body:
+        problems.append(f"{name}: its film keeps playing when a visitor asks for less motion")
+    if len(body) > 1_000_000:
+        problems.append(f"{name}: {len(body) // 1000} KB, keep it under 1000")
 
 
 def check_page(path):
@@ -52,10 +55,10 @@ def check_page(path):
         if link.startswith("#"):
             if link[1:].removeprefix("user-content-") not in anchors:
                 problems.append(f"{path.name}: nothing is called {link}")
+        elif "/raw/main/" in link and not (ROOT / link.split("/raw/main/")[1]).exists():
+            problems.append(f"{path.name}: {link} points at a file that isn't here")
         elif not re.match(r"https?:|mailto:", link) and not (path.parent / link.split("#")[0]).exists():
             problems.append(f"{path.name}: {link} does not exist")
-    if re.search(r"^<a [^>]*><picture>", text, re.M):  # Markdown puts a <p> inside, and the browser then ignores every <source>
-        problems.append(f"{path.name}: start linked pictures with <p>, or the theme and phone versions never load")
     for tag in re.findall(r"<img\b[^>]*>", text):
         if "alt=" not in tag:  # alt="" is fine for pure decoration
             problems.append(f"{path.name}: an image has no alt text: {tag[:80]}")
@@ -63,39 +66,56 @@ def check_page(path):
 
 
 def check_pictures(path):
-    """What a visitor downloads before opening anything: the first matching source of every picture, in each theme and width."""
-    text = re.sub(r"<details.*?</details>", "", path.read_text(), flags=re.S)
-    for theme in ("dark", "light"):
-        for wide in (True, False):
-            total = 0
-            for picture in re.findall(r"<picture>.*?</picture>", text, re.S):
-                fits = [src for media, src in re.findall(r'media="([^"]+)" srcset="([^"]+)"', picture) if theme in media and (wide or "min-width" not in media)]
-                if not fits:
-                    problems.append(f"{path.name}: a picture has no {theme} version")
-                    continue
-                total += (path.parent / fits[0]).stat().st_size if (path.parent / fits[0]).exists() else 0
-            print(f"First load, {theme}, {'desktop' if wide else 'phone'}: {total / 1e6:.2f} MB")
-            if total > 5e6:
-                problems.append(f"{path.name}: {total / 1e6:.1f} MB before anyone opens a section, keep it under 5")
-    for file in sorted(ROOT.glob("assets/**/*.webp")):
-        head = file.read_bytes()[:12]
-        if head[:4] != b"RIFF" or head[8:] != b"WEBP" or int.from_bytes(head[4:8], "little") + 8 != file.stat().st_size:
-            problems.append(f"{file.relative_to(ROOT)}: not a whole WebP file")
-        if file.name not in path.read_text() and not any(file.name.startswith(name) for name in SITE_ONLY):
+    """What a visitor downloads before opening anything. GitHub sends drawings compressed, so that is how they are weighed."""
+    text = path.read_text()
+    first = re.sub(r"<details.*?</details>", "", text, flags=re.S)
+    weigh = lambda src: len(gzip.compress((path.parent / src).read_bytes(), 6)) if (path.parent / src).exists() else 0
+    for phone in (False, True):
+        shown = re.findall(r'<img src="([^"]+)"', first)
+        if phone:
+            swaps = {big: small for small, big in re.findall(r'<source media="[^"]+" srcset="([^"]+)"><img src="([^"]+)"', first)}
+            shown = [swaps.get(src, src) for src in shown]
+        total = sum(weigh(src) for src in set(shown))
+        print(f"First load, {'phone' if phone else 'desktop'}: {total / 1e6:.2f} MB")
+        if total > 5e6:
+            problems.append(f"{path.name}: {total / 1e6:.1f} MB before anyone opens a section, keep it under 5")
+    for file in sorted(ROOT.glob("assets/**/*.svg")):
+        if str(file.relative_to(ROOT)) not in text:
             problems.append(f"{file.relative_to(ROOT)}: nothing shows it")
+    for file in sorted([*ROOT.glob("art/*"), *ROOT.glob("assets/**/*.webp")]):
+        head = file.read_bytes()[:12]
+        whole = head[4:12] in (b"ftypavis", b"ftypavif") if file.suffix == ".avif" else head[:4] == b"RIFF" and head[8:] == b"WEBP" and int.from_bytes(head[4:8], "little") + 8 == file.stat().st_size
+        if not whole:
+            problems.append(f"{file.relative_to(ROOT)}: not a whole picture")
 
 
 def check_projects():
     data = json.loads((ROOT / "data/projects.json").read_text())
-    urls = {p["url"] for p in data["featured"] + data["more"] if "url" in p}
+    for m in data["missions"]:
+        for kind in ("webp", "avif"):
+            if not (ROOT / f"art/{m['id']}.{kind}").exists():
+                problems.append(f"{m['name']}: no picture at art/{m['id']}.{kind}")
     for p in data["featured"]:
         ids = {n["id"] for n in p["flow"]["nodes"]}
         for a, b, *_ in p["flow"]["edges"]:
             if not {a, b} <= ids:
                 problems.append(f"{p['name']}: the diagram joins {a} to {b}, and one of them is missing")
-        if not (ROOT / f"assets/projects/{p['id']}-dark.webp").exists():
-            problems.append(f"{p['name']}: no cover at assets/projects/{p['id']}-dark.webp")
-    return urls | {url for p in data["featured"] + data["more"] for _, url in p["links"]}
+    listed = data["featured"] + data["more"]
+    return {p["url"] for p in listed if "url" in p} | {url for p in listed for _, url in p["links"]} | {url for m in data["missions"] for _, _, url in m["buttons"]}
+
+
+def check_private():
+    """The resume on this page is the copy without a phone number. Keep it that way."""
+    text = (ROOT / "data/resume.html").read_text()
+    pdf = next(ROOT.glob("assets/resume/*.pdf")).read_bytes()
+    parts = [pdf]
+    for packed in re.findall(rb"stream\r?\n(.*?)endstream", pdf, re.S):
+        try:
+            parts.append(zlib.decompress(packed))
+        except zlib.error:
+            pass  # a font or a picture, stored another way
+    if re.search(r"(?:\d[ -]?){10,}", re.sub(r'(?:https?|mailto):[^"<]+', "", text)) or "tel:" in text or any(b"tel:" in part for part in parts):
+        problems.append("the resume seems to have a phone number in it")
 
 
 def open_link(url):
@@ -116,6 +136,7 @@ if __name__ == "__main__":
     for svg in svgs:
         check_svg(svg)
     check_pictures(ROOT / "README.md")
+    check_private()
     urls = check_page(ROOT / "README.md") | check_page(ROOT / "docs/MAINTAINING.md") | check_projects()
     if subprocess.run([sys.executable, ROOT / "scripts/build_readme.py", "--check"]).returncode:
         problems.append("README.md is behind data/. Run: python3 scripts/build_readme.py")
@@ -123,7 +144,7 @@ if __name__ == "__main__":
         with ThreadPoolExecutor(12) as pool:
             for url, answer in pool.map(open_link, sorted(urls)):
                 print(answer, url)
-                if answer in (303, 403, 429, 999):
+                if answer in (303, 403, 429, 999) or "CERTIFICATE_VERIFY_FAILED" in str(answer):  # some servers leave out a certificate that browsers fetch themselves
                     print("    this site only answers a real browser, so open it by hand")
                 elif answer != 200:
                     problems.append(f"{url} answered {answer}")

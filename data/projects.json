@@ -1,4 +1,222 @@
 {
+  "missions": [
+    {
+      "id": "vantage",
+      "name": "Vantage",
+      "group": "mission",
+      "shape": "lead",
+      "tag": "Fintech",
+      "line": "See what your funds really own",
+      "card": "Three funds can hold the same bank three times. Vantage opens each fund, finds the overlaps and scores the portfolio with plain arithmetic. Gemini explains the numbers and never calculates them.",
+      "mark": ["SEBI TechSprint 2026", "Jury Award Winner", "₹50,000 Prize"],
+      "stack": ["Next.js", "TypeScript", "Gemini", "Puppeteer"],
+      "buttons": [
+        ["window", "Live App", "https://vantage-portfolio.netlify.app/"],
+        ["play", "Demo Video", "https://youtu.be/gAJBWA8X9W4"],
+        ["code", "Source Code", "https://github.com/Hariharaaa/Vantage"],
+        [
+          "medal",
+          "Award",
+          "https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2026/felicitation-of-winners-of-securities-market-techsprint-at-global-fintech-fest-2026_104463.html"
+        ]
+      ],
+      "result": "Jury Recommendation Prize at SEBI's Securities Market TechSprint, Global Fintech Fest 2026: one of seven winning entries out of 512 applications",
+      "team": "Guruyugan Karthik, Harihara Srinivas T, Harishram B",
+      "alt": "Vantage, a financial solar system. Three glass planets stand for three funds, with their holdings in orbit. Orange threads from all three meet at the same bank. A gold medal hangs above."
+    },
+    {
+      "id": "levee",
+      "name": "LEVee",
+      "group": "mission",
+      "shape": "half",
+      "tag": "Climate",
+      "line": "Relief money before landfall",
+      "card": "Watches public hurricane forecasts and pays vetted local groups once every one of its published checks passes.",
+      "mark": ["53 hours before landfall", "Hurricane Helene, replayed in PayPal's sandbox"],
+      "stack": ["Next.js", "TypeScript", "Claude", "PayPal"],
+      "buttons": [
+        ["window", "Website", "https://levee-pi.vercel.app/"],
+        ["play", "Demo Video", "https://youtu.be/SCKDH2wnVVg"],
+        ["code", "Source Code", "https://github.com/Hariharaaa/LEVee"]
+      ],
+      "result": "Replaying Hurricane Helene, it paid 53 hours before landfall. PayPal sandbox, so no real money moved",
+      "team": "",
+      "alt": "A satellite watches a hurricane in the Gulf of Mexico. Its forecast track passes three checkpoints, and orange payments reach the coast before it does."
+    },
+    {
+      "id": "treadle",
+      "name": "Treadle",
+      "group": "mission",
+      "shape": "half",
+      "tag": "Community",
+      "line": "Speak the order, know the price",
+      "card": "A voice-first co-pilot for women's self-help groups: the lowest safe price before they say yes, and fair pay explained in their language.",
+      "mark": ["Team Good Fellas", "I built the front-end shell and shared components"],
+      "stack": ["Next.js", "TypeScript", "Lyzr", "Sarvam"],
+      "buttons": [
+        ["window", "Website", "https://treadle-alpha.vercel.app"],
+        ["play", "Demo Video", "https://youtu.be/4X1-LVERVUs"],
+        ["code", "Source Code", "https://github.com/GuruyuganKarthik8377/Treadle"]
+      ],
+      "result": "Built for the Tech4Bharat / GAVS Hackathon 2026, Theme 8, Problem 8.1. The demo data is made up",
+      "team": "Team Good Fellas. My part: the front-end shell and shared components",
+      "alt": "South India at night. A voice rises from one village as a waveform, satellites pass it on, and rings of light open in the other communities as the order reaches them."
+    },
+    {
+      "id": "finotch",
+      "name": "Finotch",
+      "group": "mission",
+      "shape": "wide",
+      "tag": "Mac app",
+      "line": "The MacBook notch, put to work",
+      "card": "Hover, and it opens: music with synced lyrics, calendar, focus timer, tasks and a shelf for files. A real product, with a 7-day free trial.",
+      "mark": [],
+      "stack": ["Swift", "SwiftUI", "Core Animation", "Razorpay"],
+      "buttons": [["window", "Try Finotch", "https://finotch.vercel.app/"], ["book", "Product Guide", "https://finotch.vercel.app/guide.html"]],
+      "result": "On sale, with a 7-day free trial, a one-time price and its own licence server",
+      "team": "",
+      "alt": "A MacBook floats beside a space station window at sunrise. Its notch is open, showing a song with a waveform and synced lyrics, a calendar, a focus timer, tasks and a file shelf."
+    },
+    {
+      "id": "dropwise",
+      "name": "Dropwise",
+      "group": "mission",
+      "shape": "wide",
+      "tag": "AI and water",
+      "line": "Fewer calls, less water",
+      "card": "AI requests cost water. Dropwise answers repeats from cache, sends easy questions to a small model and keeps the large one for the rest.",
+      "mark": ["22.5% fewer model calls, 24.1% fewer tokens", "Replaying 200 requests, a quarter repeats"],
+      "stack": ["Python"],
+      "buttons": [
+        ["window", "Website", "https://dropwise-three.vercel.app/"],
+        ["play", "Demo Video", "https://youtu.be/qcdsdRbtRNA"],
+        ["code", "Source Code", "https://github.com/Hariharaaa/Dropwise"]
+      ],
+      "result": "22.5% fewer model calls and 24.1% fewer tokens over 200 replayed requests, assuming a quarter are repeats: 45 from cache, 72 to the small model, 83 to the large one",
+      "team": "",
+      "alt": "A drop of water in microgravity bends the Earth behind it. Requests fall into it as beads of light: some return from cache, the others go on to a small model or a large one."
+    },
+    {
+      "id": "sakshyam",
+      "name": "Sakshyam",
+      "group": "mission",
+      "shape": "half",
+      "tag": "Public safety",
+      "line": "No passport, no alert",
+      "card": "Early warning for urban crime trends. It works by area, never by person, and every alert waits for human approval.",
+      "mark": ["Team Good Fellas, DATANYX'26", "I built the police console"],
+      "stack": ["Next.js", "FastAPI", "Supabase"],
+      "buttons": [["code", "Source Code", "https://github.com/Hariharaaa/Sakshyam"]],
+      "result": "Hackathon prototype for DATANYX'26. No lead time or false-alarm rate has been measured",
+      "team": "Harish Ram S (backend), Harishram B (trust), Guruyugan Karthik (analytics), Harihara Srinivas T (console)",
+      "alt": "A satellite scans a city at night, area by area. One area turns orange, three pieces of evidence join, and a ring closes once a person approves."
+    },
+    {
+      "id": "kavrix",
+      "name": "Kavrix",
+      "group": "mission",
+      "shape": "half",
+      "tag": "Public safety",
+      "line": "Sees a crush before it starts",
+      "card": "Counts people in drone footage and turns density and movement into a risk score from 0 to 100. Faces stay pixelated.",
+      "mark": ["Team Haven, CipherCop 2026", "Simulated drones, recorded footage"],
+      "stack": ["Python", "YOLOv8", "FastAPI", "React"],
+      "buttons": [["window", "Website", "https://kavrix-blond.vercel.app/"], ["code", "Source Code", "https://github.com/Hariharaaa/Kavrix"]],
+      "result": "Submitted to CipherCop 2026. Simulated drones and recorded footage",
+      "team": "Team Haven: Guruyugan Karthik, Harishram B, Harihara Srinivas T, Harish Ram S",
+      "alt": "A drone scans a crowded square. Where people stand too close together, the ground and the people light up orange."
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "group": "chain",
+      "shape": "wide",
+      "tag": "Privacy",
+      "line": "Prove you're fit for duty. Keep the scores.",
+      "card": "Three short tests cover memory, steady hands and speech. The scores stay private. The chain only holds an ID, a fingerprint of the result and one yes or no.",
+      "mark": [],
+      "stack": ["Python", "React", "Claude", "Midnight"],
+      "buttons": [["window", "Website", "https://dusk-proj.netlify.app/"], ["code", "Source Code", "https://github.com/Hariharaaa/DUSK"]],
+      "result": "A Midnight smart contract with a zero-knowledge check on who may write to it. No scores go on chain",
+      "team": "",
+      "alt": "The dark side of the Moon. Test scores glow inside a sealed glass sphere. Only a thin proof passes through a ring and lights up a glass pass that says fit for duty."
+    },
+    {
+      "id": "yonder",
+      "name": "Yonder",
+      "group": "chain",
+      "shape": "wide",
+      "tag": "Web3 game",
+      "line": "640 billion stars, none of them stored",
+      "card": "Fly between planets, dock with a spinning station, plant your flag on a star. Every place is worked out from its coordinates, and a Gno.land testnet can check the answer.",
+      "mark": [],
+      "stack": ["Three.js", "TypeScript", "Gno", "WebAssembly"],
+      "buttons": [["planet", "Play Yonder", "https://yonder-the-space.vercel.app"]],
+      "result": "Built for the Gnome Tavern Hackathon. The browser and the chain run the same code",
+      "team": "",
+      "alt": "A small spacecraft flies towards a planet. Half of it is land and sea, the other half is still the bare grid it is worked out from. A ringed giant hangs behind."
+    },
+    {
+      "id": "trustpay",
+      "name": "Trust-Pay",
+      "group": "chain",
+      "shape": "half",
+      "tag": "Payments",
+      "line": "Money that knows its purpose",
+      "card": "Funds locked to one kind of merchant, like bookshops for students. A smart contract keeps a public log of every step.",
+      "mark": [],
+      "stack": ["Solidity", "Hardhat", "Node.js", "Express"],
+      "buttons": [["code", "Source Code", "https://github.com/Hariharaaa/Trust-Pay"]],
+      "result": "A prototype. Its Solidity contract logs when a payment is created, released or refunded",
+      "team": "",
+      "alt": "Two satellites above the Earth. Coins travel from one to the other through a six-sided gate, and each gets an orange seal once it is logged."
+    },
+    {
+      "id": "dhrw",
+      "name": "DHRW",
+      "group": "chain",
+      "shape": "half",
+      "tag": "Health",
+      "line": "Your records, your permission",
+      "card": "Medical records on IPFS. A smart contract keeps their addresses, and the patient grants each doctor access.",
+      "mark": [],
+      "stack": ["Solidity", "Hardhat", "IPFS"],
+      "buttons": [["code", "Source Code", "https://github.com/Hariharaaa/DHRW"]],
+      "result": "A prototype. Access can be granted per record and per doctor",
+      "team": "Guruyugan Karthik (contract), Harihara Srinivas T, Harishram B",
+      "alt": "A medical research station with a strand of DNA behind glass. A patient's records circle it, and a ring opens for the one that has permission."
+    },
+    {
+      "id": "valtrix",
+      "name": "Valtrix",
+      "group": "chain",
+      "shape": "half",
+      "tag": "AI and finance",
+      "line": "Financial intelligence with AI",
+      "card": "Analyse companies and monitor portfolios in one place.",
+      "mark": [],
+      "stack": [],
+      "buttons": [],
+      "result": "",
+      "team": "",
+      "alt": "An observatory for companies. A lens passes over a field of glowing blue columns, and the ones worth a closer look turn orange."
+    },
+    {
+      "id": "disasterreliefrail",
+      "name": "DisasterReliefRail",
+      "group": "chain",
+      "shape": "half",
+      "tag": "Humanitarian aid",
+      "line": "Aid you can follow on the ledger",
+      "card": "A Stellar Testnet decentralized application featuring Freighter wallet integration, real-time XLM balance tracking, testnet payments, Stellar Expert verification and Friendbot funding.",
+      "mark": [],
+      "stack": ["React", "Stellar SDK", "Freighter", "Vercel"],
+      "buttons": [["window", "Website", "https://disasterreliefrail.vercel.app/"], ["code", "Source Code", "https://github.com/Hariharaaa/DisasterReliefRail"]],
+      "result": "Two Soroban contracts on Stellar Testnet: a relief fund and a register of recipients",
+      "team": "",
+      "alt": "Aid as light on a map of Asia. Routes leave one wallet for disaster regions, and a white ring closes round each one when the payment is confirmed."
+    }
+  ],
   "featured": [
     {
       "id": "vantage",
@@ -10,18 +228,37 @@
       "stack": ["Next.js", "TypeScript", "Gemini", "Puppeteer"],
       "action": "Explore Vantage",
       "url": "https://vantage-portfolio.netlify.app/",
-      "links": [
-        ["Code", "https://github.com/Hariharaaa/Vantage"]
-      ],
+      "links": [["Code", "https://github.com/Hariharaaa/Vantage"]],
       "alt": "Vantage, SEBI Jury Award at Global Fintech Fest 2026. A close look at the financial network under the world. Three glass rings stand for three funds. A hundred wires run down from them to thirteen companies, and twelve glowing ones end in the same bank: 12 percent of the money, held three ways. The portfolio is made up.",
       "inside": "look-through, step by step",
       "play": "Spot the hidden overlap",
       "flow": {
         "nodes": [
-          {"id": "holdings", "col": 0, "label": "Your holdings", "text": "Shares, funds, gold, EPF and bonds in one place. The prototype runs on synthetic portfolios."},
-          {"id": "look", "col": 1, "label": "Look-through\nopens every fund", "text": "Replaces each fund with the companies inside it, as far as its factsheet discloses them."},
-          {"id": "engine", "col": 2, "label": "Analytics engine\nplain arithmetic", "text": "Adds up every route to the same company and scores the portfolio from 0 to 100. No trained model is involved.", "hub": true},
-          {"id": "gemini", "col": 3, "label": "Gemini\nexplains them", "text": "Gets finished numbers and puts them in plain words. It may not produce new ones."},
+          {
+            "id": "holdings",
+            "col": 0,
+            "label": "Your holdings",
+            "text": "Shares, funds, gold, EPF and bonds in one place. The prototype runs on synthetic portfolios."
+          },
+          {
+            "id": "look",
+            "col": 1,
+            "label": "Look-through\nopens every fund",
+            "text": "Replaces each fund with the companies inside it, as far as its factsheet discloses them."
+          },
+          {
+            "id": "engine",
+            "col": 2,
+            "label": "Analytics engine\nplain arithmetic",
+            "text": "Adds up every route to the same company and scores the portfolio from 0 to 100. No trained model is involved.",
+            "hub": true
+          },
+          {
+            "id": "gemini",
+            "col": 3,
+            "label": "Gemini\nexplains them",
+            "text": "Gets finished numbers and puts them in plain words. It may not produce new ones."
+          },
           {"id": "dash", "col": 4, "label": "Dashboard\nscore, overlap, findings", "text": "Every figure opens to show the arithmetic behind it."},
           {"id": "pdf", "col": 4, "label": "Nine-section PDF\nPuppeteer", "text": "The same analysis as a printable review."}
         ],
@@ -51,19 +288,29 @@
       "play": "Take on three missions",
       "flow": {
         "nodes": [
-          {"id": "pkg", "col": 0, "label": "One Gno package\nthe rules of the universe", "text": "Works out any star, planet or orbit from its coordinates."},
+          {
+            "id": "pkg",
+            "col": 0,
+            "label": "One Gno package\nthe rules of the universe",
+            "text": "Works out any star, planet or orbit from its coordinates."
+          },
           {"id": "wasm", "col": 1, "label": "Compiled to\nWebAssembly", "text": "The same source, built to run inside the browser."},
           {"id": "chain", "col": 1, "label": "Deployed on a\nGno.land testnet", "text": "The same source again, running on a blockchain node."},
-          {"id": "browser", "col": 2, "label": "Browser\ndraws your star", "text": "Three.js draws whatever the package computes. Nothing is downloaded from a star catalogue."},
-          {"id": "ask", "col": 3, "label": "Ask the chain\ncompare every value", "text": "Sends the same question to the node and compares both answers, value by value.", "hub": true}
+          {
+            "id": "browser",
+            "col": 2,
+            "label": "Browser\ndraws your star",
+            "text": "Three.js draws whatever the package computes. Nothing is downloaded from a star catalogue."
+          },
+          {
+            "id": "ask",
+            "col": 3,
+            "label": "Ask the chain\ncompare every value",
+            "text": "Sends the same question to the node and compares both answers, value by value.",
+            "hub": true
+          }
         ],
-        "edges": [
-          ["pkg", "wasm"],
-          ["pkg", "chain"],
-          ["wasm", "browser"],
-          ["browser", "ask"],
-          ["chain", "ask"]
-        ]
+        "edges": [["pkg", "wasm"], ["pkg", "chain"], ["wasm", "browser"], ["browser", "ask"], ["chain", "ask"]]
       }
     },
     {
@@ -72,27 +319,45 @@
       "category": "Climate",
       "headline": "LEVee pays responders up to 72 hours before landfall",
       "description": "Relief money usually arrives after the storm. LEVee collects pledges once, watches the forecast, and pays vetted local groups while there is still time to use the money.",
-      "insight": "Claude agents advise, and only published rules can move money. Three of them have to pass at once. It runs on PayPal's sandbox, so no real money has moved.",
+      "insight": "Claude agents advise, and only published rules can move money. All of them have to pass at once. It runs on PayPal's sandbox, so no real money has moved.",
       "stack": ["Next.js", "TypeScript", "Claude", "PayPal"],
       "action": "Watch LEVee",
       "url": "https://youtu.be/SCKDH2wnVVg",
       "cover": "https://levee-pi.vercel.app/",
-      "links": [
-        ["Website", "https://levee-pi.vercel.app/"],
-        ["Code", "https://github.com/Hariharaaa/LEVee"]
-      ],
+      "links": [["Website", "https://levee-pi.vercel.app/"], ["Code", "https://github.com/Hariharaaa/LEVee"]],
       "alt": "LEVee, Hurricane Helene replayed over the miniature coast. The storm's forecast track passes three numbered rings on its way to the city, one for each rule: an orange or red alert, landfall within 72 hours, confidence of 70 or more. Orange lines then carry money to the responders, 53 hours before landfall. The payouts are simulated on PayPal's sandbox.",
       "inside": "from forecast to payment",
       "play": "Explore the decision",
       "flow": {
         "nodes": [
           {"id": "feeds", "col": 0, "label": "Forecasts\nGDACS, NHC, GloFAS", "text": "Public storm and flood forecasts, plus news."},
-          {"id": "sentinel", "col": 1, "label": "Sentinel\nconfidence score", "text": "A Claude agent that reads the forecasts and cites a source for every claim."},
-          {"id": "alloc", "col": 1, "label": "Allocator\nproposes a split", "text": "A Claude agent. If the rules refuse its split, the money is divided equally."},
-          {"id": "policy", "col": 2, "label": "Policy Engine\nfixed rules", "text": "The only part that can charge or pay. Orange or Red alert, landfall within 72 hours, confidence of 70 or more.", "hub": true},
+          {
+            "id": "sentinel",
+            "col": 1,
+            "label": "Sentinel\nconfidence score",
+            "text": "A Claude agent that reads the forecasts and cites a source for every claim."
+          },
+          {
+            "id": "alloc",
+            "col": 1,
+            "label": "Allocator\nproposes a split",
+            "text": "A Claude agent. If the rules refuse its split, the money is divided equally."
+          },
+          {
+            "id": "policy",
+            "col": 2,
+            "label": "Policy Engine\nfixed rules",
+            "text": "The only part that can charge or pay. Orange or Red alert, landfall within 72 hours, confidence of 70 or more.",
+            "hub": true
+          },
           {"id": "donors", "col": 3, "label": "Donors", "text": "Get a notice and 60 minutes to skip before anything is charged."},
           {"id": "resp", "col": 3, "label": "Vetted responders", "text": "Local groups a person has approved. Each gets at most $2,000 per tranche."},
-          {"id": "verify", "col": 4, "label": "Verifier", "text": "A Claude agent that checks receipts and photos after landfall. Anything doubtful goes to a person."}
+          {
+            "id": "verify",
+            "col": 4,
+            "label": "Verifier",
+            "text": "A Claude agent that checks receipts and photos after landfall. Anything doubtful goes to a person."
+          }
         ],
         "edges": [
           ["feeds", "sentinel"],
@@ -115,28 +380,35 @@
       "stack": ["Python", "YOLOv8", "FastAPI", "React"],
       "action": "Explore Kavrix",
       "url": "https://kavrix-blond.vercel.app/",
-      "links": [
-        ["Code", "https://github.com/Hariharaaa/Kavrix"]
-      ],
+      "links": [["Code", "https://github.com/Hariharaaa/Kavrix"]],
       "alt": "Kavrix: Warns officers as a crowd turns dangerous.",
       "inside": "early warnings, private faces, signed evidence",
       "flow": {
         "nodes": [
           {"id": "video", "col": 0, "label": "Recorded drone\nfootage", "text": "Public datasets and recorded clips. There is no drone hardware."},
-          {"id": "crowd", "col": 1, "label": "Crowd AI\ndensity, motion, risk", "text": "Counts people with YOLOv8 and corrects for the drone's own movement."},
-          {"id": "face", "col": 1, "label": "Face AI\nconsented watchlist", "text": "Everyone not on the list is pixelated, and nothing about them is stored."},
-          {"id": "api", "col": 2, "label": "FastAPI backend\nhash chain, signing", "text": "Chains every event with SHA-256 and signs each run with Ed25519.", "hub": true},
+          {
+            "id": "crowd",
+            "col": 1,
+            "label": "Crowd AI\ndensity, motion, risk",
+            "text": "Counts people with YOLOv8 and corrects for the drone's own movement."
+          },
+          {
+            "id": "face",
+            "col": 1,
+            "label": "Face AI\nconsented watchlist",
+            "text": "Everyone not on the list is pixelated, and nothing about them is stored."
+          },
+          {
+            "id": "api",
+            "col": 2,
+            "label": "FastAPI backend\nhash chain, signing",
+            "text": "Chains every event with SHA-256 and signs each run with Ed25519.",
+            "hub": true
+          },
           {"id": "map", "col": 3, "label": "Command map\nReact", "text": "Alerts arrive live, with the evidence attached."},
           {"id": "officer", "col": 3, "label": "Officer\nconfirms, resolves", "text": "A match is only a suggestion until an officer confirms it."}
         ],
-        "edges": [
-          ["video", "crowd"],
-          ["video", "face"],
-          ["crowd", "api"],
-          ["face", "api", "suggestion only"],
-          ["api", "map", "live"],
-          ["api", "officer"]
-        ]
+        "edges": [["video", "crowd"], ["video", "face"], ["crowd", "api"], ["face", "api", "suggestion only"], ["api", "map", "live"], ["api", "officer"]]
       }
     },
     {
@@ -149,9 +421,7 @@
       "stack": ["Swift", "SwiftUI", "Core Animation", "Razorpay"],
       "action": "Try Finotch",
       "url": "https://finotch.vercel.app/",
-      "links": [
-        ["Guide", "https://finotch.vercel.app/guide.html"]
-      ],
+      "links": [["Guide", "https://finotch.vercel.app/guide.html"]],
       "alt": "Finotch: The MacBook notch, put to work.",
       "inside": "what lives in the notch",
       "flow": {
@@ -160,12 +430,7 @@
           {"id": "open", "col": 1, "label": "Open panel", "text": "Music, calendar, tasks, timer, teleprompter, volume and shelf.", "hub": true},
           {"id": "pop", "col": 1, "label": "Pop-up", "text": "Volume, brightness, battery and AirPods slide out, then slip back."}
         ],
-        "edges": [
-          ["closed", "open", "hover"],
-          ["open", "closed", "move away"],
-          ["closed", "pop", "something changes"],
-          ["pop", "closed", "a moment later"]
-        ]
+        "edges": [["closed", "open", "hover"], ["open", "closed", "move away"], ["closed", "pop", "something changes"], ["pop", "closed", "a moment later"]]
       }
     },
     {
@@ -178,27 +443,45 @@
       "stack": ["Python", "React", "Claude", "Midnight"],
       "action": "Explore Dusk",
       "url": "https://dusk-proj.netlify.app/",
-      "links": [
-        ["Code", "https://github.com/Hariharaaa/DUSK"]
-      ],
+      "links": [["Code", "https://github.com/Hariharaaa/DUSK"]],
       "alt": "Dusk: Privacy-preserving readiness screening.",
       "inside": "what stays private, what goes public",
       "flow": {
         "nodes": [
-          {"id": "tests", "col": 0, "label": "Three short tests\nmemory, hands, voice", "text": "Memory and reaction time, a hand held up to the webcam and a traced spiral, then 30 seconds of reading aloud."},
-          {"id": "score", "col": 1, "label": "Scoring\nfixed rules", "text": "Four scores from 0 to 100. An average of 60 or more is fit for duty. No AI is involved in the decision.", "hub": true},
-          {"id": "brief", "col": 2, "label": "Claude\nwrites the briefing", "text": "Puts the scores into words. It can't change them, and a plain template steps in if it is unavailable."},
+          {
+            "id": "tests",
+            "col": 0,
+            "label": "Three short tests\nmemory, hands, voice",
+            "text": "Memory and reaction time, a hand held up to the webcam and a traced spiral, then 30 seconds of reading aloud."
+          },
+          {
+            "id": "score",
+            "col": 1,
+            "label": "Scoring\nfixed rules",
+            "text": "Four scores from 0 to 100. An average of 60 or more is fit for duty. No AI is involved in the decision.",
+            "hub": true
+          },
+          {
+            "id": "brief",
+            "col": 2,
+            "label": "Claude\nwrites the briefing",
+            "text": "Puts the scores into words. It can't change them, and a plain template steps in if it is unavailable."
+          },
           {"id": "store", "col": 2, "label": "Private record", "text": "The full scores stay in Dusk's own database."},
-          {"id": "chain", "col": 2, "label": "Midnight\nfingerprint and result", "text": "The blockchain holds the employee ID, fit or not fit, and a SHA-256 fingerprint of the full result. No scores."},
-          {"id": "pass", "col": 3, "label": "Readiness passport\nQR code", "text": "A supervisor scans it. If the record was changed afterwards, its fingerprint no longer matches the one on the chain."}
+          {
+            "id": "chain",
+            "col": 2,
+            "label": "Midnight\nfingerprint and result",
+            "text": "The blockchain holds the employee ID, fit or not fit, and a SHA-256 fingerprint of the full result. No scores."
+          },
+          {
+            "id": "pass",
+            "col": 3,
+            "label": "Readiness passport\nQR code",
+            "text": "A supervisor scans it. If the record was changed afterwards, its fingerprint no longer matches the one on the chain."
+          }
         ],
-        "edges": [
-          ["tests", "score"],
-          ["score", "brief"],
-          ["score", "store", "full scores"],
-          ["score", "chain", "SHA-256"],
-          ["chain", "pass"]
-        ]
+        "edges": [["tests", "score"], ["score", "brief"], ["score", "store", "full scores"], ["score", "chain", "SHA-256"], ["chain", "pass"]]
       }
     }
   ],
@@ -213,10 +496,7 @@
       "coverUrl": "https://dropwise-three.vercel.app/",
       "alt": "Dropwise: of 200 requests, 45 are answered from cache, 72 go to a small model and 83 to a large one.",
       "text": "measures the water behind AI requests and cuts the waste, with 22.5% fewer model calls and 24.1% fewer tokens in a 200-request test that replayed recorded answers and repeated a quarter of its prompts",
-      "links": [
-        ["Website", "https://dropwise-three.vercel.app/"],
-        ["Video", "https://youtu.be/qcdsdRbtRNA"]
-      ]
+      "links": [["Website", "https://dropwise-three.vercel.app/"], ["Video", "https://youtu.be/qcdsdRbtRNA"]]
     },
     {
       "name": "Valter.ai",
@@ -243,9 +523,7 @@
       "stack": ["Python", "XGBoost"],
       "url": "https://github.com/Hariharaaa/CarbonPredictor",
       "text": "estimates company Scope 1 and 2 emissions with XGBoost, explained with SHAP",
-      "links": [
-        ["Website", "https://carbonpredictor.streamlit.app/"]
-      ]
+      "links": [["Website", "https://carbonpredictor.streamlit.app/"]]
     },
     {
       "name": "ESG Controversy Detection",
@@ -257,6 +535,15 @@
       "links": []
     },
     {
+      "name": "Treadle",
+      "group": "AI and data",
+      "category": "Community",
+      "stack": ["Next.js", "TypeScript"],
+      "url": "https://github.com/GuruyuganKarthik8377/Treadle",
+      "text": "a voice-first order co-pilot for women's self-help groups, a team build for the Tech4Bharat / GAVS Hackathon 2026",
+      "links": [["Website", "https://treadle-alpha.vercel.app"], ["Video", "https://youtu.be/4X1-LVERVUs"]]
+    },
+    {
       "name": "Sakshyam",
       "group": "AI and data",
       "category": "Public safety",
@@ -266,12 +553,11 @@
       "links": []
     },
     {
-      "name": "AuthentiQ.ai",
-      "group": "AI and data",
-      "category": "Web3 and games",
+      "name": "Valtrix",
+      "group": "Fintech",
+      "category": "Fintech",
       "stack": [],
-      "url": "https://github.com/Hariharaaa/AuthentiQ.ai",
-      "text": "document verification that flags fraud and anchors integrity on a blockchain",
+      "text": "AI-powered financial intelligence: analyse companies and monitor portfolios",
       "links": []
     },
     {
@@ -326,9 +612,7 @@
       "stack": ["Stellar"],
       "url": "https://github.com/Hariharaaa/DisasterReliefRail",
       "text": "transparent aid payments through two Soroban contracts on Stellar testnet",
-      "links": [
-        ["Website", "https://disasterreliefrail.vercel.app/"]
-      ]
+      "links": [["Website", "https://disasterreliefrail.vercel.app/"]]
     },
     {
       "name": "FullMoon",
@@ -337,9 +621,7 @@
       "stack": ["Midnight"],
       "url": "https://github.com/Hariharaaa/Moonlight",
       "text": "sealed-bid auctions with zero-knowledge proofs, approved at Level 6 of the Midnight Builder Challenge",
-      "links": [
-        ["Website", "https://moonlight-nine-theta.vercel.app/"]
-      ]
+      "links": [["Website", "https://moonlight-nine-theta.vercel.app/"]]
     },
     {
       "name": "DHRW",

@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 DATA, OUT, README = ROOT / "data/activity.json", ROOT / "assets/generated", ROOT / "README.md"
 LOGIN = "Hariharaaa"
-WEEKS = 26
+WEEKS = 53  # all that GitHub sends: the last 12 months
 RESTAMP_HOURS = 24  # with nothing new, save the sync time this often, so a quiet week is 7 commits and not 168
 ROUTINE = re.compile(r"^(initial commit|merge\b|bump\b|chore\(deps|update (readme|license)|update copyright|revert\b)", re.I)
 
@@ -69,13 +69,14 @@ def summarize(user, now):
         for e in r["languages"]["edges"]:
             sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
     whole = sum(sizes.values()) or 1
+    year = (now - dt.timedelta(days=365)).strftime("%Y-%m-%d")
     top = sorted(sizes.items(), key=lambda kv: -kv[1])[:3]
     languages = [[name, round(100 * size / whole)] for name, size in top]
     releases = [dict(repo=r["name"], tag=x["tagName"], date=x["publishedAt"][:10], url=x["url"]) for r in work
                 for x in r["releases"]["nodes"] if not x["isDraft"] and x["publishedAt"]]
     return dict(refreshed=now.strftime("%Y-%m-%dT%H:%MZ"), total=calendar["totalContributions"], days=days, commits=timeline,
                 recent=[dict(repo=r["name"], date=r["pushedAt"][:10]) for r in work[:5]],
-                repos=user["repositories"]["totalCount"], stars=sum(r["stargazerCount"] for r in repos),
+                active=sum(r["pushedAt"][:10] >= year for r in repos), repos=user["repositories"]["totalCount"], stars=sum(r["stargazerCount"] for r in repos),
                 languages=languages + [["Other", 100 - sum(v for _, v in languages)]],
                 releases=sorted(releases, key=lambda x: x["date"], reverse=True)[:3])
 

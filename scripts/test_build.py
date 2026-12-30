@@ -1,7 +1,7 @@
 """python3 -m unittest discover -s scripts"""
 import unittest
 
-from build_readme import activity, link, picture
+from build_readme import PROJECTS, ROOT, activity, buttons, fill, keys, link, row
 from build_site import to_html
 
 
@@ -14,26 +14,42 @@ class Build(unittest.TestCase):
                 link(url, "x")
 
     def test_empty_lists_are_left_out(self):
-        data = {"refreshed": "2026-12-29T04:01Z", "total": 0, "repos": 0, "stars": 0, "languages": [], "days": [], "commits": [], "recent": [], "releases": []}
+        data = {"refreshed": "2026-12-29T04:01Z", "total": 0, "active": 0, "repos": 0, "stars": 0, "languages": [], "days": [], "commits": [], "recent": [], "releases": []}
         for heading in ("Latest public commit", "Recently active", "Latest releases"):
             self.assertNotIn(heading, activity(data))
         data["releases"] = [{"tag": "v1", "repo": "x", "url": "https://github.com/Hariharaaa/x/releases/v1", "date": "2026-12-01"}]
         self.assertIn("Latest releases", activity(data))
 
-    def test_still_picture_for_reduced_motion(self):
-        """The animated files are offered only to visitors who haven't asked for less motion, desktop first."""
-        import re
-        rows = re.findall(r'media="([^"]+)" srcset="([^"]+)"', picture("hero/hero", "x", moves=True))
-        self.assertEqual(len(rows), 8)
-        self.assertTrue(all(("no-preference" in media) == ("-motion" in file) for media, file in rows))
-        self.assertEqual([file for media, file in rows if "no-preference" not in media][0], "assets/hero/hero-dark.webp")
-        self.assertTrue(all("min-width" in rows[i][0] for i in (0, 1, 4, 5)))
+    def test_replaced_projects_stay_replaced(self):
+        """Finotch, Valtrix and DisasterReliefRail took these places, and there is no open source section any more."""
+        places = [ROOT / "README.md", *ROOT.glob("data/*.json"), *ROOT.glob("data/walkthroughs/*.md"), *ROOT.glob("site/*.html"), ROOT / "site/script.js"]
+        text = " ".join(p.read_text().lower() for p in places)
+        for gone in ("prompt security gateway", "authentiq", "crowdfund", "open source", "open-source"):
+            self.assertNotIn(gone, text)
+        names = [m["name"] for m in PROJECTS["missions"]]
+        self.assertEqual(len(names), len(set(names)))
+        for name in ("Finotch", "Valtrix", "DisasterReliefRail"):
+            self.assertIn(name, names)
+
+    def test_every_button_is_drawn_and_linked(self):
+        drawn = {file for file, *_ in keys()}
+        for m in PROJECTS["missions"]:
+            for file, _, word, _, url in row(m):
+                self.assertIn(file, drawn)
+                self.assertIn(f'href="{url}"', buttons(row(m)))
+        for file in drawn:
+            for end in ("", "-mobile"):
+                self.assertTrue((ROOT / f"assets/buttons/{file}{end}.svg").exists(), file + end)
+
+    def test_own_words_survive(self):
+        """Only what stands between the markers is replaced."""
+        readme = (ROOT / "README.md").read_text().replace("<!-- control:start -->", "My own paragraph.\n\n<!-- control:start -->")
+        self.assertIn("My own paragraph.", fill(readme))
 
     def test_world_has_every_place(self):
         """Every featured project has a camera, a landmark and a link on the site, and the model has the points they sit on."""
         import json
         import re
-        from build_readme import PROJECTS, ROOT
         code, page, model = (ROOT / "site/world.js").read_text(), (ROOT / "site/index.html").read_text(), (ROOT / "assets/models/world.glb").read_bytes()
         views, marks = code.split("const VIEWS")[1].split("\n}")[0], code.split("const marks")[1].split("\n")[0]
         for p in PROJECTS["featured"]:

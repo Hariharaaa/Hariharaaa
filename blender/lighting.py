@@ -49,6 +49,7 @@ def studio(theme, exposure=0.0):
     cycles.max_bounces, cycles.glossy_bounces, cycles.transmission_bounces, cycles.transparent_max_bounces = 10, 6, 10, 16
     cycles.sample_clamp_indirect, cycles.blur_glossy = 6, .4
     cycles.caustics_reflective = cycles.caustics_refractive = False
+    cycles.volume_biased = True  # the default way of tracing clouds and air leaves bright green and red sparks
     scene.render.film_transparent = True
     scene.render.use_persistent_data = True
     scene.render.image_settings.file_format, scene.render.image_settings.color_mode = "PNG", "RGBA"
@@ -64,7 +65,7 @@ def softbox(name, at, to, size, power, color="#FFFFFF", spread=170, seen=True):
     data.spread = math.radians(spread)
     thing = bpy.data.objects.new(name, data)
     aim(thing, at, to)
-    thing.visible_glossy = seen
+    thing.visible_glossy, thing.visible_camera = seen, False
     bpy.context.scene.collection.objects.link(thing)
     return thing
 

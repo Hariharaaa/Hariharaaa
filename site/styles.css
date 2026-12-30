@@ -1,12 +1,12 @@
 @font-face { font-family: "Inter Tight"; src: url(fonts/inter-tight.woff) format("woff"); font-weight: 300 600; font-display: swap }
 :root {
   color-scheme: dark;
-  --bg: #070809; --panel: #0e1013; --lift: #15171b; --ink: #f5f5f7; --dim: #a8adb5; --line: #292c33; --accent: #ff5733;
+  --bg: #030508; --panel: #080e19; --lift: #151b26; --ink: #f2f5fa; --dim: #a5b1c2; --line: #25303f; --accent: #ff713d; --info: #45d9ff;
   font: 400 17px/1.6 "Inter Tight", system-ui, sans-serif;
 }
-:root[data-theme="light"] { color-scheme: light; --bg: #f5f5f7; --panel: #fbfbfc; --lift: #fff; --ink: #111216; --dim: #55565e; --line: #dadbe0; --accent: #c93a14 }
+:root[data-theme="light"] { color-scheme: light; --bg: #f5f5f7; --panel: #fbfbfc; --lift: #fff; --ink: #111216; --dim: #55565e; --line: #dadbe0; --accent: #c93a14; --info: #0b6a8c }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) { color-scheme: light; --bg: #f5f5f7; --panel: #fbfbfc; --lift: #fff; --ink: #111216; --dim: #55565e; --line: #dadbe0; --accent: #c93a14 }
+  :root:not([data-theme="dark"]) { color-scheme: light; --bg: #f5f5f7; --panel: #fbfbfc; --lift: #fff; --ink: #111216; --dim: #55565e; --line: #dadbe0; --accent: #c93a14; --info: #0b6a8c }
 }
 * { box-sizing: border-box; min-width: 0 }
 [hidden] { display: none !important }
@@ -65,6 +65,14 @@ h1 { font-size: clamp(3.6rem, 7.6vw, 6.8rem); line-height: .94; letter-spacing: 
 .button:hover { background: var(--accent) }
 .about-me { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(32px, 5vw, 80px); align-items: end }
 .about-me p { color: var(--dim); max-width: 52ch } .about-me p:first-child { color: var(--ink); font-size: clamp(1.6rem, 3.3vw, 2.6rem); line-height: 1.18; font-weight: 300; letter-spacing: -.025em; max-width: 19em }
+
+/* the README's films, one for each project. They are lit for the dark, so their frame stays dark in both themes */
+#films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; margin-top: 44px; padding: 0; list-style: none }
+#films li { grid-column: span 6; display: grid; align-content: start; gap: 10px } #films li.big { grid-column: span 12 }
+#films img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #030508; margin-bottom: 6px }
+#films b { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.1 } #films .big b { font-size: clamp(2.2rem, 4vw, 3.2rem) } #films p { color: var(--dim); max-width: 62ch } #films small { color: var(--info); font-size: .92rem }
+#films .links { display: flex; flex-wrap: wrap; gap: 6px 20px }
+@media (max-width: 860px) { #films li { grid-column: span 12 } }
 
 /* three products get the full width, the next three share a panel */
 .project { padding-block: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); display: grid; gap: 28px }

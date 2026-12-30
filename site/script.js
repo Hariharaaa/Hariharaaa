@@ -249,10 +249,10 @@ function section(p) {
   labs[p.id](lab)
   return el
 }
+const SHAPES = { lead: [1200, 680], wide: [1200, 560], half: [840, 480] }  // how each film was shot
 function art(p, name = p.art, alt = p.alt, loading = 'lazy') {
-  const img = h('img', { alt, loading, width: name === 'dropwise' ? 1200 : 760, height: name === 'dropwise' ? 420 : 560 }), paint = () => { img.src = `assets/projects/${name}-${light() ? 'light' : 'dark'}.${name === 'dropwise' ? 'svg' : 'webp'}` }
-  paint(); themed.push(paint)
-  return img
+  const [width, height] = SHAPES[projects.missions.find(m => m.id === name).shape]
+  return h('img', { src: `films/${name}.webp`, alt, loading, width, height })
 }
 
 const rest = projects.featured.slice(PROMINENT), panels = Object.fromEntries(rest.map(p => [p.id, section(p)]))
@@ -267,6 +267,12 @@ const picker = h('div', { class: 'picker', role: 'tablist', 'aria-label': 'Three
 } }, tabs)
 $('#featured').replaceChildren(...projects.featured.slice(0, PROMINENT).map(section), h('div', { class: 'others' }, picker, Object.values(panels)))
 choose(rest[0].id)
+
+// ---- the films --------------------------------------------------------------------------------------------
+
+$('#films').append(...projects.missions.map(m => h('li', { class: m.shape === 'lead' ? 'big' : '' },
+  h('picture', {}, h('source', { srcset: `films/${m.id}.avif`, type: 'image/avif', media: '(prefers-reduced-motion: no-preference)' }), art(m, m.id)),
+  h('small', {}, [m.tag, ...m.mark].join(' · ')), h('b', {}, m.name), h('p', {}, m.card), h('div', { class: 'links' }, m.buttons.map(([, words, url]) => link([words, url]))))))
 
 /** Goes to a section or a project. A project in the shared panel is picked first, because hidden things can't be scrolled to. */
 function visit(id, behavior) {
@@ -328,7 +334,7 @@ function map(data) {
   $('#map').replaceChildren(h('div', { class: 'land' }, canvas, tip), months,
     h('div', { class: 'reading' }, slider('From above to ground level', { min: 0, max: 1, step: .01, value: view, wide: true, input: v => ground.look(view = v) }), h('span', { class: 'note' }, 'Drag to change where you stand')),
     h('details', { class: 'how' }, h('summary', {}, 'Read it as a list'), h('ul', { class: 'days' }, [...live].reverse().map(([date, n]) => h('li', {}, `${day(date)}: ${n}`)))))
-  $('#activity-words').textContent = `${data.total} public contributions in the past year. This is the last six months: weeks run left to right, weekdays back to front, and every dot is a real day.`
+  $('#activity-words').textContent = `${data.total} public contributions in the past year. Weeks run left to right, weekdays back to front, and every dot is a real day.`
 }
 themed.push(() => ground.draw())
 
