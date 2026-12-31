@@ -1,18 +1,18 @@
 @font-face { font-family: "Inter Tight"; src: url(fonts/inter-tight.woff) format("woff"); font-weight: 300 600; font-display: swap }
 :root {
   color-scheme: dark;
-  --bg: #070809; --panel: #111317; --lift: #1a1e23; --ink: #f5f5f7; --dim: #a7adb5; --line: #262b31; --accent: #ff5a1f; --info: #ffac44; --metal: linear-gradient(#343a42, #1b1f24 48%, #14171b);
+  --bg: #030508; --panel: #080e19; --lift: #151b26; --ink: #f2f5fa; --dim: #a5b1c2; --line: #25303f; --accent: #ff713d; --info: #45d9ff;
   font: 400 17px/1.6 "Inter Tight", system-ui, sans-serif;
 }
-:root[data-theme="light"] { color-scheme: light; --bg: #f5f5f7; --panel: #fbfbfc; --lift: #fff; --ink: #111317; --dim: #4d535b; --line: #d3d7dc; --accent: #c43c08; --info: #8a5200; --metal: linear-gradient(#fff, #e6e9ec 48%, #d5d9dd) }
+:root[data-theme="light"] { color-scheme: light; --bg: #f5f5f7; --panel: #fbfbfc; --lift: #fff; --ink: #111216; --dim: #55565e; --line: #dadbe0; --accent: #c93a14; --info: #0b6a8c }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) { color-scheme: light; --bg: #f5f5f7; --panel: #fbfbfc; --lift: #fff; --ink: #111317; --dim: #4d535b; --line: #d3d7dc; --accent: #c43c08; --info: #8a5200; --metal: linear-gradient(#fff, #e6e9ec 48%, #d5d9dd) }
+  :root:not([data-theme="dark"]) { color-scheme: light; --bg: #f5f5f7; --panel: #fbfbfc; --lift: #fff; --ink: #111216; --dim: #55565e; --line: #dadbe0; --accent: #c93a14; --info: #0b6a8c }
 }
 * { box-sizing: border-box; min-width: 0 }
 [hidden] { display: none !important }
 html { scroll-behavior: smooth; scroll-padding-top: 88px }
 body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: clip }
-h1, h2, h3 { font-weight: 500; line-height: 1.02; letter-spacing: -.035em; margin: 0; text-wrap: balance }
+h1, h2, h3 { font-weight: 300; line-height: 1.02; letter-spacing: -.035em; margin: 0; text-wrap: balance }
 h2 { font-size: clamp(2.6rem, 6vw, 4.6rem) }
 p, figure, ol, ul { margin: 0 }
 p { text-wrap: pretty }
@@ -39,18 +39,18 @@ main > section { width: min(1240px, 100% - clamp(36px, 9vw, 128px)); margin: 0 a
 .find:hover, .theme:hover { color: var(--ink); border-color: var(--dim) }
 kbd { font: inherit; font-size: .85rem }
 
-.hero { position: relative; border: 0 !important; min-height: min(860px, 100svh - 64px); display: grid; grid-template-rows: 1fr auto auto; gap: 20px; padding-block: clamp(32px, 5vw, 64px) 28px !important }
-.world { overflow-x: clip; position: absolute; inset: 0 calc(50% - 50vw) }
-/* the still is sized the way core.js sizes the live one, 3.9 by 4.25, so one fades into the other */
-#frame { position: absolute; inset: 20px 2% 158px 44%; container-type: size } #frame img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(130.8cqw, 120cqh); height: auto }
+.hero { position: relative; border: 0 !important; min-height: min(860px, 100svh - 64px); display: grid; grid-template-rows: 1fr auto; gap: 36px; padding-block: clamp(32px, 5vw, 64px) 28px !important }
+.world { position: absolute; inset: 0 calc(50% - 50vw) }
+/* the still is sized the way world.js sizes the live one, 5.5 metres by 4.5, so one fades into the other */
+#frame { position: absolute; inset: 12px 1% 104px 41%; container-type: size } #frame img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(100cqw, 122.2cqh); height: auto }
 #live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; touch-action: pan-y; cursor: grab } #live:active { cursor: grabbing }
 .ready #live { opacity: 1 } .ready #frame img { opacity: 0; transition: opacity .5s .5s }
-.away #live { mask-image: linear-gradient(90deg, transparent 42%, #000 64%), linear-gradient(#000 78%, transparent 94%); mask-composite: intersect }
+.away #live { mask-image: linear-gradient(90deg, transparent 32%, #000 60%), linear-gradient(#000 74%, transparent 90%); mask-composite: intersect }
 #marks span { position: absolute; left: 0; top: 0; padding: 0 0 0 32px; font-size: .95rem; line-height: 0; color: var(--ink); pointer-events: none; opacity: 0; transition: opacity .3s; white-space: nowrap }
 #marks span::before { content: ""; position: absolute; left: 0; top: 0; width: 32px; border-top: 1px solid var(--dim) } #marks span::after { content: ""; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink) }
 #marks b { font-weight: 400; background: color-mix(in srgb, var(--bg) 80%, transparent); border-radius: 4px; padding: 5px 9px }
 #marks .on { opacity: 1 } #marks .hot b { font-weight: 600 } #marks .hot::after { background: var(--accent) } #marks .hot::before { border-color: var(--accent) }
-.intro { position: relative; display: flex; flex-direction: column; align-items: start; gap: 22px; max-width: min(500px, 42%); pointer-events: none } .intro a, .intro button { pointer-events: auto }
+.intro { position: relative; display: flex; flex-direction: column; align-items: start; gap: 22px; max-width: min(540px, 44%); pointer-events: none } .intro a, .intro button { pointer-events: auto }
 .tour { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line) }
 .tour a { display: grid; padding: 16px 8px 14px 0; text-decoration: none; color: var(--dim); font-size: .92rem; line-height: 1.4; border-top: 2px solid transparent; margin-top: -1px; transition: border-color .25s } .tour b { font-weight: 400; font-size: 1.05rem; color: var(--ink) }
 .tour a:hover { border-color: var(--dim) } .tour a[aria-current] { border-color: var(--accent) }
@@ -61,24 +61,17 @@ h1 { font-size: clamp(3.6rem, 7.6vw, 6.8rem); line-height: .94; letter-spacing: 
 .claim { color: var(--dim); font-size: clamp(1.25rem, 2.1vw, 1.65rem); line-height: 1.35; max-width: 23em }
 .claim strong { color: var(--ink); font-weight: 400 }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px }
-/* a machined switch: brushed metal, a bright top edge and an orange line underneath */
-.button, .switches button { background: var(--metal); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 12px 20px; font-weight: 600; text-decoration: none; box-shadow: inset 0 1px #ffffff2e, inset 0 -2px var(--accent), 0 6px 16px -8px #0009; transition: box-shadow .2s, translate .2s }
-.button:hover, .switches button:hover { box-shadow: inset 0 1px #ffffff2e, inset 0 -4px var(--accent), 0 6px 16px -8px #0009 } .button:active, .switches button:active { translate: 0 1px }
-.switches { position: relative; display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: 10px 14px; pointer-events: none } .switches > * { pointer-events: auto } .switches .note { order: -1; margin-right: 8px; pointer-events: none }
-.switches button { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; font-weight: 400; font-size: .95rem; box-shadow: inset 0 1px #ffffff2e, 0 6px 16px -8px #0009 } .switches i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); box-shadow: inset 0 0 0 1px var(--dim) } .switches [aria-pressed=true] i { background: var(--accent); box-shadow: 0 0 8px var(--accent) }
-.intro h1, .role { transition: font-size .5s cubic-bezier(.5, 0, .1, 1), opacity .3s } .away h1 { font-size: clamp(1.9rem, 2.9vw, 2.5rem); letter-spacing: -.035em } .away h1 br, .away .role { display: none }
-.away .switches .note { opacity: 0 }
-.part { color: var(--accent); font-weight: 600; font-size: 1.15rem }
+.button { background: var(--ink); color: var(--bg); border-radius: 6px; padding: 12px 20px; font-weight: 600; text-decoration: none; transition: background .2s }
+.button:hover { background: var(--accent) }
 .about-me { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(32px, 5vw, 80px); align-items: end }
 .about-me p { color: var(--dim); max-width: 52ch } .about-me p:first-child { color: var(--ink); font-size: clamp(1.6rem, 3.3vw, 2.6rem); line-height: 1.18; font-weight: 300; letter-spacing: -.025em; max-width: 19em }
 
-/* the README's films, one for each project: the big ones across the page, three beside their words, the others in pairs */
-#films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 24px; margin-top: 44px; padding: 0; list-style: none }
-#films li { grid-column: span 6; display: grid; align-content: start; gap: 18px } #films .is-lead, #films .is-wide, #films .is-split, #films .is-flip { grid-column: span 12 }
-#films li > div { display: grid; gap: 8px; align-content: center } #films img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--panel) }
-#films b { font-size: clamp(2.2rem, 4.2vw, 3.4rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.02 } #films .is-lead b, #films .is-wide b { font-size: clamp(2.8rem, 6.4vw, 5.2rem) } #films p { color: var(--dim); max-width: 62ch } #films .line { color: var(--accent); font-weight: 600 } #films small { color: var(--info); font-size: .92rem }
-#films .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 4px }
-@media (min-width: 861px) { #films .is-split, #films .is-flip { grid-template-columns: 7fr 5fr; column-gap: clamp(28px, 4vw, 60px) } #films .is-split picture { order: 2 } #films .is-split { grid-template-columns: 5fr 7fr } }
+/* the README's films, one for each project. They are lit for the dark, so their frame stays dark in both themes */
+#films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; margin-top: 44px; padding: 0; list-style: none }
+#films li { grid-column: span 6; display: grid; align-content: start; gap: 10px } #films li.big { grid-column: span 12 }
+#films img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #030508; margin-bottom: 6px }
+#films b { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.1 } #films .big b { font-size: clamp(2.2rem, 4vw, 3.2rem) } #films p { color: var(--dim); max-width: 62ch } #films small { color: var(--info); font-size: .92rem }
+#films .links { display: flex; flex-wrap: wrap; gap: 6px 20px }
 @media (max-width: 860px) { #films li { grid-column: span 12 } }
 
 /* three products get the full width, the next three share a panel */
@@ -193,7 +186,7 @@ select { border: 1px solid var(--line); background: var(--panel); border-radius:
 @supports (animation-timeline: view()) { .lab, .project > header, .picker, .about-me p, #calls .call, #timeline li, .land { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45% } @keyframes arrive { from { opacity: .25; transform: translateY(26px) } } }
 @media (max-width: 860px) {
   .hero { min-height: 0; display: flex; flex-direction: column; gap: 26px; padding-block: 0 24px !important } .world { position: relative; inset: auto; width: 100vw; margin-inline: calc(50% - 50vw); height: min(96vw, 62svh) } #frame { inset: 0 } #marks { display: none } .away #live { mask-image: linear-gradient(#000 82%, transparent); mask-composite: add }
-  .switches { order: 1; justify-content: center } .switches .note { display: none } .intro { order: 2; max-width: none } .hero:not(.ready) .intro { margin-top: 34px } .tour { order: 3 } h1 { font-size: clamp(3.4rem, 16.5vw, 6.4rem) } #place { margin-top: 6px } .tour { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; border: 0 } .tour a { border-top: 1px solid var(--line); margin: 0; padding: 12px 0; grid-template-columns: 1fr auto; align-items: baseline }
+  .intro { max-width: none } h1 { font-size: clamp(3.4rem, 16.5vw, 6.4rem) } #place { margin-top: 6px } .tour { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; border: 0 } .tour a { border-top: 1px solid var(--line); margin: 0; padding: 12px 0; grid-template-columns: 1fr auto; align-items: baseline }
   .about-me, .about, .columns, #levee > .lab { grid-template-columns: minmax(0, 1fr) } #levee .stage { grid-row: auto }
   .bar nav { display: none; position: absolute; inset: 64px 0 auto; margin: 0; padding: 8px max(18px, 4.5vw) 22px; background: var(--bg); border-bottom: 1px solid var(--line); max-height: calc(100svh - 64px); overflow-y: auto } .bar nav.open { display: grid } .bar nav a { font-size: 1.7rem; font-weight: 300; letter-spacing: -.03em; padding: 11px 0; border-top: 1px solid var(--line); color: var(--ink) } .bar nav a:first-child { border: 0 }
   .bar .name { margin-right: auto } .menu { display: block } .bar { backdrop-filter: none; background: var(--bg) }

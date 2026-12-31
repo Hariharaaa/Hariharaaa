@@ -26,8 +26,8 @@ def build():
     shutil.copytree(ROOT / "assets/hero", OUT / "assets/hero")
     (OUT / "films").mkdir()
     for m in json.loads((ROOT / "data/projects.json").read_text())["missions"]:
-        for kind in (".webp", ".avif", "-light.webp", "-light.avif"):
-            shutil.copy(ROOT / f"art/{m['id']}{kind}", OUT / "films")
+        for kind in ("webp", "avif"):
+            shutil.copy(ROOT / f"art/{m['id']}.{kind}", OUT / "films")
     shutil.copy(ROOT / "assets/resume/Harihara-Srinivas-T-Resume.pdf", OUT / "resume.pdf")
     shutil.copytree(ROOT / "assets/models", OUT / "models")
     studies = {p["id"]: [to_html(part) for part in (ROOT / f"data/walkthroughs/{p['id']}.md").read_text().split("{{flow}}")]

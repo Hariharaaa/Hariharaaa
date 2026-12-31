@@ -3,22 +3,22 @@
   "role": "Computer Science Engineering Student",
   "place": "Chennai, India",
   "experience": [
-    {"title": "Freelance", "at": "WebReel Studio", "when": "2026 to present", "now": true, "points": ["Independently managed end-to-end project delivery", "Handled client communication and quality control", "Managed project operations and delivery processes"]},
-    {"title": "Web Developer Intern", "at": "Centaur Digital", "when": "May to June 2026", "points": ["Worked with the Tamil Nadu Small Industries department on web development", "Contributed to a 40% improvement in project efficiency", "Developed functional web solutions with industry teams"]},
-    {"title": "AI Intern", "at": "Skilleareum", "when": "November to December 2025", "points": ["Worked on Agentic AI and gamification within a decentralized ecosystem", "Contributed to two new features", "Helped improve user engagement by 20%"]}
+    {"title": "Freelance", "at": "WebReel Studio", "when": "2026 to present", "now": true, "points": ["End-to-end project delivery", "Client communication and quality control", "Independent project management"]},
+    {"title": "Web Developer Intern", "at": "Centaur Digital", "when": "May to June 2026", "points": ["Worked with the Tamil Nadu Small Industries department", "Contributed to a 40% improvement in project efficiency", "Developed functional web solutions"]},
+    {"title": "AI Intern", "at": "Skilleareum", "when": "November to December 2025", "points": ["Agentic AI and decentralized gamification", "Contributed to two new features", "Helped improve user engagement by 20%"]}
   ],
   "education": {"title": "Bachelor of Engineering", "subject": "Computer Science Engineering", "at": "Chennai Institute of Technology", "when": "2024 to 2028", "grade": "CGPA 7.1"},
   "projects": [
-    ["Valter.ai", "AI-powered stock analysis and portfolio tracking with Next.js, React, Tailwind CSS, the Anthropic SDK and TradingView"],
-    ["PrepareView", "AI mock interviews with personalized learning paths, performance evaluation, tone and clarity analysis and STAR framework assessment"],
-    ["DisasterReliefRail", "Disaster relief payments on Stellar Testnet, with Freighter wallet integration and transaction verification"],
-    ["Carbon Footprint Predictor", "Predicts corporate Scope 1 and Scope 2 emissions from financial proxies with XGBoost and SHAP. Six regression models compared, R² above 0.75"]
+    ["Valter.ai", "AI-powered stock analysis and portfolio tracking"],
+    ["PrepareView", "AI mock interviews, personalized learning and performance evaluation"],
+    ["DisasterReliefRail", "Disaster relief payments on the Stellar testnet"],
+    ["Carbon Footprint Predictor", "Predicts corporate Scope 1 and Scope 2 emissions with six regression models, R² above 0.75"]
   ],
   "achievements": [
     {"title": "SEBI TechSprint 2026", "result": "Jury Award Winner", "note": "₹50,000 prize", "medal": "gold"},
     {"title": "Midnight Blockchain Challenge", "result": "All six levels completed", "note": "$250 reward", "medal": "moon"},
     {"title": "Codex Nightline Metro Hackathon", "result": "Top 100", "medal": "metro"},
     {"title": "VIT Chennai DEFY 26 Hackathon", "result": "Finalist", "note": "among 50+ teams", "medal": "shield"},
-    {"title": "Japanese Language Proficiency Test", "result": "JLPT N5 completed", "medal": "n5"}
+    {"title": "JLPT N5", "result": "Completed", "note": "Japanese language", "medal": "n5"}
   ]
 }
