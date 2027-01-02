@@ -214,7 +214,7 @@ More in docs/MAINTAINING.md
 
 <p align="center"><picture><source media="(max-width: 1011px)" srcset="assets/headings/jupiter-mobile.svg"><img src="assets/headings/jupiter.svg" width="100%" alt="Contribution galaxy. Twelve months on GitHub. Every day is a star."></picture></p>
 
-<p align="center"><picture><source media="(max-width: 1011px)" srcset="assets/generated/galaxy-mobile.svg"><img src="assets/generated/galaxy.svg" width="100%" alt="315 public contributions in the last 12 months, drawn as a galaxy in which every day is a star. 19 active public repositories. Mostly TypeScript, JavaScript, Python. Synced 31 Dec 2026, 21:23 UTC."></picture></p>
+<p align="center"><picture><source media="(max-width: 1011px)" srcset="assets/generated/galaxy-mobile.svg"><img src="assets/generated/galaxy.svg" width="100%" alt="315 public contributions in the last 12 months, drawn as a galaxy in which every day is a star. 19 active public repositories. Mostly TypeScript, JavaScript, Python. Synced 2 Jan 2027, 00:42 UTC."></picture></p>
 
 <details>
 <summary><b>Open the latest public commits</b></summary>
@@ -228,7 +228,7 @@ More in docs/MAINTAINING.md
 </ul>
 </details>
 
-<p align="center"><sub>Synced 31 Dec 2026, 21:23 UTC. Checked every hour and saved when something changes, or once a day when nothing does. This is a record of past work, not a sign that I'm online.</sub></p>
+<p align="center"><sub>Synced 2 Jan 2027, 00:42 UTC. Checked every hour and saved when something changes, or once a day when nothing does. This is a record of past work, not a sign that I'm online.</sub></p>
 <!-- activity:end -->
 
 <!-- stack:start -->
